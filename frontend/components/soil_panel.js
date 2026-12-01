@@ -1,33 +1,54 @@
 /**
  * Soil Panel Component
- * Renders the soil health advisory card.
+ * Minimalist, aesthetic soil health advisory card without inline hardcoded hex values.
  */
 export function renderSoilPanel(soilHealth) {
-    let nitrogenColor = "var(--green-600)";
-    if (soilHealth.nitrogenRisk === 'moderate') nitrogenColor = "var(--risk-moderate-border)";
-    else if (soilHealth.nitrogenRisk === 'high') nitrogenColor = "var(--red-600)";
+    let nitrogenClass = "advisory-risk-value--safe";
+    if (soilHealth.nitrogenRisk === 'moderate') nitrogenClass = "advisory-risk-value--moderate";
+    else if (soilHealth.nitrogenRisk === 'high') nitrogenClass = "advisory-risk-value--danger";
 
-    let waterlogColor = "var(--green-600)";
-    if (soilHealth.waterlogRisk === 'high') waterlogColor = "var(--red-600)";
-    else if (soilHealth.waterlogRisk === 'medium') waterlogColor = "var(--risk-moderate-border)";
+    let waterlogClass = "advisory-risk-value--safe";
+    if (soilHealth.waterlogRisk === 'high') waterlogClass = "advisory-risk-value--danger";
+    else if (soilHealth.waterlogRisk === 'medium') waterlogClass = "advisory-risk-value--moderate";
 
-    const recsHtml = soilHealth.recommendations.map(r => `<li>${r}</li>`).join("");
+    const recsHtml = soilHealth.recommendations
+        .map(r => `<li class="advisory-recs__item">${r}</li>`)
+        .join("");
+
+    const isFarmer = soilHealth.isFarmerSoil || soilHealth.soilSource === "Farmer-provided soil information";
+    const sourceLabel = isFarmer ? "Farmer-provided soil override" : "District soil baseline";
+    const sourceBadgeClass = isFarmer ? "soil-badge--farmer" : "soil-badge--baseline";
 
     return `
     <div class="advisory-card">
-      <h3 class="advisory-card__title">🌱 Soil Health Advisory</h3>
-      <div class="advisory-card__content">
-        <p><strong>Soil Type:</strong> ${soilHealth.soilType}</p>
-        <div class="advisory-risks" style="margin-top: 0.5rem;">
-           <p><strong>Risks:</strong></p>
-           <ul style="margin: 0.25rem 0 0.5rem 1.5rem; color: var(--text-secondary);">
-              <li><span style="color: ${nitrogenColor}; font-weight: 500;">Nitrogen: ${soilHealth.nitrogenDetail}</span></li>
-              <li><span style="color: ${waterlogColor}; font-weight: 500;">Drainage: ${soilHealth.waterlogDetail}</span></li>
-           </ul>
+      <div class="advisory-card__header">
+        <div class="advisory-card__header-left">
+          <span class="advisory-card__badge-icon" aria-hidden="true">🌱</span>
+          <div>
+            <span class="advisory-card__eyebrow">Edaphic Parameters</span>
+            <h3 class="advisory-card__title">Soil Health &amp; Suitability Advisory</h3>
+          </div>
+        </div>
+        <span class="soil-badge ${sourceBadgeClass}">${sourceLabel}</span>
+      </div>
+      <div class="advisory-card__body">
+        <div class="soil-attributes-grid">
+          <div class="soil-attr">
+            <span class="soil-attr__label">Primary Soil Classification</span>
+            <span class="soil-attr__value">${soilHealth.soilType}</span>
+          </div>
+          <div class="soil-attr">
+            <span class="soil-attr__label">Nitrogen Availability</span>
+            <span class="soil-attr__value ${nitrogenClass}">${soilHealth.nitrogenDetail}</span>
+          </div>
+          <div class="soil-attr">
+            <span class="soil-attr__label">Hydraulic Drainage Profile</span>
+            <span class="soil-attr__value ${waterlogClass}">${soilHealth.waterlogDetail}</span>
+          </div>
         </div>
         <div class="advisory-recs">
-          <p><strong>Recommendations:</strong></p>
-          <ul style="margin: 0.25rem 0 0 1.5rem; color: var(--text-secondary);">
+          <h4 class="advisory-recs__title">Agronomic Management Recommendations</h4>
+          <ul class="advisory-recs__list">
             ${recsHtml}
           </ul>
         </div>

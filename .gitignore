@@ -18,3 +18,17 @@ Thumbs.db
 
 # Temporary & artifacts
 .gemini/
+
+# Environment variables and secrets
+.env
+.env.*
+backend/.env
+backend/.env.*
+!.env.example
+
+# Runtime logs, SQLite WAL/SHM transient files, and temporary scratch directories
+*.log
+backend/server_log.txt
+data/*.db-wal
+data/*.db-shm
+scratch/

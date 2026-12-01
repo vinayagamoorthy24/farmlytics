@@ -149,7 +149,7 @@
     "state": "Tamil Nadu",
     "avg_annual_rainfall_mm": 945,
     "rainfall_variability": "medium",
-    "agro_climatic_zone": "Southern Zone",
+    "agro_climatic_zone": "Western Zone",
     "soil_type": "Red Loam",
     "soil_drainage": "Good",
     "seasonal_rainfall_share": {
@@ -165,7 +165,13 @@
     "source": "IMD Rainfall Normals + TNAU Agro-Climatic Zone + NBSS-LUP Soil Map + NASA POWER Climatology (2001-2020)",
     "soil_texture": "loam",
     "temp_variability_index": "high",
-    "rainfall_cv_percent": 25
+    "rainfall_cv_percent": 25,
+    "sub_zones": [
+      "Western Zone",
+      "Southern Zone",
+      "Hilly Zone"
+    ],
+    "zone_note": "Multi-zone district spanning Western Zone plains, Southern Zone dry tracts (e.g., Natham), and Hilly Zone (Kodaikanal); district-level classification cannot isolate hill vs plain microclimates."
   },
   {
     "id": "erode",
@@ -243,7 +249,7 @@
     "id": "kanyakumari",
     "district": "Kanyakumari",
     "state": "Tamil Nadu",
-    "avg_annual_rainfall_mm": 860,
+    "avg_annual_rainfall_mm": 1456,
     "rainfall_variability": "low",
     "agro_climatic_zone": "High Rainfall Zone",
     "soil_type": "Lateritic Soil",
@@ -261,7 +267,8 @@
     "source": "IMD Rainfall Normals + TNAU Agro-Climatic Zone + NBSS-LUP Soil Map + NASA POWER Climatology (2001-2020)",
     "soil_texture": "loam",
     "temp_variability_index": "medium",
-    "rainfall_cv_percent": 15
+    "rainfall_cv_percent": 15,
+    "rainfall_note": "District-wide average ~1,456 mm (TNAU High Rainfall Zone); coastal Cape Comorin IMD station averages 780.6 mm while inland/Western Ghats tracts exceed 1,450-2,000 mm."
   },
   {
     "id": "karur",
@@ -629,7 +636,7 @@
     "state": "Tamil Nadu",
     "avg_annual_rainfall_mm": 1011,
     "rainfall_variability": "medium",
-    "agro_climatic_zone": "Southern Zone",
+    "agro_climatic_zone": "Western Zone",
     "soil_type": "Red Loam",
     "soil_drainage": "Good",
     "seasonal_rainfall_share": {
@@ -645,7 +652,12 @@
     "source": "IMD Rainfall Normals + TNAU Agro-Climatic Zone + NBSS-LUP Soil Map + NASA POWER Climatology (2001-2020)",
     "soil_texture": "loam",
     "temp_variability_index": "high",
-    "rainfall_cv_percent": 25
+    "rainfall_cv_percent": 25,
+    "sub_zones": [
+      "Western Zone",
+      "Southern Zone"
+    ],
+    "zone_note": "Multi-zone district categorized under Western Zone with Southern Zone overlap near Western Ghats foothills."
   },
   {
     "id": "thoothukudi",
@@ -677,7 +689,7 @@
     "state": "Tamil Nadu",
     "avg_annual_rainfall_mm": 696,
     "rainfall_variability": "medium",
-    "agro_climatic_zone": "Southern Zone",
+    "agro_climatic_zone": "Cauvery Delta Zone",
     "soil_type": "Red Loam",
     "soil_drainage": "Good",
     "seasonal_rainfall_share": {
@@ -693,7 +705,13 @@
     "source": "IMD Rainfall Normals + TNAU Agro-Climatic Zone + NBSS-LUP Soil Map + NASA POWER Climatology (2001-2020)",
     "soil_texture": "loam",
     "temp_variability_index": "high",
-    "rainfall_cv_percent": 27
+    "rainfall_cv_percent": 27,
+    "sub_zones": [
+      "Cauvery Delta Zone",
+      "Southern Zone",
+      "North Western Zone"
+    ],
+    "zone_note": "Spans Cauvery Delta Zone (canal commands) and dry upland blocks in Southern/North-Western zones; district-level classification reflects primary TNAU zone."
   },
   {
     "id": "tirunelveli",

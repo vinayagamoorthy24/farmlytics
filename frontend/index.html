@@ -3,38 +3,118 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Farmlytics</title>
+    <meta name="description" content="Farmlytics — Minimalist & Aesthetic Agricultural Risk Advisory Engine grounded in FAO-56, IMD, and ICAR standards.">
+    <title>Farmlytics — AgroRisk Advisor</title>
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lexend:wght@600;700;800&display=swap" rel="stylesheet">
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Page-Specific Stylesheets -->
-    <link rel="stylesheet" href="common.css?v=9.0">
-    <link rel="stylesheet" href="index.css?v=9.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="common.css?v=10.0">
+    <link rel="stylesheet" href="index.css?v=10.0">
 </head>
 <body>
 
     <!-- Navigation Bar -->
-    <nav class="navbar">
-        <a href="index.html" class="logo">FARMLYTICS</a>
-        <ul class="nav-links">
-            <li><a href="index.html" class="active">Home</a></li>
-            <li><a href="analyzer.html">Crop Advisor</a></li>
-            <li><a href="about.html">About Us</a></li>
-        </ul>
-    </nav>
+    <header class="site-header" role="banner">
+        <nav class="nav" aria-label="Primary navigation">
+            <div class="nav__brand">
+                <a href="index.html" class="nav__brand-link">
+                    <span class="nav__brand-icon" aria-hidden="true">🌱</span>
+                    <span class="nav__brand-text">
+                        <span class="nav__brand-bold">FARMLYTICS</span>
+                    </span>
+                    <span class="nav__brand-tag">38-District Model</span>
+                </a>
+            </div>
+            <ul class="nav__links" role="list">
+                <li><a href="index.html" class="nav__link nav__link--active" aria-current="page">Home</a></li>
+                <li><a href="analyzer.html" class="nav__link">Analyzer</a></li>
+                <li><a href="about.html" class="nav__link">About Us</a></li>
+            </ul>
+        </nav>
+    </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-content">
-            <h1>Smart Decisions for<br><span>Sustainable Agriculture</span></h1>
-            <div class="title-divider"></div>
-            <p>Farmlytics helps farmers make informed crop decisions using climate, soil, irrigation, and market data through a transparent rule-based decision engine.</p>
-            <a href="analyzer.html" class="btn-primary">
-                Start Analysis <i class="fas fa-arrow-right"></i>
-            </a>
-        </div>
-    </section>
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" aria-label="Introduction">
+            <div class="hero-container">
+                <div class="hero-badge">
+                    <span class="hero-badge__dot" aria-hidden="true"></span>
+                    <span>Agronomic Decision Support &bull; Conference Edition</span>
+                </div>
+                <h1 class="hero-title">
+                    Smart Decisions for<br>
+                    <span class="hero-title__highlight">Sustainable Agriculture.</span>
+                </h1>
+                <p class="hero-description">
+                    Farmlytics helps agronomists and farmers make resilient, data-grounded crop choices. Combining Liebig's Law of the Minimum, FAO-56 evapotranspiration models, and historical Tamil Nadu district normals into an explainable decision platform.
+                </p>
+                <div class="hero-actions">
+                    <a href="analyzer.html" class="btn-primary hero-btn">
+                        <span>Launch Crop Advisor</span>
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+                    <a href="about.html" class="btn-secondary hero-btn">
+                        <span>Read Scientific Methodology</span>
+                    </a>
+                </div>
+
+                <!-- Live Metrics Strip -->
+                <div class="hero-metrics" role="region" aria-label="System telemetry">
+                    <div class="metric-card">
+                        <span class="metric-val">38</span>
+                        <span class="metric-lbl">Tamil Nadu Districts</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-val">25</span>
+                        <span class="metric-lbl">Validated Crop Models</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-val">15</span>
+                        <span class="metric-lbl">Audit Narrative Sections</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-val">100%</span>
+                        <span class="metric-lbl">Deterministic &amp; Transparent</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scientific Highlights Section -->
+        <section class="highlights-section" aria-label="Scientific pillars">
+            <div class="highlights-container">
+                <div class="highlights-header">
+                    <span class="highlights-eyebrow">Scientific Methodology</span>
+                    <h2 class="highlights-title">Grounded in Agronomic First Principles</h2>
+                    <p class="highlights-subtitle">Unlike black-box predictions, Farmlytics provides transparent reasoning traceable to authoritative agricultural standards.</p>
+                </div>
+                <div class="highlights-grid">
+                    <article class="highlight-card">
+                        <div class="highlight-card__icon-box" aria-hidden="true">⚖️</div>
+                        <h3 class="highlight-card__title">Liebig’s Law of the Minimum</h3>
+                        <p class="highlight-card__text">Crop performance is constrained by the most limiting environmental factor. Our engine detects threshold collapses in water, soil pH, or temperature to avert crop failure.</p>
+                    </article>
+                    <article class="highlight-card">
+                        <div class="highlight-card__icon-box" aria-hidden="true">🌧️</div>
+                        <h3 class="highlight-card__title">FAO-56 Irrigation Deficit</h3>
+                        <p class="highlight-card__text">Accurately assesses evapotranspiration (ETc) against effective seasonal rainfall, factoring in soil texture retention and irrigation infrastructure (Rainfed, Canal, Borewell).</p>
+                    </article>
+                    <article class="highlight-card">
+                        <div class="highlight-card__icon-box" aria-hidden="true">📋</div>
+                        <h3 class="highlight-card__title">15-Point Narrative Audit</h3>
+                        <p class="highlight-card__text">Every recommendation generates an exhaustive 15-section natural-language explanation covering disease risks, crop rotation bonuses, and market volatility.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" role="contentinfo">
+        <p class="site-footer__text">&copy; 2026 Farmlytics &middot; Grounded in FAO &middot; IMD &middot; ICAR &middot; Agmarknet Data</p>
+    </footer>
 
 </body>
 </html>

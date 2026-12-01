@@ -18,7 +18,7 @@ from collections import defaultdict
 BASE_DIR = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE_DIR))
 
-from rule_engine import classify_crops
+from engines.crop_engine import analyze_crops
 
 def load_json(filepath):
     with open(filepath, "r", encoding="utf-8") as fh:
@@ -27,6 +27,8 @@ def load_json(filepath):
 DATA_DIR = BASE_DIR.parent / "data"
 CROPS = load_json(DATA_DIR / "crops.json")
 DISTRICTS = load_json(DATA_DIR / "districts.json")
+CLIMATE_CONSTANTS = load_json(DATA_DIR / "climate_constants.json")
+SOIL_RULES = load_json(DATA_DIR / "soil_rules.json")
 DISTRICT_MAP = {d["id"]: d for d in DISTRICTS}
 
 # ==========================================================================
@@ -206,14 +208,18 @@ for district_id, truth_by_season in GROUND_TRUTH.items():
         season_runs = {}
 
         for irrig in IRRIGATIONS:
-            r = d.get("avg_annual_rainfall_mm", 800)
-            var = d.get("rainfall_variability", "medium")
-            shares = d.get("seasonal_rainfall_share")
-            soil = d.get("soil_texture", "loam")
-
-            engine_out = classify_crops(
-                CROPS, district_id, season, None, irrig, r, var, shares, soil
+            analysis = analyze_crops(
+                crops=CROPS,
+                district=d,
+                season=season,
+                irrigation=irrig,
+                previous_crop=None,
+                has_residue=False,
+                has_fertilizer=False,
+                climate_constants=CLIMATE_CONSTANTS,
+                soil_rules=SOIL_RULES,
             )
+            engine_out = analysis["crops"]
 
             top10 = [c["crop_id"] for c in engine_out[:10]]
             top5  = top10[:5]
@@ -232,18 +238,13 @@ for district_id, truth_by_season in GROUND_TRUTH.items():
             bad_rules = []
             if false_negatives:
                 for miss in false_negatives:
-                    crop_obj = next((c for c in CROPS if c["id"] == miss), None)
-                    if crop_obj:
-                        crop_seasons = [s.lower() for s in crop_obj.get("seasons", [])]
-                        if season not in crop_seasons:
-                            bad_rules.append(f"Season filter removes {miss}")
-                        elif irrig == "rainfed":
-                            wmin = crop_obj.get("water_need_mm_min", 0)
-                            eff_rain = int(r * (shares or {}).get(season, 0.33) * 0.65)
-                            if wmin > eff_rain:
-                                bad_rules.append(f"Water deficit removes {miss} (needs {wmin}mm, supply {eff_rain}mm)")
+                    crop_res = next((c for c in engine_out if c["crop_id"] == miss), None)
+                    if crop_res:
+                        reasons = crop_res.get("reasons", [])
+                        if reasons:
+                            bad_rules.append(f"{miss}: {'; '.join(reasons[:2])}")
                         else:
-                            bad_rules.append(f"Soil or scoring pushes {miss} down the list")
+                            bad_rules.append(f"{miss} lower suitability ({crop_res.get('suitability')}%)")
 
             season_runs[irrig] = {
                 "top10": top10,
@@ -297,7 +298,7 @@ with open(DATA_DIR / "district_validation_report.md", "w", encoding="utf-8") as 
     f.write("- TNAU Agritech Portal (agritech.tnau.ac.in)\n")
     f.write("- ICAR Agro-Climatic Zone Crop Calendars\n")
     f.write("- Tamil Nadu Department of Agriculture Crop Suitability\n\n")
-    f.write(f"**Tested**: {len(GROUND_TRUTH)} districts × 3 seasons × 3 irrigation types = {total} combinations\n\n")
+    f.write(f"**Tested**: {len(GROUND_TRUTH)} districts x 3 seasons x 3 irrigation types = {total} combinations\n\n")
 
     for d_id in GROUND_TRUTH:
         if d_id not in district_results:

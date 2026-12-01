@@ -1,86 +1,223 @@
 /* ==========================================================================
-   Farmlytics — Landing Page Styles (index.html)
+   Farmlytics — Landing Page Styles (index.css)
+   Minimalistic, Aesthetic & Scientific Architecture (Conference Edition)
+   Strict adherence to 8-Point Grid, Defensive Theming & WCAG Accessibility
    ========================================================================== */
 
+/* --- Hero Section --- */
 .hero {
   position: relative;
-  padding: 6rem 5% 10rem 5%;
-  background: linear-gradient(to right, rgba(248, 250, 252, 1) 20%, rgba(248, 250, 252, 0.85) 50%, rgba(248, 250, 252, 0) 100%), 
-              url('bg_image.jpg') center/cover no-repeat;
-  min-height: 75vh;
+  padding: var(--s-6) 5% var(--s-8) 5%;
+  background: radial-gradient(circle at 50% 0%, #f0f7f3 0%, var(--app-bg) 70%);
   display: flex;
+  justify-content: center;
   align-items: center;
+  overflow: hidden;
 }
 
-.hero-content {
-  max-width: 600px;
-  z-index: 2;
+.hero-container {
+  max-width: 920px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
-.hero h1 {
-  font-size: clamp(2.2rem, 5vw, 3.5rem);
-  line-height: 1.2;
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  background: var(--white);
+  border: 1px solid var(--green-200);
+  padding: 0.3125rem var(--s-1-5);
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
   font-weight: 700;
-  color: var(--slate-900);
-  margin-bottom: 1.5rem;
+  color: var(--green-800);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: var(--s-2-5);
 }
 
-.hero h1 span {
-  color: var(--green-700);
-}
-
-.title-divider {
-  width: 80px;
-  height: 3px;
+.hero-badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
   background-color: var(--green-600);
-  margin-bottom: 1.5rem;
 }
 
-.hero p {
-  font-size: 1.1rem;
-  color: var(--slate-700);
-  margin-bottom: 2.5rem;
-  font-weight: 500;
+.hero-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+  line-height: 1.15;
+  font-weight: 800;
+  color: var(--slate-950);
+  letter-spacing: -0.03em;
+  margin-bottom: var(--s-2);
+}
+
+.hero-title__highlight {
+  color: var(--green-700);
+  background: linear-gradient(135deg, var(--green-800) 0%, var(--green-600) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-description {
+  font-size: clamp(1rem, 1.8vw, 1.1875rem);
+  color: var(--slate-600);
+  max-width: 720px;
+  line-height: 1.65;
+  margin-bottom: var(--s-3);
+  font-weight: 450;
+}
+
+.hero-actions {
+  display: flex;
+  gap: var(--s-1-5);
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: var(--s-5);
+}
+
+.hero-btn {
+  padding: 0.875rem var(--s-3);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+}
+
+/* --- Hero Metrics Strip --- */
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--s-1-5);
+  width: 100%;
+  margin-top: var(--s-2);
+}
+
+.metric-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--s-2) var(--s-1-5);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.metric-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.metric-val {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--slate-950);
+  letter-spacing: -0.02em;
+}
+
+.metric-lbl {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--slate-500);
+}
+
+/* --- Scientific Highlights Section --- */
+.highlights-section {
+  padding: var(--s-6) 5% var(--s-8) 5%;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.highlights-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.highlights-header {
+  text-align: center;
+  margin-bottom: var(--s-5);
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.highlights-eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--green-700);
+  display: block;
+  margin-bottom: var(--s-0-5);
+}
+
+.highlights-title {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--slate-900);
+  letter-spacing: -0.02em;
+  margin-bottom: var(--s-1);
+}
+
+.highlights-subtitle {
+  font-size: 0.9375rem;
+  color: var(--slate-600);
   line-height: 1.6;
 }
 
-.btn-primary {
-  display: inline-flex;
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--s-3);
+}
+
+.highlight-card {
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--s-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1-5);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.highlight-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--green-200);
+}
+
+.highlight-card__icon-box {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-md);
+  background: var(--white);
+  border: 1px solid var(--border-subtle);
+  display: flex;
   align-items: center;
-  gap: 0.75rem;
-  background-color: var(--green-700);
-  color: var(--white);
-  padding: 1rem 1.5rem;
-  border-radius: 6px;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 1rem;
-  border: none;
-  cursor: pointer;
-  transition: all 0.3s ease;
+  justify-content: center;
+  font-size: 1.25rem;
+  box-shadow: var(--shadow-sm);
 }
 
-.btn-primary i {
-  transition: transform 0.3s ease;
+.highlight-card__title {
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--slate-900);
+  letter-spacing: -0.01em;
 }
 
-.btn-primary:hover {
-  background-color: var(--green-800);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(21, 128, 61, 0.3);
-}
-
-.btn-primary:hover i {
-  transform: translateX(4px);
-}
-
-.btn-primary:active {
-  transform: translateY(0);
-  box-shadow: 0 2px 6px rgba(21, 128, 61, 0.3);
-}
-
-@media (max-width: 768px) {
-  .hero {
-    padding: 4rem 5% 6rem 5%;
-  }
+.highlight-card__text {
+  font-size: 0.875rem;
+  color: var(--slate-600);
+  line-height: 1.6;
 }

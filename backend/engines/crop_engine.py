@@ -23,7 +23,8 @@ from .irrigation_engine import calculate_irrigation_support
 from .market_engine import evaluate_market
 from .models import CropModel, DistrictModel, round_js
 from .rotation_engine import evaluate_rotation
-from .soil_engine import compute_soil_health
+from .soil_engine import compute_soil_health, evaluate_crop_soil_ph
+from .zone_engine import evaluate_zone_suitability
 from trace_builder import build_analysis_trace
 from explanation_engine import render_explanation
 
@@ -54,14 +55,25 @@ def evaluate_crop_risk(
 
     water_risk = irrigation_res["risk_score"]
     irrigation_details = irrigation_res["details"]
-    is_infeasible = irrigation_res["isInfeasible"]
-
-    if is_infeasible:
-        reasons.extend(irrigation_res["reasons"])
+    water_infeasible = irrigation_res["isInfeasible"]
 
     season_matched = season_lower in [s.lower() for s in crop.seasons]
+    zone_res = evaluate_zone_suitability(crop, district)
+    zone_infeasible = zone_res["isInfeasible"]
+
+    if water_infeasible:
+        reasons.extend(irrigation_res["reasons"])
+
     if not season_matched:
-        reasons.append(f"Season Mismatch: Not typically grown in {season}.")
+        seasons_str = ", ".join(s.capitalize() for s in crop.seasons)
+        reasons.append(
+            f"Infeasible: Biological season mismatch ({crop.name} is agronomically adapted to {seasons_str}, not {season.capitalize()})."
+        )
+
+    if not zone_res["isCompatible"]:
+        reasons.extend(zone_res["reasons"])
+
+    is_infeasible = water_infeasible or (not season_matched) or zone_infeasible
 
     if not is_infeasible and water_risk > 35:
         reasons.append(
@@ -87,6 +99,11 @@ def evaluate_crop_risk(
     if soil_res["risk_level"] != "safe":
         reasons.append(f"Soil Constraint: {soil_res['details']['waterlogDetail']}")
 
+    ph_res = evaluate_crop_soil_ph(crop, district.soil.get("ph"), soil_res["details"]["isFarmerSoil"])
+    if ph_res["penalty"] > 0:
+        soil_risk = min(100, max(soil_risk, ph_res["penalty"]))
+        reasons.append(ph_res["note"])
+
     rotation_res = evaluate_rotation(crop, prev_crop)
     reasons.extend(rotation_res["reasons"])
 
@@ -96,28 +113,48 @@ def evaluate_crop_risk(
 
     if is_infeasible:
         final_penalty = 100
+        if not season_matched:
+            limiting_factor_name = "Season"
+        elif zone_infeasible:
+            limiting_factor_name = "Agro-Climatic Zone"
+        else:
+            limiting_factor_name = "Water"
+        selection_mode = "Infeasible"
     elif limiting_factor_value > critical_threshold:
         final_penalty = limiting_factor_value
+        selection_mode = "Limiting Factor"
+        limiting_factor_name = "Climate"
+        if soil_risk == limiting_factor_value:
+            limiting_factor_name = "Soil"
+        if water_risk == limiting_factor_value:
+            limiting_factor_name = "Water"
+        if flood_score == limiting_factor_value:
+            limiting_factor_name = "Flood"
+        if climate_risk == limiting_factor_value:
+            limiting_factor_name = "Climate"
     else:
         final_penalty = weighted_avg
-
-    limiting_factor_name = "Climate"
-    if soil_risk == limiting_factor_value:
-        limiting_factor_name = "Soil"
-    if water_risk == limiting_factor_value:
-        limiting_factor_name = "Water"
-    if flood_score == limiting_factor_value:
-        limiting_factor_name = "Flood"
-    if climate_risk == limiting_factor_value:
+        selection_mode = "Weighted Average"
         limiting_factor_name = "Climate"
-
-    selection_mode = (
-        "Infeasible"
-        if is_infeasible
-        else ("Limiting Factor" if limiting_factor_value > critical_threshold else "Weighted Average")
-    )
+        if soil_risk == limiting_factor_value:
+            limiting_factor_name = "Soil"
+        if water_risk == limiting_factor_value:
+            limiting_factor_name = "Water"
+        if flood_score == limiting_factor_value:
+            limiting_factor_name = "Flood"
+        if climate_risk == limiting_factor_value:
+            limiting_factor_name = "Climate"
 
     market_res = evaluate_market(crop)
+    try:
+        from .market_analysis_engine import get_latest_price
+        latest_p = get_latest_price(crop.id, district.name)
+        if latest_p:
+            market_res["latestPrice"] = latest_p.get("modal_price")
+            market_res["marketName"] = latest_p.get("market")
+            market_res["reportDate"] = latest_p.get("report_date")
+    except Exception:
+        pass
     volatility_penalty = market_res["volatilityPenalty"]
     if volatility_penalty:
         final_penalty = min(100, final_penalty + volatility_penalty)
@@ -158,6 +195,7 @@ def evaluate_crop_risk(
         market_res=market_res,
         confidence_res=confidence_res,
         aggregation=aggregation,
+        zone_res=zone_res,
     )
     explanation = render_explanation(analysis_trace)
 
@@ -196,6 +234,8 @@ def evaluate_crop_risk(
             "explanation": explanation,
             "analysisTrace": analysis_trace,
             "isInfeasible": is_infeasible,
+            "soil_ph_eval": ph_res,
+            "is_farmer_soil": soil_res["details"]["isFarmerSoil"],
         }
     )
     return result
@@ -211,8 +251,25 @@ def analyze_crops(
     has_fertilizer: bool,
     climate_constants: dict,
     soil_rules: dict,
+    soil_override: dict | None = None,
 ) -> dict:
-    district_model = DistrictModel(district)
+    district_dict = dict(district)
+    is_farmer_soil = False
+    if soil_override:
+        if soil_override.get("soil_type"):
+            district_dict["soil_type"] = soil_override["soil_type"]
+            is_farmer_soil = True
+        if soil_override.get("soil_texture"):
+            district_dict["soil_texture"] = soil_override["soil_texture"]
+            is_farmer_soil = True
+        if soil_override.get("soil_drainage"):
+            district_dict["soil_drainage"] = soil_override["soil_drainage"]
+            is_farmer_soil = True
+        if soil_override.get("soil_ph") is not None:
+            district_dict["soil_ph"] = float(soil_override["soil_ph"])
+            is_farmer_soil = True
+
+    district_model = DistrictModel(district_dict)
     crop_models = [CropModel(c) for c in crops]
     crop_lookup = {crop.id: crop for crop in crop_models}
     prev_crop = crop_lookup.get(previous_crop) if previous_crop else None
@@ -225,6 +282,7 @@ def analyze_crops(
         has_residue,
         has_fertilizer,
         soil_rules,
+        is_farmer_soil=is_farmer_soil,
     )
 
     results = [

@@ -1,0 +1,529 @@
+district,agro_climatic_zone,season,irrigation,crop,climate_risk,soil_risk,water_risk,weighted_penalty,final_penalty,selection_mode,limiting_factor,suitability_score,risk_level
+Ariyalur,Cauvery Delta Zone,rabi,rainfed,Horse Gram,56.0,0,0,22,22,Weighted Average,Climate,78,safe
+Ariyalur,Cauvery Delta Zone,rabi,rainfed,Black Gram (Urad Dal),56.0,0,0,22,27,Weighted Average,Climate,73,safe
+Ariyalur,Cauvery Delta Zone,rabi,rainfed,Finger Millet (Ragi),56.0,0,19,28,28,Weighted Average,Climate,72,safe
+Ariyalur,Cauvery Delta Zone,rabi,rainfed,Onion,56.0,0,25,30,35,Weighted Average,Climate,65,safe
+Ariyalur,Cauvery Delta Zone,summer,canal,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Ariyalur,Cauvery Delta Zone,summer,canal,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Ariyalur,Cauvery Delta Zone,summer,canal,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Ariyalur,Cauvery Delta Zone,summer,canal,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Ariyalur,Cauvery Delta Zone,summer,canal,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Ariyalur,Cauvery Delta Zone,summer,canal,Cotton,52.0,0,8,23,23,Weighted Average,Climate,77,safe
+Ariyalur,Cauvery Delta Zone,summer,canal,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Ariyalur,Cauvery Delta Zone,summer,canal,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Ariyalur,Cauvery Delta Zone,summer,borewell,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Ariyalur,Cauvery Delta Zone,summer,borewell,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Ariyalur,Cauvery Delta Zone,summer,borewell,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Ariyalur,Cauvery Delta Zone,summer,borewell,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Ariyalur,Cauvery Delta Zone,summer,borewell,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Ariyalur,Cauvery Delta Zone,summer,borewell,Cotton,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Ariyalur,Cauvery Delta Zone,summer,borewell,Coconut,52.0,0,7,23,23,Weighted Average,Climate,77,safe
+Ariyalur,Cauvery Delta Zone,summer,borewell,Banana,52.0,0,9,24,24,Weighted Average,Climate,76,safe
+Ariyalur,Cauvery Delta Zone,summer,borewell,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Ariyalur,Cauvery Delta Zone,summer,borewell,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Chengalpattu,North Eastern Zone,rabi,rainfed,Horse Gram,56.0,0,0,22,22,Weighted Average,Climate,78,safe
+Chengalpattu,North Eastern Zone,rabi,rainfed,Finger Millet (Ragi),56.0,0,10,25,25,Weighted Average,Climate,75,safe
+Chengalpattu,North Eastern Zone,rabi,rainfed,Black Gram (Urad Dal),56.0,0,0,22,27,Weighted Average,Climate,73,safe
+Chengalpattu,North Eastern Zone,rabi,rainfed,Onion,56.0,0,16,27,32,Weighted Average,Climate,68,safe
+Chennai,North Eastern Zone,summer,canal,Pearl Millet (Bajra),62.0,0,0,25,25,Weighted Average,Climate,75,safe
+Chennai,North Eastern Zone,summer,canal,Finger Millet (Ragi),62.0,0,0,25,25,Weighted Average,Climate,75,safe
+Chennai,North Eastern Zone,summer,canal,Groundnut (Peanut),62.0,0,0,25,25,Weighted Average,Climate,75,safe
+Chennai,North Eastern Zone,summer,canal,Sesame (Gingelly),62.0,0,0,25,25,Weighted Average,Climate,75,safe
+Chennai,North Eastern Zone,summer,canal,Sunflower,62.0,0,0,25,25,Weighted Average,Climate,75,safe
+Chennai,North Eastern Zone,summer,canal,Cotton,62.0,0,5,26,26,Weighted Average,Climate,74,safe
+Chennai,North Eastern Zone,summer,canal,Green Gram (Moong Dal),62.0,0,0,25,30,Weighted Average,Climate,70,safe
+Chennai,North Eastern Zone,summer,canal,Tomato,62.0,0,0,25,30,Weighted Average,Climate,70,safe
+Chennai,North Eastern Zone,summer,borewell,Pearl Millet (Bajra),62.0,0,0,25,25,Weighted Average,Climate,75,safe
+Chennai,North Eastern Zone,summer,borewell,Finger Millet (Ragi),62.0,0,0,25,25,Weighted Average,Climate,75,safe
+Chennai,North Eastern Zone,summer,borewell,Groundnut (Peanut),62.0,0,0,25,25,Weighted Average,Climate,75,safe
+Chennai,North Eastern Zone,summer,borewell,Sesame (Gingelly),62.0,0,0,25,25,Weighted Average,Climate,75,safe
+Chennai,North Eastern Zone,summer,borewell,Sunflower,62.0,0,0,25,25,Weighted Average,Climate,75,safe
+Chennai,North Eastern Zone,summer,borewell,Cotton,62.0,0,0,25,25,Weighted Average,Climate,75,safe
+Chennai,North Eastern Zone,summer,borewell,Coconut,62.0,0,5,26,26,Weighted Average,Climate,74,safe
+Chennai,North Eastern Zone,summer,borewell,Banana,62.0,0,7,27,27,Weighted Average,Climate,73,safe
+Chennai,North Eastern Zone,summer,borewell,Green Gram (Moong Dal),62.0,0,0,25,30,Weighted Average,Climate,70,safe
+Chennai,North Eastern Zone,summer,borewell,Tomato,62.0,0,0,25,30,Weighted Average,Climate,70,safe
+Cuddalore,North Eastern Zone,rabi,rainfed,Finger Millet (Ragi),56.0,0,0,22,22,Weighted Average,Climate,78,safe
+Cuddalore,North Eastern Zone,rabi,rainfed,Horse Gram,56.0,0,0,22,22,Weighted Average,Climate,78,safe
+Cuddalore,North Eastern Zone,rabi,rainfed,Black Gram (Urad Dal),56.0,0,0,22,27,Weighted Average,Climate,73,safe
+Cuddalore,North Eastern Zone,rabi,rainfed,Onion,56.0,0,3,23,28,Weighted Average,Climate,72,safe
+Cuddalore,North Eastern Zone,summer,canal,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Cuddalore,North Eastern Zone,summer,canal,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Cuddalore,North Eastern Zone,summer,canal,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Cuddalore,North Eastern Zone,summer,canal,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Cuddalore,North Eastern Zone,summer,canal,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Cuddalore,North Eastern Zone,summer,canal,Cotton,52.0,0,7,23,23,Weighted Average,Climate,77,safe
+Cuddalore,North Eastern Zone,summer,canal,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Cuddalore,North Eastern Zone,summer,canal,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Cuddalore,North Eastern Zone,summer,borewell,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Cuddalore,North Eastern Zone,summer,borewell,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Cuddalore,North Eastern Zone,summer,borewell,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Cuddalore,North Eastern Zone,summer,borewell,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Cuddalore,North Eastern Zone,summer,borewell,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Cuddalore,North Eastern Zone,summer,borewell,Cotton,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Cuddalore,North Eastern Zone,summer,borewell,Coconut,52.0,0,6,23,23,Weighted Average,Climate,77,safe
+Cuddalore,North Eastern Zone,summer,borewell,Banana,52.0,0,9,24,24,Weighted Average,Climate,76,safe
+Cuddalore,North Eastern Zone,summer,borewell,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Cuddalore,North Eastern Zone,summer,borewell,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Dharmapuri,North Western Zone,kharif,rainfed,Green Gram (Moong Dal),56.0,0,5,24,29,Weighted Average,Climate,71,safe
+Dharmapuri,North Western Zone,kharif,rainfed,Black Gram (Urad Dal),56.0,0,12,26,31,Weighted Average,Climate,69,safe
+Dharmapuri,North Western Zone,rabi,rainfed,Horse Gram,56.0,0,1,23,23,Weighted Average,Climate,77,safe
+Dharmapuri,North Western Zone,rabi,rainfed,Mustard (Rapeseed),56.0,0,24,30,30,Weighted Average,Climate,70,safe
+Dharmapuri,North Western Zone,rabi,rainfed,Black Gram (Urad Dal),56.0,0,24,30,35,Weighted Average,Climate,65,safe
+Dharmapuri,North Western Zone,summer,canal,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Dharmapuri,North Western Zone,summer,canal,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Dharmapuri,North Western Zone,summer,canal,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Dharmapuri,North Western Zone,summer,canal,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Dharmapuri,North Western Zone,summer,canal,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Dharmapuri,North Western Zone,summer,canal,Cotton,52.0,0,9,24,24,Weighted Average,Climate,76,safe
+Dharmapuri,North Western Zone,summer,canal,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Dharmapuri,North Western Zone,summer,canal,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Dharmapuri,North Western Zone,summer,borewell,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Dharmapuri,North Western Zone,summer,borewell,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Dharmapuri,North Western Zone,summer,borewell,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Dharmapuri,North Western Zone,summer,borewell,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Dharmapuri,North Western Zone,summer,borewell,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Dharmapuri,North Western Zone,summer,borewell,Cotton,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Dharmapuri,North Western Zone,summer,borewell,Coconut,52.0,0,7,23,23,Weighted Average,Climate,77,safe
+Dharmapuri,North Western Zone,summer,borewell,Banana,52.0,0,10,24,24,Weighted Average,Climate,76,safe
+Dharmapuri,North Western Zone,summer,borewell,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Dharmapuri,North Western Zone,summer,borewell,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Dindigul,Western Zone,kharif,rainfed,Green Gram (Moong Dal),56.0,0,15,27,32,Weighted Average,Climate,68,safe
+Dindigul,Western Zone,kharif,rainfed,Black Gram (Urad Dal),56.0,0,24,30,35,Weighted Average,Climate,65,safe
+Dindigul,Western Zone,rabi,rainfed,Horse Gram,56.0,0,0,22,22,Weighted Average,Climate,78,safe
+Dindigul,Western Zone,rabi,rainfed,Black Gram (Urad Dal),56.0,0,12,26,31,Weighted Average,Climate,69,safe
+Kallakurichi,North Eastern Zone,rabi,rainfed,Horse Gram,56.0,0,0,22,22,Weighted Average,Climate,78,safe
+Kallakurichi,North Eastern Zone,rabi,rainfed,Finger Millet (Ragi),56.0,0,6,24,24,Weighted Average,Climate,76,safe
+Kallakurichi,North Eastern Zone,rabi,rainfed,Black Gram (Urad Dal),56.0,0,0,22,27,Weighted Average,Climate,73,safe
+Kallakurichi,North Eastern Zone,rabi,rainfed,Onion,56.0,0,11,26,31,Weighted Average,Climate,69,safe
+Kallakurichi,North Eastern Zone,summer,canal,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Kallakurichi,North Eastern Zone,summer,canal,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Kallakurichi,North Eastern Zone,summer,canal,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Kallakurichi,North Eastern Zone,summer,canal,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Kallakurichi,North Eastern Zone,summer,canal,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Kallakurichi,North Eastern Zone,summer,canal,Cotton,52.0,0,8,23,23,Weighted Average,Climate,77,safe
+Kallakurichi,North Eastern Zone,summer,canal,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Kallakurichi,North Eastern Zone,summer,canal,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Kallakurichi,North Eastern Zone,summer,borewell,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Kallakurichi,North Eastern Zone,summer,borewell,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Kallakurichi,North Eastern Zone,summer,borewell,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Kallakurichi,North Eastern Zone,summer,borewell,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Kallakurichi,North Eastern Zone,summer,borewell,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Kallakurichi,North Eastern Zone,summer,borewell,Cotton,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Kallakurichi,North Eastern Zone,summer,borewell,Coconut,52.0,0,6,23,23,Weighted Average,Climate,77,safe
+Kallakurichi,North Eastern Zone,summer,borewell,Banana,52.0,0,9,24,24,Weighted Average,Climate,76,safe
+Kallakurichi,North Eastern Zone,summer,borewell,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Kallakurichi,North Eastern Zone,summer,borewell,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Kancheepuram,North Eastern Zone,rabi,rainfed,Finger Millet (Ragi),56.0,0,0,22,22,Weighted Average,Climate,78,safe
+Kancheepuram,North Eastern Zone,rabi,rainfed,Horse Gram,56.0,0,0,22,22,Weighted Average,Climate,78,safe
+Kancheepuram,North Eastern Zone,rabi,rainfed,Sorghum (Jowar),56.0,0,8,25,25,Weighted Average,Climate,75,safe
+Kancheepuram,North Eastern Zone,rabi,rainfed,Black Gram (Urad Dal),56.0,0,0,22,27,Weighted Average,Climate,73,safe
+Kancheepuram,North Eastern Zone,rabi,rainfed,Onion,56.0,0,0,22,27,Weighted Average,Climate,73,safe
+Kancheepuram,North Eastern Zone,rabi,rainfed,Groundnut (Peanut),56.0,0,17,28,28,Weighted Average,Climate,72,safe
+Kancheepuram,North Eastern Zone,rabi,rainfed,Maize (Corn),56.0,0,26,30,30,Weighted Average,Climate,70,safe
+Kancheepuram,North Eastern Zone,rabi,rainfed,Tomato,56.0,0,17,28,33,Weighted Average,Climate,67,safe
+Kancheepuram,North Eastern Zone,summer,canal,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Kancheepuram,North Eastern Zone,summer,canal,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Kancheepuram,North Eastern Zone,summer,canal,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Kancheepuram,North Eastern Zone,summer,canal,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Kancheepuram,North Eastern Zone,summer,canal,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Kancheepuram,North Eastern Zone,summer,canal,Cotton,52.0,0,7,23,23,Weighted Average,Climate,77,safe
+Kancheepuram,North Eastern Zone,summer,canal,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Kancheepuram,North Eastern Zone,summer,canal,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Kancheepuram,North Eastern Zone,summer,borewell,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Kancheepuram,North Eastern Zone,summer,borewell,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Kancheepuram,North Eastern Zone,summer,borewell,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Kancheepuram,North Eastern Zone,summer,borewell,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Kancheepuram,North Eastern Zone,summer,borewell,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Kancheepuram,North Eastern Zone,summer,borewell,Cotton,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Kancheepuram,North Eastern Zone,summer,borewell,Banana,52.0,0,8,23,23,Weighted Average,Climate,77,safe
+Kancheepuram,North Eastern Zone,summer,borewell,Coconut,52.0,0,6,23,23,Weighted Average,Climate,77,safe
+Kancheepuram,North Eastern Zone,summer,borewell,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Kancheepuram,North Eastern Zone,summer,borewell,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Karur,Southern Zone,summer,canal,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Karur,Southern Zone,summer,canal,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Karur,Southern Zone,summer,canal,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Karur,Southern Zone,summer,canal,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Karur,Southern Zone,summer,canal,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Karur,Southern Zone,summer,canal,Cotton,52.0,0,12,24,24,Weighted Average,Climate,76,safe
+Karur,Southern Zone,summer,canal,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Karur,Southern Zone,summer,canal,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Karur,Southern Zone,summer,borewell,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Karur,Southern Zone,summer,borewell,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Karur,Southern Zone,summer,borewell,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Karur,Southern Zone,summer,borewell,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Karur,Southern Zone,summer,borewell,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Karur,Southern Zone,summer,borewell,Cotton,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Karur,Southern Zone,summer,borewell,Banana,52.0,0,11,24,24,Weighted Average,Climate,76,safe
+Karur,Southern Zone,summer,borewell,Coconut,52.0,0,9,24,24,Weighted Average,Climate,76,safe
+Karur,Southern Zone,summer,borewell,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Karur,Southern Zone,summer,borewell,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Krishnagiri,North Western Zone,kharif,rainfed,Green Gram (Moong Dal),56.0,0,7,25,30,Weighted Average,Climate,70,safe
+Krishnagiri,North Western Zone,kharif,rainfed,Black Gram (Urad Dal),56.0,0,15,27,32,Weighted Average,Climate,68,safe
+Madurai,Southern Zone,rabi,rainfed,Horse Gram,56.0,0,0,22,22,Weighted Average,Climate,78,safe
+Madurai,Southern Zone,rabi,rainfed,Black Gram (Urad Dal),56.0,0,11,26,31,Weighted Average,Climate,69,safe
+Madurai,Southern Zone,summer,canal,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Madurai,Southern Zone,summer,canal,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Madurai,Southern Zone,summer,canal,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Madurai,Southern Zone,summer,canal,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Madurai,Southern Zone,summer,canal,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Madurai,Southern Zone,summer,canal,Cotton,52.0,0,10,24,24,Weighted Average,Climate,76,safe
+Madurai,Southern Zone,summer,canal,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Madurai,Southern Zone,summer,canal,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Madurai,Southern Zone,summer,borewell,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Madurai,Southern Zone,summer,borewell,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Madurai,Southern Zone,summer,borewell,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Madurai,Southern Zone,summer,borewell,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Madurai,Southern Zone,summer,borewell,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Madurai,Southern Zone,summer,borewell,Cotton,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Madurai,Southern Zone,summer,borewell,Coconut,52.0,0,7,23,23,Weighted Average,Climate,77,safe
+Madurai,Southern Zone,summer,borewell,Banana,52.0,0,10,24,24,Weighted Average,Climate,76,safe
+Madurai,Southern Zone,summer,borewell,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Madurai,Southern Zone,summer,borewell,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Mayiladuthurai,Cauvery Delta Zone,rabi,rainfed,Horse Gram,56.0,0,0,22,22,Weighted Average,Climate,78,safe
+Mayiladuthurai,Cauvery Delta Zone,rabi,rainfed,Finger Millet (Ragi),56.0,0,6,24,24,Weighted Average,Climate,76,safe
+Mayiladuthurai,Cauvery Delta Zone,rabi,rainfed,Black Gram (Urad Dal),56.0,0,0,22,27,Weighted Average,Climate,73,safe
+Mayiladuthurai,Cauvery Delta Zone,rabi,rainfed,Onion,56.0,0,11,26,31,Weighted Average,Climate,69,safe
+Mayiladuthurai,Cauvery Delta Zone,summer,canal,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Mayiladuthurai,Cauvery Delta Zone,summer,canal,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Mayiladuthurai,Cauvery Delta Zone,summer,canal,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Mayiladuthurai,Cauvery Delta Zone,summer,canal,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Mayiladuthurai,Cauvery Delta Zone,summer,canal,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Mayiladuthurai,Cauvery Delta Zone,summer,canal,Cotton,52.0,0,8,23,23,Weighted Average,Climate,77,safe
+Mayiladuthurai,Cauvery Delta Zone,summer,canal,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Mayiladuthurai,Cauvery Delta Zone,summer,canal,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Mayiladuthurai,Cauvery Delta Zone,summer,borewell,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Mayiladuthurai,Cauvery Delta Zone,summer,borewell,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Mayiladuthurai,Cauvery Delta Zone,summer,borewell,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Mayiladuthurai,Cauvery Delta Zone,summer,borewell,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Mayiladuthurai,Cauvery Delta Zone,summer,borewell,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Mayiladuthurai,Cauvery Delta Zone,summer,borewell,Cotton,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Mayiladuthurai,Cauvery Delta Zone,summer,borewell,Coconut,52.0,0,6,23,23,Weighted Average,Climate,77,safe
+Mayiladuthurai,Cauvery Delta Zone,summer,borewell,Banana,52.0,0,9,24,24,Weighted Average,Climate,76,safe
+Mayiladuthurai,Cauvery Delta Zone,summer,borewell,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Mayiladuthurai,Cauvery Delta Zone,summer,borewell,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Namakkal,North Western Zone,rabi,rainfed,Horse Gram,56.0,0,15,27,27,Weighted Average,Climate,73,safe
+Namakkal,North Western Zone,summer,canal,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Namakkal,North Western Zone,summer,canal,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Namakkal,North Western Zone,summer,canal,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Namakkal,North Western Zone,summer,canal,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Namakkal,North Western Zone,summer,canal,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Namakkal,North Western Zone,summer,canal,Cotton,52.0,0,10,24,24,Weighted Average,Climate,76,safe
+Namakkal,North Western Zone,summer,canal,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Namakkal,North Western Zone,summer,canal,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Namakkal,North Western Zone,summer,borewell,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Namakkal,North Western Zone,summer,borewell,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Namakkal,North Western Zone,summer,borewell,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Namakkal,North Western Zone,summer,borewell,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Namakkal,North Western Zone,summer,borewell,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Namakkal,North Western Zone,summer,borewell,Cotton,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Namakkal,North Western Zone,summer,borewell,Coconut,52.0,0,8,23,23,Weighted Average,Climate,77,safe
+Namakkal,North Western Zone,summer,borewell,Banana,52.0,0,10,24,24,Weighted Average,Climate,76,safe
+Namakkal,North Western Zone,summer,borewell,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Namakkal,North Western Zone,summer,borewell,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Perambalur,Cauvery Delta Zone,rabi,rainfed,Horse Gram,56.0,0,0,22,22,Weighted Average,Climate,78,safe
+Perambalur,Cauvery Delta Zone,rabi,rainfed,Black Gram (Urad Dal),56.0,0,6,24,29,Weighted Average,Climate,71,safe
+Perambalur,Cauvery Delta Zone,summer,canal,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Perambalur,Cauvery Delta Zone,summer,canal,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Perambalur,Cauvery Delta Zone,summer,canal,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Perambalur,Cauvery Delta Zone,summer,canal,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Perambalur,Cauvery Delta Zone,summer,canal,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Perambalur,Cauvery Delta Zone,summer,canal,Cotton,52.0,0,9,24,24,Weighted Average,Climate,76,safe
+Perambalur,Cauvery Delta Zone,summer,canal,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Perambalur,Cauvery Delta Zone,summer,canal,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Perambalur,Cauvery Delta Zone,summer,borewell,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Perambalur,Cauvery Delta Zone,summer,borewell,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Perambalur,Cauvery Delta Zone,summer,borewell,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Perambalur,Cauvery Delta Zone,summer,borewell,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Perambalur,Cauvery Delta Zone,summer,borewell,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Perambalur,Cauvery Delta Zone,summer,borewell,Cotton,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Perambalur,Cauvery Delta Zone,summer,borewell,Coconut,52.0,0,7,23,23,Weighted Average,Climate,77,safe
+Perambalur,Cauvery Delta Zone,summer,borewell,Banana,52.0,0,10,24,24,Weighted Average,Climate,76,safe
+Perambalur,Cauvery Delta Zone,summer,borewell,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Perambalur,Cauvery Delta Zone,summer,borewell,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Pudukkottai,Southern Zone,rabi,rainfed,Horse Gram,56.0,0,0,22,22,Weighted Average,Climate,78,safe
+Pudukkottai,Southern Zone,rabi,rainfed,Black Gram (Urad Dal),56.0,0,4,24,29,Weighted Average,Climate,71,safe
+Pudukkottai,Southern Zone,summer,canal,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Pudukkottai,Southern Zone,summer,canal,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Pudukkottai,Southern Zone,summer,canal,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Pudukkottai,Southern Zone,summer,canal,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Pudukkottai,Southern Zone,summer,canal,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Pudukkottai,Southern Zone,summer,canal,Cotton,52.0,0,9,24,24,Weighted Average,Climate,76,safe
+Pudukkottai,Southern Zone,summer,canal,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Pudukkottai,Southern Zone,summer,canal,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Pudukkottai,Southern Zone,summer,borewell,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Pudukkottai,Southern Zone,summer,borewell,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Pudukkottai,Southern Zone,summer,borewell,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Pudukkottai,Southern Zone,summer,borewell,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Pudukkottai,Southern Zone,summer,borewell,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Pudukkottai,Southern Zone,summer,borewell,Cotton,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Pudukkottai,Southern Zone,summer,borewell,Coconut,52.0,0,7,23,23,Weighted Average,Climate,77,safe
+Pudukkottai,Southern Zone,summer,borewell,Banana,52.0,0,10,24,24,Weighted Average,Climate,76,safe
+Pudukkottai,Southern Zone,summer,borewell,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Pudukkottai,Southern Zone,summer,borewell,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Ranipet,North Eastern Zone,rabi,rainfed,Horse Gram,56.0,0,0,22,22,Weighted Average,Climate,78,safe
+Ranipet,North Eastern Zone,rabi,rainfed,Black Gram (Urad Dal),56.0,0,0,22,27,Weighted Average,Climate,73,safe
+Ranipet,North Eastern Zone,rabi,rainfed,Finger Millet (Ragi),56.0,0,18,28,28,Weighted Average,Climate,72,safe
+Ranipet,North Eastern Zone,rabi,rainfed,Onion,56.0,0,24,30,35,Weighted Average,Climate,65,safe
+Ranipet,North Eastern Zone,summer,canal,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Ranipet,North Eastern Zone,summer,canal,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Ranipet,North Eastern Zone,summer,canal,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Ranipet,North Eastern Zone,summer,canal,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Ranipet,North Eastern Zone,summer,canal,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Ranipet,North Eastern Zone,summer,canal,Cotton,52.0,0,9,24,24,Weighted Average,Climate,76,safe
+Ranipet,North Eastern Zone,summer,canal,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Ranipet,North Eastern Zone,summer,canal,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Ranipet,North Eastern Zone,summer,borewell,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Ranipet,North Eastern Zone,summer,borewell,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Ranipet,North Eastern Zone,summer,borewell,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Ranipet,North Eastern Zone,summer,borewell,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Ranipet,North Eastern Zone,summer,borewell,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Ranipet,North Eastern Zone,summer,borewell,Cotton,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Ranipet,North Eastern Zone,summer,borewell,Coconut,52.0,0,7,23,23,Weighted Average,Climate,77,safe
+Ranipet,North Eastern Zone,summer,borewell,Banana,52.0,0,10,24,24,Weighted Average,Climate,76,safe
+Ranipet,North Eastern Zone,summer,borewell,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Ranipet,North Eastern Zone,summer,borewell,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Salem,North Western Zone,kharif,rainfed,Green Gram (Moong Dal),56.0,0,6,24,29,Weighted Average,Climate,71,safe
+Salem,North Western Zone,kharif,rainfed,Black Gram (Urad Dal),56.0,0,13,26,31,Weighted Average,Climate,69,safe
+Salem,North Western Zone,rabi,rainfed,Horse Gram,56.0,0,1,23,23,Weighted Average,Climate,77,safe
+Salem,North Western Zone,rabi,rainfed,Mustard (Rapeseed),56.0,0,26,30,30,Weighted Average,Climate,70,safe
+Salem,North Western Zone,rabi,rainfed,Black Gram (Urad Dal),56.0,0,26,30,35,Weighted Average,Climate,65,safe
+Salem,North Western Zone,summer,canal,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Salem,North Western Zone,summer,canal,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Salem,North Western Zone,summer,canal,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Salem,North Western Zone,summer,canal,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Salem,North Western Zone,summer,canal,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Salem,North Western Zone,summer,canal,Cotton,52.0,0,9,24,24,Weighted Average,Climate,76,safe
+Salem,North Western Zone,summer,canal,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Salem,North Western Zone,summer,canal,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Salem,North Western Zone,summer,borewell,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Salem,North Western Zone,summer,borewell,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Salem,North Western Zone,summer,borewell,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Salem,North Western Zone,summer,borewell,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Salem,North Western Zone,summer,borewell,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Salem,North Western Zone,summer,borewell,Cotton,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Salem,North Western Zone,summer,borewell,Coconut,52.0,0,7,23,23,Weighted Average,Climate,77,safe
+Salem,North Western Zone,summer,borewell,Banana,52.0,0,10,24,24,Weighted Average,Climate,76,safe
+Salem,North Western Zone,summer,borewell,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Salem,North Western Zone,summer,borewell,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Sivagangai,Southern Zone,rabi,rainfed,Horse Gram,56.0,0,0,22,22,Weighted Average,Climate,78,safe
+Sivagangai,Southern Zone,rabi,rainfed,Black Gram (Urad Dal),56.0,0,0,22,27,Weighted Average,Climate,73,safe
+Sivagangai,Southern Zone,rabi,rainfed,Finger Millet (Ragi),56.0,0,20,28,28,Weighted Average,Climate,72,safe
+Sivagangai,Southern Zone,summer,canal,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Sivagangai,Southern Zone,summer,canal,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Sivagangai,Southern Zone,summer,canal,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Sivagangai,Southern Zone,summer,canal,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Sivagangai,Southern Zone,summer,canal,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Sivagangai,Southern Zone,summer,canal,Cotton,52.0,0,9,24,24,Weighted Average,Climate,76,safe
+Sivagangai,Southern Zone,summer,canal,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Sivagangai,Southern Zone,summer,canal,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Sivagangai,Southern Zone,summer,borewell,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Sivagangai,Southern Zone,summer,borewell,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Sivagangai,Southern Zone,summer,borewell,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Sivagangai,Southern Zone,summer,borewell,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Sivagangai,Southern Zone,summer,borewell,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Sivagangai,Southern Zone,summer,borewell,Cotton,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Sivagangai,Southern Zone,summer,borewell,Coconut,52.0,0,7,23,23,Weighted Average,Climate,77,safe
+Sivagangai,Southern Zone,summer,borewell,Banana,52.0,0,10,24,24,Weighted Average,Climate,76,safe
+Sivagangai,Southern Zone,summer,borewell,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Sivagangai,Southern Zone,summer,borewell,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Tenkasi,Southern Zone,rabi,rainfed,Horse Gram,56.0,0,9,25,25,Weighted Average,Climate,75,safe
+Thanjavur,Cauvery Delta Zone,rabi,rainfed,Finger Millet (Ragi),56.0,0,0,22,22,Weighted Average,Climate,78,safe
+Thanjavur,Cauvery Delta Zone,rabi,rainfed,Horse Gram,56.0,0,0,22,22,Weighted Average,Climate,78,safe
+Thanjavur,Cauvery Delta Zone,rabi,rainfed,Black Gram (Urad Dal),56.0,0,0,22,27,Weighted Average,Climate,73,safe
+Thanjavur,Cauvery Delta Zone,rabi,rainfed,Sorghum (Jowar),56.0,0,19,28,28,Weighted Average,Climate,72,safe
+Thanjavur,Cauvery Delta Zone,rabi,rainfed,Onion,56.0,0,1,23,28,Weighted Average,Climate,72,safe
+Thanjavur,Cauvery Delta Zone,summer,canal,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Thanjavur,Cauvery Delta Zone,summer,canal,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Thanjavur,Cauvery Delta Zone,summer,canal,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Thanjavur,Cauvery Delta Zone,summer,canal,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Thanjavur,Cauvery Delta Zone,summer,canal,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Thanjavur,Cauvery Delta Zone,summer,canal,Cotton,52.0,0,7,23,23,Weighted Average,Climate,77,safe
+Thanjavur,Cauvery Delta Zone,summer,canal,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Thanjavur,Cauvery Delta Zone,summer,canal,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Thanjavur,Cauvery Delta Zone,summer,borewell,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Thanjavur,Cauvery Delta Zone,summer,borewell,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Thanjavur,Cauvery Delta Zone,summer,borewell,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Thanjavur,Cauvery Delta Zone,summer,borewell,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Thanjavur,Cauvery Delta Zone,summer,borewell,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Thanjavur,Cauvery Delta Zone,summer,borewell,Cotton,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Thanjavur,Cauvery Delta Zone,summer,borewell,Banana,52.0,0,8,23,23,Weighted Average,Climate,77,safe
+Thanjavur,Cauvery Delta Zone,summer,borewell,Coconut,52.0,0,6,23,23,Weighted Average,Climate,77,safe
+Thanjavur,Cauvery Delta Zone,summer,borewell,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Thanjavur,Cauvery Delta Zone,summer,borewell,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Theni,Western Zone,kharif,rainfed,Sesame (Gingelly),56.0,0,12,26,26,Weighted Average,Climate,74,safe
+Theni,Western Zone,kharif,rainfed,Green Gram (Moong Dal),56.0,0,0,22,27,Weighted Average,Climate,73,safe
+Theni,Western Zone,kharif,rainfed,Black Gram (Urad Dal),56.0,0,5,24,29,Weighted Average,Climate,71,safe
+Theni,Western Zone,kharif,rainfed,Pearl Millet (Bajra),56.0,0,27,31,31,Weighted Average,Climate,69,safe
+Theni,Western Zone,rabi,rainfed,Horse Gram,56.0,0,0,22,22,Weighted Average,Climate,78,safe
+Theni,Western Zone,rabi,rainfed,Black Gram (Urad Dal),56.0,0,17,28,33,Weighted Average,Climate,67,safe
+Tiruchirappalli,Cauvery Delta Zone,rabi,rainfed,Horse Gram,56.0,0,6,24,24,Weighted Average,Climate,76,safe
+Tiruchirappalli,Cauvery Delta Zone,summer,canal,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruchirappalli,Cauvery Delta Zone,summer,canal,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruchirappalli,Cauvery Delta Zone,summer,canal,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruchirappalli,Cauvery Delta Zone,summer,canal,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruchirappalli,Cauvery Delta Zone,summer,canal,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruchirappalli,Cauvery Delta Zone,summer,canal,Cotton,52.0,0,11,24,24,Weighted Average,Climate,76,safe
+Tiruchirappalli,Cauvery Delta Zone,summer,canal,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Tiruchirappalli,Cauvery Delta Zone,summer,canal,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Tiruchirappalli,Cauvery Delta Zone,summer,borewell,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruchirappalli,Cauvery Delta Zone,summer,borewell,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruchirappalli,Cauvery Delta Zone,summer,borewell,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruchirappalli,Cauvery Delta Zone,summer,borewell,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruchirappalli,Cauvery Delta Zone,summer,borewell,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruchirappalli,Cauvery Delta Zone,summer,borewell,Cotton,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruchirappalli,Cauvery Delta Zone,summer,borewell,Coconut,52.0,0,8,23,23,Weighted Average,Climate,77,safe
+Tiruchirappalli,Cauvery Delta Zone,summer,borewell,Banana,52.0,0,11,24,24,Weighted Average,Climate,76,safe
+Tiruchirappalli,Cauvery Delta Zone,summer,borewell,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Tiruchirappalli,Cauvery Delta Zone,summer,borewell,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Tirunelveli,Southern Zone,rabi,rainfed,Horse Gram,56.0,0,2,23,23,Weighted Average,Climate,77,safe
+Tirunelveli,Southern Zone,summer,canal,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tirunelveli,Southern Zone,summer,canal,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tirunelveli,Southern Zone,summer,canal,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tirunelveli,Southern Zone,summer,canal,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tirunelveli,Southern Zone,summer,canal,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tirunelveli,Southern Zone,summer,canal,Cotton,52.0,0,11,24,24,Weighted Average,Climate,76,safe
+Tirunelveli,Southern Zone,summer,canal,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Tirunelveli,Southern Zone,summer,canal,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Tirunelveli,Southern Zone,summer,borewell,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tirunelveli,Southern Zone,summer,borewell,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tirunelveli,Southern Zone,summer,borewell,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tirunelveli,Southern Zone,summer,borewell,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tirunelveli,Southern Zone,summer,borewell,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tirunelveli,Southern Zone,summer,borewell,Cotton,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tirunelveli,Southern Zone,summer,borewell,Coconut,52.0,0,8,23,23,Weighted Average,Climate,77,safe
+Tirunelveli,Southern Zone,summer,borewell,Banana,52.0,0,11,24,24,Weighted Average,Climate,76,safe
+Tirunelveli,Southern Zone,summer,borewell,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Tirunelveli,Southern Zone,summer,borewell,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Tirupattur,North Eastern Zone,rabi,rainfed,Horse Gram,56.0,0,0,22,22,Weighted Average,Climate,78,safe
+Tirupattur,North Eastern Zone,rabi,rainfed,Black Gram (Urad Dal),56.0,0,1,23,28,Weighted Average,Climate,72,safe
+Tiruvallur,North Eastern Zone,rabi,rainfed,Finger Millet (Ragi),56.0,0,0,22,22,Weighted Average,Climate,78,safe
+Tiruvallur,North Eastern Zone,rabi,rainfed,Horse Gram,56.0,0,0,22,22,Weighted Average,Climate,78,safe
+Tiruvallur,North Eastern Zone,rabi,rainfed,Sorghum (Jowar),56.0,0,8,25,25,Weighted Average,Climate,75,safe
+Tiruvallur,North Eastern Zone,rabi,rainfed,Black Gram (Urad Dal),56.0,0,0,22,27,Weighted Average,Climate,73,safe
+Tiruvallur,North Eastern Zone,rabi,rainfed,Onion,56.0,0,0,22,27,Weighted Average,Climate,73,safe
+Tiruvallur,North Eastern Zone,rabi,rainfed,Groundnut (Peanut),56.0,0,17,28,28,Weighted Average,Climate,72,safe
+Tiruvallur,North Eastern Zone,rabi,rainfed,Maize (Corn),56.0,0,26,30,30,Weighted Average,Climate,70,safe
+Tiruvallur,North Eastern Zone,rabi,rainfed,Tomato,56.0,0,17,28,33,Weighted Average,Climate,67,safe
+Tiruvallur,North Eastern Zone,summer,canal,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruvallur,North Eastern Zone,summer,canal,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruvallur,North Eastern Zone,summer,canal,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruvallur,North Eastern Zone,summer,canal,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruvallur,North Eastern Zone,summer,canal,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruvallur,North Eastern Zone,summer,canal,Cotton,52.0,0,7,23,23,Weighted Average,Climate,77,safe
+Tiruvallur,North Eastern Zone,summer,canal,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Tiruvallur,North Eastern Zone,summer,canal,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Tiruvallur,North Eastern Zone,summer,borewell,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruvallur,North Eastern Zone,summer,borewell,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruvallur,North Eastern Zone,summer,borewell,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruvallur,North Eastern Zone,summer,borewell,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruvallur,North Eastern Zone,summer,borewell,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruvallur,North Eastern Zone,summer,borewell,Cotton,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruvallur,North Eastern Zone,summer,borewell,Banana,52.0,0,8,23,23,Weighted Average,Climate,77,safe
+Tiruvallur,North Eastern Zone,summer,borewell,Coconut,52.0,0,6,23,23,Weighted Average,Climate,77,safe
+Tiruvallur,North Eastern Zone,summer,borewell,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Tiruvallur,North Eastern Zone,summer,borewell,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Tiruvannamalai,North Eastern Zone,rabi,rainfed,Horse Gram,56.0,0,0,22,22,Weighted Average,Climate,78,safe
+Tiruvannamalai,North Eastern Zone,rabi,rainfed,Finger Millet (Ragi),56.0,0,8,25,25,Weighted Average,Climate,75,safe
+Tiruvannamalai,North Eastern Zone,rabi,rainfed,Black Gram (Urad Dal),56.0,0,0,22,27,Weighted Average,Climate,73,safe
+Tiruvannamalai,North Eastern Zone,rabi,rainfed,Onion,56.0,0,14,27,32,Weighted Average,Climate,68,safe
+Tiruvannamalai,North Eastern Zone,summer,canal,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruvannamalai,North Eastern Zone,summer,canal,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruvannamalai,North Eastern Zone,summer,canal,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruvannamalai,North Eastern Zone,summer,canal,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruvannamalai,North Eastern Zone,summer,canal,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruvannamalai,North Eastern Zone,summer,canal,Cotton,52.0,0,8,23,23,Weighted Average,Climate,77,safe
+Tiruvannamalai,North Eastern Zone,summer,canal,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Tiruvannamalai,North Eastern Zone,summer,canal,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Tiruvannamalai,North Eastern Zone,summer,borewell,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruvannamalai,North Eastern Zone,summer,borewell,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruvannamalai,North Eastern Zone,summer,borewell,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruvannamalai,North Eastern Zone,summer,borewell,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruvannamalai,North Eastern Zone,summer,borewell,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruvannamalai,North Eastern Zone,summer,borewell,Cotton,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruvannamalai,North Eastern Zone,summer,borewell,Coconut,52.0,0,6,23,23,Weighted Average,Climate,77,safe
+Tiruvannamalai,North Eastern Zone,summer,borewell,Banana,52.0,0,9,24,24,Weighted Average,Climate,76,safe
+Tiruvannamalai,North Eastern Zone,summer,borewell,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Tiruvannamalai,North Eastern Zone,summer,borewell,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Tiruvarur,Cauvery Delta Zone,summer,canal,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruvarur,Cauvery Delta Zone,summer,canal,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruvarur,Cauvery Delta Zone,summer,canal,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruvarur,Cauvery Delta Zone,summer,canal,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruvarur,Cauvery Delta Zone,summer,canal,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruvarur,Cauvery Delta Zone,summer,canal,Cotton,52.0,0,6,23,23,Weighted Average,Climate,77,safe
+Tiruvarur,Cauvery Delta Zone,summer,canal,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Tiruvarur,Cauvery Delta Zone,summer,canal,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Tiruvarur,Cauvery Delta Zone,summer,borewell,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruvarur,Cauvery Delta Zone,summer,borewell,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruvarur,Cauvery Delta Zone,summer,borewell,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruvarur,Cauvery Delta Zone,summer,borewell,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruvarur,Cauvery Delta Zone,summer,borewell,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruvarur,Cauvery Delta Zone,summer,borewell,Cotton,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Tiruvarur,Cauvery Delta Zone,summer,borewell,Coconut,52.0,0,5,22,22,Weighted Average,Climate,78,safe
+Tiruvarur,Cauvery Delta Zone,summer,borewell,Banana,52.0,0,8,23,23,Weighted Average,Climate,77,safe
+Tiruvarur,Cauvery Delta Zone,summer,borewell,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Tiruvarur,Cauvery Delta Zone,summer,borewell,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Vellore,North Eastern Zone,rabi,rainfed,Horse Gram,56.0,0,0,22,22,Weighted Average,Climate,78,safe
+Vellore,North Eastern Zone,rabi,rainfed,Black Gram (Urad Dal),56.0,0,0,22,27,Weighted Average,Climate,73,safe
+Vellore,North Eastern Zone,rabi,rainfed,Finger Millet (Ragi),56.0,0,18,28,28,Weighted Average,Climate,72,safe
+Vellore,North Eastern Zone,rabi,rainfed,Onion,56.0,0,25,30,35,Weighted Average,Climate,65,safe
+Vellore,North Eastern Zone,summer,canal,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Vellore,North Eastern Zone,summer,canal,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Vellore,North Eastern Zone,summer,canal,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Vellore,North Eastern Zone,summer,canal,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Vellore,North Eastern Zone,summer,canal,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Vellore,North Eastern Zone,summer,canal,Cotton,52.0,0,9,24,24,Weighted Average,Climate,76,safe
+Vellore,North Eastern Zone,summer,canal,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Vellore,North Eastern Zone,summer,canal,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Vellore,North Eastern Zone,summer,borewell,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Vellore,North Eastern Zone,summer,borewell,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Vellore,North Eastern Zone,summer,borewell,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Vellore,North Eastern Zone,summer,borewell,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Vellore,North Eastern Zone,summer,borewell,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Vellore,North Eastern Zone,summer,borewell,Cotton,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Vellore,North Eastern Zone,summer,borewell,Coconut,52.0,0,7,23,23,Weighted Average,Climate,77,safe
+Vellore,North Eastern Zone,summer,borewell,Banana,52.0,0,10,24,24,Weighted Average,Climate,76,safe
+Vellore,North Eastern Zone,summer,borewell,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Vellore,North Eastern Zone,summer,borewell,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Viluppuram,North Eastern Zone,rabi,rainfed,Horse Gram,56.0,0,0,22,22,Weighted Average,Climate,78,safe
+Viluppuram,North Eastern Zone,rabi,rainfed,Finger Millet (Ragi),56.0,0,6,24,24,Weighted Average,Climate,76,safe
+Viluppuram,North Eastern Zone,rabi,rainfed,Black Gram (Urad Dal),56.0,0,0,22,27,Weighted Average,Climate,73,safe
+Viluppuram,North Eastern Zone,rabi,rainfed,Onion,56.0,0,12,26,31,Weighted Average,Climate,69,safe
+Viluppuram,North Eastern Zone,summer,canal,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Viluppuram,North Eastern Zone,summer,canal,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Viluppuram,North Eastern Zone,summer,canal,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Viluppuram,North Eastern Zone,summer,canal,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Viluppuram,North Eastern Zone,summer,canal,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Viluppuram,North Eastern Zone,summer,canal,Cotton,52.0,0,8,23,23,Weighted Average,Climate,77,safe
+Viluppuram,North Eastern Zone,summer,canal,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Viluppuram,North Eastern Zone,summer,canal,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Viluppuram,North Eastern Zone,summer,borewell,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Viluppuram,North Eastern Zone,summer,borewell,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Viluppuram,North Eastern Zone,summer,borewell,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Viluppuram,North Eastern Zone,summer,borewell,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Viluppuram,North Eastern Zone,summer,borewell,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Viluppuram,North Eastern Zone,summer,borewell,Cotton,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Viluppuram,North Eastern Zone,summer,borewell,Coconut,52.0,0,6,23,23,Weighted Average,Climate,77,safe
+Viluppuram,North Eastern Zone,summer,borewell,Banana,52.0,0,9,24,24,Weighted Average,Climate,76,safe
+Viluppuram,North Eastern Zone,summer,borewell,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Viluppuram,North Eastern Zone,summer,borewell,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Virudhunagar,Southern Zone,rabi,rainfed,Horse Gram,56.0,0,0,22,22,Weighted Average,Climate,78,safe
+Virudhunagar,Southern Zone,rabi,rainfed,Black Gram (Urad Dal),56.0,0,17,28,33,Weighted Average,Climate,67,safe
+Virudhunagar,Southern Zone,summer,canal,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Virudhunagar,Southern Zone,summer,canal,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Virudhunagar,Southern Zone,summer,canal,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Virudhunagar,Southern Zone,summer,canal,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Virudhunagar,Southern Zone,summer,canal,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Virudhunagar,Southern Zone,summer,canal,Cotton,52.0,0,10,24,24,Weighted Average,Climate,76,safe
+Virudhunagar,Southern Zone,summer,canal,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Virudhunagar,Southern Zone,summer,canal,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Virudhunagar,Southern Zone,summer,borewell,Pearl Millet (Bajra),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Virudhunagar,Southern Zone,summer,borewell,Finger Millet (Ragi),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Virudhunagar,Southern Zone,summer,borewell,Groundnut (Peanut),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Virudhunagar,Southern Zone,summer,borewell,Sesame (Gingelly),52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Virudhunagar,Southern Zone,summer,borewell,Sunflower,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Virudhunagar,Southern Zone,summer,borewell,Cotton,52.0,0,0,21,21,Weighted Average,Climate,79,safe
+Virudhunagar,Southern Zone,summer,borewell,Coconut,52.0,0,8,23,23,Weighted Average,Climate,77,safe
+Virudhunagar,Southern Zone,summer,borewell,Banana,52.0,0,10,24,24,Weighted Average,Climate,76,safe
+Virudhunagar,Southern Zone,summer,borewell,Green Gram (Moong Dal),52.0,0,0,21,26,Weighted Average,Climate,74,safe
+Virudhunagar,Southern Zone,summer,borewell,Tomato,52.0,0,0,21,26,Weighted Average,Climate,74,safe

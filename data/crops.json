@@ -45,7 +45,9 @@
     "msp_covered": true,
     "msp_price_per_qtl": 2369,
     "msp_year": "2025-26",
-    "image": "assets/crops/rice_paddy.png"
+    "image": "assets/crops/rice_paddy.png",
+    "ph_min": 5.5,
+    "ph_max": 8.0
   },
   {
     "id": "wheat",
@@ -92,7 +94,9 @@
     "msp_covered": true,
     "msp_price_per_qtl": 2425,
     "msp_year": "2025-26",
-    "image": "assets/crops/wheat.png"
+    "image": "assets/crops/wheat.png",
+    "ph_min": 6.0,
+    "ph_max": 7.5
   },
   {
     "id": "maize",
@@ -140,7 +144,9 @@
     "msp_covered": true,
     "msp_price_per_qtl": 2090,
     "msp_year": "2025-26",
-    "image": "assets/crops/maize.png"
+    "image": "assets/crops/maize.png",
+    "ph_min": 6.0,
+    "ph_max": 7.5
   },
   {
     "id": "sorghum",
@@ -188,7 +194,9 @@
     "msp_covered": true,
     "msp_price_per_qtl": 3371,
     "msp_year": "2025-26",
-    "image": "assets/crops/sorghum.png"
+    "image": "assets/crops/sorghum.png",
+    "ph_min": 5.5,
+    "ph_max": 7.5
   },
   {
     "id": "pearl_millet",
@@ -235,7 +243,9 @@
     "msp_covered": true,
     "msp_price_per_qtl": 2625,
     "msp_year": "2025-26",
-    "image": "assets/crops/pearl_millet.png"
+    "image": "assets/crops/pearl_millet.png",
+    "ph_min": 5.5,
+    "ph_max": 7.5
   },
   {
     "id": "finger_millet",
@@ -245,7 +255,9 @@
     "water_need_mm_min": 350,
     "water_need_mm_max": 500,
     "seasons": [
-      "kharif"
+      "kharif",
+      "rabi",
+      "summer"
     ],
     "growth_duration_days_min": 105,
     "growth_duration_days_max": 140,
@@ -261,7 +273,7 @@
     "description": "Nutritious millet rich in calcium. Traditional crop in hilly and semi-arid regions.",
     "sources": {
       "water_requirement": "FAO Table 5: Sorghum/Millet category; TNAU: ragi ~350â€“500 mm",
-      "season_calendar": "ICAR: Kharif (Junâ€“Jul sowing in Karnataka, TN hills)",
+      "season_calendar": "TNAU Agritech Portal (Ragi): Rainfed Kharif (Adipattam, Jun-Jul), Rabi/Winter (Purattasi, Sep-Oct), and Summer Irrigated (Thai/Margazhi, Jan-Feb)",
       "market_volatility": "data.gov.in: niche market, stable demand; low volatility",
       "rotation": "ICAR: finger millet benefits from horsegram/groundnut predecessor"
     },
@@ -280,7 +292,9 @@
     "msp_covered": true,
     "msp_price_per_qtl": 4290,
     "msp_year": "2025-26",
-    "image": "assets/crops/finger_millet.png"
+    "image": "assets/crops/finger_millet.png",
+    "ph_min": 5.5,
+    "ph_max": 7.5
   },
   {
     "id": "groundnut",
@@ -331,7 +345,9 @@
     "msp_covered": true,
     "msp_price_per_qtl": 6783,
     "msp_year": "2025-26",
-    "image": "assets/crops/groundnut.png"
+    "image": "assets/crops/groundnut.png",
+    "ph_min": 6.0,
+    "ph_max": 7.5
   },
   {
     "id": "sesame",
@@ -379,7 +395,9 @@
     "msp_covered": true,
     "msp_price_per_qtl": 9267,
     "msp_year": "2025-26",
-    "image": "assets/crops/sesame.png"
+    "image": "assets/crops/sesame.png",
+    "ph_min": 6.0,
+    "ph_max": 7.5
   },
   {
     "id": "sunflower",
@@ -426,7 +444,9 @@
     "msp_covered": true,
     "msp_price_per_qtl": 7280,
     "msp_year": "2025-26",
-    "image": "assets/crops/sunflower.png"
+    "image": "assets/crops/sunflower.png",
+    "ph_min": 6.0,
+    "ph_max": 7.5
   },
   {
     "id": "cotton",
@@ -436,7 +456,9 @@
     "water_need_mm_min": 700,
     "water_need_mm_max": 1300,
     "seasons": [
-      "kharif"
+      "kharif",
+      "rabi",
+      "summer"
     ],
     "growth_duration_days_min": 150,
     "growth_duration_days_max": 195,
@@ -454,7 +476,7 @@
     "description": "Major fibre cash crop with long duration. Requires careful pest management.",
     "sources": {
       "water_requirement": "FAO Table 5: Cotton 700â€“1300 mm",
-      "season_calendar": "ICAR: Kharif (Junâ€“Jul sowing; Octâ€“Jan picking)",
+      "season_calendar": "TNAU Agritech Portal (Cotton): Winter Irrigated (Aug-Sep), Rainfed (Sep-Oct), and Summer Irrigated (Chithirai pattam, Feb-Mar)",
       "market_volatility": "CCI/PIB 2023-24: lowest Cotlook A-Index spread in 9 years; low volatility",
       "rotation": "ICAR: cotton-cotton increases bollworm/wilt; legume rotation critical"
     },
@@ -473,7 +495,9 @@
     "msp_covered": true,
     "msp_price_per_qtl": 7521,
     "msp_year": "2025-26",
-    "image": "assets/crops/cotton.png"
+    "image": "assets/crops/cotton.png",
+    "ph_min": 6.0,
+    "ph_max": 8.0
   },
   {
     "id": "sugarcane",
@@ -520,7 +544,9 @@
     "msp_covered": true,
     "msp_price_per_qtl": 340,
     "msp_year": "2025-26",
-    "image": "assets/crops/sugarcane.png"
+    "image": "assets/crops/sugarcane.png",
+    "ph_min": 6.0,
+    "ph_max": 7.5
   },
   {
     "id": "black_gram",
@@ -568,7 +594,9 @@
     "msp_covered": true,
     "msp_price_per_qtl": 7400,
     "msp_year": "2025-26",
-    "image": "assets/crops/black_gram.png"
+    "image": "assets/crops/black_gram.png",
+    "ph_min": 6.0,
+    "ph_max": 7.5
   },
   {
     "id": "green_gram",
@@ -617,7 +645,9 @@
     "msp_covered": true,
     "msp_price_per_qtl": 8682,
     "msp_year": "2025-26",
-    "image": "assets/crops/green_gram.png"
+    "image": "assets/crops/green_gram.png",
+    "ph_min": 6.0,
+    "ph_max": 7.5
   },
   {
     "id": "red_gram",
@@ -664,7 +694,9 @@
     "msp_covered": true,
     "msp_price_per_qtl": 7550,
     "msp_year": "2025-26",
-    "image": "assets/crops/red_gram.png"
+    "image": "assets/crops/red_gram.png",
+    "ph_min": 6.0,
+    "ph_max": 7.5
   },
   {
     "id": "soybean",
@@ -712,7 +744,9 @@
     "msp_covered": true,
     "msp_price_per_qtl": 4892,
     "msp_year": "2025-26",
-    "image": "assets/crops/soybean.png"
+    "image": "assets/crops/soybean.png",
+    "ph_min": 6.0,
+    "ph_max": 7.5
   },
   {
     "id": "tomato",
@@ -764,7 +798,9 @@
     "msp_covered": false,
     "msp_price_per_qtl": null,
     "msp_year": null,
-    "image": "assets/crops/tomato.png"
+    "image": "assets/crops/tomato.png",
+    "ph_min": 6.0,
+    "ph_max": 7.5
   },
   {
     "id": "onion",
@@ -813,7 +849,9 @@
     "msp_covered": false,
     "msp_price_per_qtl": null,
     "msp_year": null,
-    "image": "assets/crops/onion.png"
+    "image": "assets/crops/onion.png",
+    "ph_min": 6.0,
+    "ph_max": 7.5
   },
   {
     "id": "chilli",
@@ -864,7 +902,9 @@
     "msp_covered": false,
     "msp_price_per_qtl": null,
     "msp_year": null,
-    "image": "assets/crops/chilli.png"
+    "image": "assets/crops/chilli.png",
+    "ph_min": 6.0,
+    "ph_max": 7.5
   },
   {
     "id": "banana",
@@ -912,7 +952,9 @@
     "msp_covered": false,
     "msp_price_per_qtl": null,
     "msp_year": null,
-    "image": "assets/crops/banana.png"
+    "image": "assets/crops/banana.png",
+    "ph_min": 6.0,
+    "ph_max": 7.5
   },
   {
     "id": "turmeric",
@@ -939,7 +981,7 @@
     ],
     "description": "High-value spice with medicinal properties. Erode district is India's turmeric capital.",
     "sources": {
-      "water_requirement": "TNAU/ICAR: turmeric ~600â€“800 mm across 8-month cycle",
+      "water_requirement": "TNAU Agritech Portal (Turmeric): ~1200-1280 mm across full 7-9 month multi-monsoon cycle (~600-800 mm effective demand per monsoon season); requires raised beds to prevent rhizome rot",
       "season_calendar": "ICAR: Kharif (Junâ€“Jul planting; Janâ€“Mar harvest)",
       "market_volatility": "Agmarknet: moderate-high; export-driven demand creates swings",
       "rotation": "ICAR: turmeric-turmeric causes rhizome rot; cereal rotation essential"
@@ -959,7 +1001,9 @@
     "msp_covered": false,
     "msp_price_per_qtl": null,
     "msp_year": null,
-    "image": "assets/crops/turmeric.png"
+    "image": "assets/crops/turmeric.png",
+    "ph_min": 5.0,
+    "ph_max": 7.5
   },
   {
     "id": "potato",
@@ -1008,13 +1052,15 @@
     "msp_covered": false,
     "msp_price_per_qtl": null,
     "msp_year": null,
-    "image": "assets/crops/potato.png"
+    "image": "assets/crops/potato.png",
+    "ph_min": 4.8,
+    "ph_max": 6.5
   },
   {
     "id": "coconut",
     "name": "Coconut",
     "category": "Plantation",
-    "water_requirement": "medium",
+    "water_requirement": "high",
     "water_need_mm_min": 1300,
     "water_need_mm_max": 2000,
     "seasons": [
@@ -1030,7 +1076,7 @@
     "good_predecessors": [],
     "description": "Perennial plantation with multiple uses. Relatively low-maintenance once established.",
     "sources": {
-      "water_requirement": "FAO: coconut palm ~600â€“800 mm well-distributed rainfall; not in FAO Table 5 main crops",
+      "water_requirement": "TNAU Agritech Portal (Coconut): 1500-2000 mm/year well-distributed annual rainfall; supplemental drip/basin irrigation required in dry months",
       "season_calendar": "ICAR: perennial; plantable all seasons with irrigation",
       "market_volatility": "Agmarknet: low-medium; copra prices have limited domestic variation",
       "rotation": "ICAR: perennial plantation; not rotation-sensitive"
@@ -1050,7 +1096,9 @@
     "msp_covered": true,
     "msp_price_per_qtl": 3400,
     "msp_year": "2025-26",
-    "image": "assets/crops/coconut.png"
+    "image": "assets/crops/coconut.png",
+    "ph_min": 5.5,
+    "ph_max": 8.0
   },
   {
     "id": "horsegram",
@@ -1096,7 +1144,9 @@
     "msp_covered": false,
     "msp_price_per_qtl": null,
     "msp_year": null,
-    "image": "assets/crops/horsegram.png"
+    "image": "assets/crops/horsegram.png",
+    "ph_min": 5.5,
+    "ph_max": 7.5
   },
   {
     "id": "ginger",
@@ -1143,7 +1193,9 @@
     "msp_covered": false,
     "msp_price_per_qtl": null,
     "msp_year": null,
-    "image": "assets/crops/ginger.png"
+    "image": "assets/crops/ginger.png",
+    "ph_min": 5.5,
+    "ph_max": 7.0
   },
   {
     "id": "mustard",
@@ -1171,7 +1223,7 @@
     "description": "India's second-largest rabi oilseed. Grown extensively in Rajasthan, MP, and UP.",
     "sources": {
       "water_requirement": "FAO Table 5: Cabbage 350â€“500 mm (Brassica vegetable reference); mustard similar",
-      "season_calendar": "ICAR: Rabi (Octâ€“Nov sowing); major oilseed in eastern/northern India",
+      "season_calendar": "ICAR / TNAU Agronomy Reference: Rabi cool-season crop (18-25C optimum); confined to cool elevated zones in Tamil Nadu",
       "market_volatility": "Agmarknet: moderate; edible oil demand provides floor",
       "rotation": "ICAR: mustard-mustard causes Alternaria blight; cereal rotation preferred"
     },
@@ -1182,7 +1234,7 @@
     "good_predecessor_families": [
       "Fabaceae"
     ],
-    "heat_stress": 35,
+    "heat_stress": 30,
     "cold_stress": 15,
     "yield_potential": 7,
     "market_price": 7,
@@ -1190,6 +1242,8 @@
     "msp_covered": true,
     "msp_price_per_qtl": 5950,
     "msp_year": "2025-26",
-    "image": "assets/crops/mustard.png"
+    "image": "assets/crops/mustard.png",
+    "ph_min": 6.0,
+    "ph_max": 7.5
   }
 ]

@@ -1,0 +1,343 @@
+district_id,district,agro_climatic_zone,season,irrigation,total_crops,feasible_crops,infeasible_crops,highly_suitable_count,moderately_suitable_count,low_unsuitable_count,mean_suitability,max_suitability,top_crop,top_crop_score
+ariyalur,Ariyalur,Cauvery Delta Zone,kharif,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+ariyalur,Ariyalur,Cauvery Delta Zone,kharif,canal,25,16,9,16,0,9,56.76,91,Maize (Corn),91
+ariyalur,Ariyalur,Cauvery Delta Zone,kharif,borewell,25,20,5,20,0,5,71.12,91,Rice (Paddy),91
+ariyalur,Ariyalur,Cauvery Delta Zone,rabi,rainfed,25,4,21,4,0,21,11.52,78,Horse Gram,78
+ariyalur,Ariyalur,Cauvery Delta Zone,rabi,canal,25,11,14,11,0,14,39.24,91,Maize (Corn),91
+ariyalur,Ariyalur,Cauvery Delta Zone,rabi,borewell,25,15,10,15,0,10,53.64,91,Rice (Paddy),91
+ariyalur,Ariyalur,Cauvery Delta Zone,summer,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+ariyalur,Ariyalur,Cauvery Delta Zone,summer,canal,25,8,17,8,0,17,24.8,79,Pearl Millet (Bajra),79
+ariyalur,Ariyalur,Cauvery Delta Zone,summer,borewell,25,10,15,10,0,15,31,79,Pearl Millet (Bajra),79
+chengalpattu,Chengalpattu,North Eastern Zone,kharif,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+chengalpattu,Chengalpattu,North Eastern Zone,kharif,canal,25,16,9,16,0,9,56.72,91,Maize (Corn),91
+chengalpattu,Chengalpattu,North Eastern Zone,kharif,borewell,25,20,5,20,0,5,71.08,91,Rice (Paddy),91
+chengalpattu,Chengalpattu,North Eastern Zone,rabi,rainfed,25,4,21,4,0,21,11.76,78,Horse Gram,78
+chengalpattu,Chengalpattu,North Eastern Zone,rabi,canal,25,11,14,11,0,14,39.24,91,Maize (Corn),91
+chengalpattu,Chengalpattu,North Eastern Zone,rabi,borewell,25,15,10,15,0,10,53.68,91,Rice (Paddy),91
+chengalpattu,Chengalpattu,North Eastern Zone,summer,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+chengalpattu,Chengalpattu,North Eastern Zone,summer,canal,25,8,17,8,0,17,28.64,91,Pearl Millet (Bajra),91
+chengalpattu,Chengalpattu,North Eastern Zone,summer,borewell,25,10,15,10,0,15,35.8,91,Pearl Millet (Bajra),91
+chennai,Chennai,North Eastern Zone,kharif,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+chennai,Chennai,North Eastern Zone,kharif,canal,25,16,9,16,0,9,54.2,87,Maize (Corn),87
+chennai,Chennai,North Eastern Zone,kharif,borewell,25,20,5,20,0,5,67.92,87,Rice (Paddy),87
+chennai,Chennai,North Eastern Zone,rabi,rainfed,25,8,17,0,0,25,5.8,20.0,Maize (Corn),20.0
+chennai,Chennai,North Eastern Zone,rabi,canal,25,14,11,14,0,11,47.28,87,Maize (Corn),87
+chennai,Chennai,North Eastern Zone,rabi,borewell,25,15,10,15,0,10,51.36,87,Rice (Paddy),87
+chennai,Chennai,North Eastern Zone,summer,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+chennai,Chennai,North Eastern Zone,summer,canal,25,8,17,8,0,17,23.56,75,Pearl Millet (Bajra),75
+chennai,Chennai,North Eastern Zone,summer,borewell,25,10,15,10,0,15,29.48,75,Pearl Millet (Bajra),75
+coimbatore,Coimbatore,Western Zone,kharif,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+coimbatore,Coimbatore,Western Zone,kharif,canal,25,16,9,16,0,9,56.72,91,Maize (Corn),91
+coimbatore,Coimbatore,Western Zone,kharif,borewell,25,20,5,20,0,5,71.08,91,Rice (Paddy),91
+coimbatore,Coimbatore,Western Zone,rabi,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+coimbatore,Coimbatore,Western Zone,rabi,canal,25,11,14,11,0,14,39.2,91,Maize (Corn),91
+coimbatore,Coimbatore,Western Zone,rabi,borewell,25,15,10,15,0,10,53.44,91,Rice (Paddy),91
+coimbatore,Coimbatore,Western Zone,summer,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+coimbatore,Coimbatore,Western Zone,summer,canal,25,8,17,8,0,17,28.6,91,Pearl Millet (Bajra),91
+coimbatore,Coimbatore,Western Zone,summer,borewell,25,10,15,10,0,15,35.8,91,Pearl Millet (Bajra),91
+cuddalore,Cuddalore,North Eastern Zone,kharif,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+cuddalore,Cuddalore,North Eastern Zone,kharif,canal,25,16,9,16,0,9,56.76,91,Maize (Corn),91
+cuddalore,Cuddalore,North Eastern Zone,kharif,borewell,25,20,5,20,0,5,71.12,91,Rice (Paddy),91
+cuddalore,Cuddalore,North Eastern Zone,rabi,rainfed,25,5,20,4,1,20,14.56,78,Finger Millet (Ragi),78
+cuddalore,Cuddalore,North Eastern Zone,rabi,canal,25,11,14,11,0,14,39.24,91,Maize (Corn),91
+cuddalore,Cuddalore,North Eastern Zone,rabi,borewell,25,15,10,15,0,10,53.68,91,Rice (Paddy),91
+cuddalore,Cuddalore,North Eastern Zone,summer,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+cuddalore,Cuddalore,North Eastern Zone,summer,canal,25,8,17,8,0,17,24.8,79,Pearl Millet (Bajra),79
+cuddalore,Cuddalore,North Eastern Zone,summer,borewell,25,10,15,10,0,15,31,79,Pearl Millet (Bajra),79
+dharmapuri,Dharmapuri,North Western Zone,kharif,rainfed,25,2,23,2,0,23,5.6,71,Green Gram (Moong Dal),71
+dharmapuri,Dharmapuri,North Western Zone,kharif,canal,25,16,9,16,0,9,56.8,91,Maize (Corn),91
+dharmapuri,Dharmapuri,North Western Zone,kharif,borewell,25,20,5,20,0,5,71.2,91,Rice (Paddy),91
+dharmapuri,Dharmapuri,North Western Zone,rabi,rainfed,25,3,22,3,0,22,8.48,77,Horse Gram,77
+dharmapuri,Dharmapuri,North Western Zone,rabi,canal,25,13,12,13,0,12,46.52,91,Maize (Corn),91
+dharmapuri,Dharmapuri,North Western Zone,rabi,borewell,25,17,8,17,0,8,60.84,91,Rice (Paddy),91
+dharmapuri,Dharmapuri,North Western Zone,summer,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+dharmapuri,Dharmapuri,North Western Zone,summer,canal,25,8,17,8,0,17,24.76,79,Pearl Millet (Bajra),79
+dharmapuri,Dharmapuri,North Western Zone,summer,borewell,25,10,15,10,0,15,31,79,Pearl Millet (Bajra),79
+dindigul,Dindigul,Western Zone,kharif,rainfed,25,2,23,2,0,23,5.32,68,Green Gram (Moong Dal),68
+dindigul,Dindigul,Western Zone,kharif,canal,25,16,9,16,0,9,56.76,91,Maize (Corn),91
+dindigul,Dindigul,Western Zone,kharif,borewell,25,20,5,20,0,5,71.16,91,Rice (Paddy),91
+dindigul,Dindigul,Western Zone,rabi,rainfed,25,2,23,2,0,23,5.88,78,Horse Gram,78
+dindigul,Dindigul,Western Zone,rabi,canal,25,11,14,11,0,14,39.24,91,Maize (Corn),91
+dindigul,Dindigul,Western Zone,rabi,borewell,25,15,10,15,0,10,53.6,91,Rice (Paddy),91
+dindigul,Dindigul,Western Zone,summer,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+dindigul,Dindigul,Western Zone,summer,canal,25,8,17,8,0,17,28.6,91,Pearl Millet (Bajra),91
+dindigul,Dindigul,Western Zone,summer,borewell,25,10,15,10,0,15,35.8,91,Pearl Millet (Bajra),91
+erode,Erode,Western Zone,kharif,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+erode,Erode,Western Zone,kharif,canal,25,16,9,16,0,9,56.76,91,Maize (Corn),91
+erode,Erode,Western Zone,kharif,borewell,25,20,5,20,0,5,71.12,91,Rice (Paddy),91
+erode,Erode,Western Zone,rabi,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+erode,Erode,Western Zone,rabi,canal,25,11,14,11,0,14,39.24,91,Maize (Corn),91
+erode,Erode,Western Zone,rabi,borewell,25,15,10,15,0,10,53.48,91,Rice (Paddy),91
+erode,Erode,Western Zone,summer,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+erode,Erode,Western Zone,summer,canal,25,8,17,8,0,17,28.6,91,Pearl Millet (Bajra),91
+erode,Erode,Western Zone,summer,borewell,25,10,15,10,0,15,35.8,91,Pearl Millet (Bajra),91
+kallakurichi,Kallakurichi,North Eastern Zone,kharif,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+kallakurichi,Kallakurichi,North Eastern Zone,kharif,canal,25,16,9,16,0,9,56.76,91,Maize (Corn),91
+kallakurichi,Kallakurichi,North Eastern Zone,kharif,borewell,25,20,5,20,0,5,71.12,91,Rice (Paddy),91
+kallakurichi,Kallakurichi,North Eastern Zone,rabi,rainfed,25,5,20,4,0,21,12.64,78,Horse Gram,78
+kallakurichi,Kallakurichi,North Eastern Zone,rabi,canal,25,11,14,11,0,14,39.24,91,Maize (Corn),91
+kallakurichi,Kallakurichi,North Eastern Zone,rabi,borewell,25,15,10,15,0,10,53.68,91,Rice (Paddy),91
+kallakurichi,Kallakurichi,North Eastern Zone,summer,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+kallakurichi,Kallakurichi,North Eastern Zone,summer,canal,25,8,17,8,0,17,24.8,79,Pearl Millet (Bajra),79
+kallakurichi,Kallakurichi,North Eastern Zone,summer,borewell,25,10,15,10,0,15,31,79,Pearl Millet (Bajra),79
+kancheepuram,Kancheepuram,North Eastern Zone,kharif,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+kancheepuram,Kancheepuram,North Eastern Zone,kharif,canal,25,16,9,16,0,9,56.72,91,Maize (Corn),91
+kancheepuram,Kancheepuram,North Eastern Zone,kharif,borewell,25,20,5,20,0,5,71.12,91,Rice (Paddy),91
+kancheepuram,Kancheepuram,North Eastern Zone,rabi,rainfed,25,8,17,8,0,17,23.44,78,Finger Millet (Ragi),78
+kancheepuram,Kancheepuram,North Eastern Zone,rabi,canal,25,13,12,13,0,12,46.04,91,Maize (Corn),91
+kancheepuram,Kancheepuram,North Eastern Zone,rabi,borewell,25,15,10,15,0,10,53.72,91,Rice (Paddy),91
+kancheepuram,Kancheepuram,North Eastern Zone,summer,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+kancheepuram,Kancheepuram,North Eastern Zone,summer,canal,25,8,17,8,0,17,24.8,79,Pearl Millet (Bajra),79
+kancheepuram,Kancheepuram,North Eastern Zone,summer,borewell,25,10,15,10,0,15,31.04,79,Pearl Millet (Bajra),79
+kanyakumari,Kanyakumari,High Rainfall Zone,kharif,rainfed,25,10,15,10,0,15,34.52,90,Pearl Millet (Bajra),90
+kanyakumari,Kanyakumari,High Rainfall Zone,kharif,canal,25,18,7,18,0,7,67.2,96,Maize (Corn),96
+kanyakumari,Kanyakumari,High Rainfall Zone,kharif,borewell,25,20,5,20,0,5,75.32,96,Rice (Paddy),96
+kanyakumari,Kanyakumari,High Rainfall Zone,rabi,rainfed,25,2,23,2,0,23,7,90,Horse Gram,90
+kanyakumari,Kanyakumari,High Rainfall Zone,rabi,canal,25,11,14,11,0,14,41.44,96,Maize (Corn),96
+kanyakumari,Kanyakumari,High Rainfall Zone,rabi,borewell,25,15,10,15,0,10,56.64,96,Rice (Paddy),96
+kanyakumari,Kanyakumari,High Rainfall Zone,summer,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+kanyakumari,Kanyakumari,High Rainfall Zone,summer,canal,25,8,17,8,0,17,30.24,96,Pearl Millet (Bajra),96
+kanyakumari,Kanyakumari,High Rainfall Zone,summer,borewell,25,10,15,10,0,15,37.84,96,Pearl Millet (Bajra),96
+karur,Karur,Southern Zone,kharif,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+karur,Karur,Southern Zone,kharif,canal,25,15,10,15,0,10,53.36,91,Maize (Corn),91
+karur,Karur,Southern Zone,kharif,borewell,25,20,5,20,0,5,71,91,Rice (Paddy),91
+karur,Karur,Southern Zone,rabi,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+karur,Karur,Southern Zone,rabi,canal,25,11,14,11,0,14,39.24,91,Maize (Corn),91
+karur,Karur,Southern Zone,rabi,borewell,25,15,10,15,0,10,53.48,91,Rice (Paddy),91
+karur,Karur,Southern Zone,summer,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+karur,Karur,Southern Zone,summer,canal,25,8,17,8,0,17,24.76,79,Pearl Millet (Bajra),79
+karur,Karur,Southern Zone,summer,borewell,25,10,15,10,0,15,30.96,79,Pearl Millet (Bajra),79
+krishnagiri,Krishnagiri,North Western Zone,kharif,rainfed,25,2,23,2,0,23,5.52,70,Green Gram (Moong Dal),70
+krishnagiri,Krishnagiri,North Western Zone,kharif,canal,25,16,9,16,0,9,56.8,91,Maize (Corn),91
+krishnagiri,Krishnagiri,North Western Zone,kharif,borewell,25,20,5,20,0,5,71.2,91,Rice (Paddy),91
+krishnagiri,Krishnagiri,North Western Zone,rabi,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+krishnagiri,Krishnagiri,North Western Zone,rabi,canal,25,13,12,13,0,12,46.52,91,Maize (Corn),91
+krishnagiri,Krishnagiri,North Western Zone,rabi,borewell,25,17,8,17,0,8,60.76,91,Rice (Paddy),91
+krishnagiri,Krishnagiri,North Western Zone,summer,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+krishnagiri,Krishnagiri,North Western Zone,summer,canal,25,8,17,8,0,17,28.6,91,Pearl Millet (Bajra),91
+krishnagiri,Krishnagiri,North Western Zone,summer,borewell,25,10,15,10,0,15,35.8,91,Pearl Millet (Bajra),91
+madurai,Madurai,Southern Zone,kharif,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+madurai,Madurai,Southern Zone,kharif,canal,25,16,9,16,0,9,56.72,91,Maize (Corn),91
+madurai,Madurai,Southern Zone,kharif,borewell,25,20,5,20,0,5,71.08,91,Rice (Paddy),91
+madurai,Madurai,Southern Zone,rabi,rainfed,25,2,23,2,0,23,5.88,78,Horse Gram,78
+madurai,Madurai,Southern Zone,rabi,canal,25,11,14,11,0,14,39.24,91,Maize (Corn),91
+madurai,Madurai,Southern Zone,rabi,borewell,25,15,10,15,0,10,53.6,91,Rice (Paddy),91
+madurai,Madurai,Southern Zone,summer,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+madurai,Madurai,Southern Zone,summer,canal,25,8,17,8,0,17,24.76,79,Pearl Millet (Bajra),79
+madurai,Madurai,Southern Zone,summer,borewell,25,10,15,10,0,15,31,79,Pearl Millet (Bajra),79
+mayiladuthurai,Mayiladuthurai,Cauvery Delta Zone,kharif,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+mayiladuthurai,Mayiladuthurai,Cauvery Delta Zone,kharif,canal,25,16,9,16,0,9,56.76,91,Maize (Corn),91
+mayiladuthurai,Mayiladuthurai,Cauvery Delta Zone,kharif,borewell,25,20,5,20,0,5,71.12,91,Rice (Paddy),91
+mayiladuthurai,Mayiladuthurai,Cauvery Delta Zone,rabi,rainfed,25,5,20,4,0,21,12.64,78,Horse Gram,78
+mayiladuthurai,Mayiladuthurai,Cauvery Delta Zone,rabi,canal,25,11,14,11,0,14,39.24,91,Maize (Corn),91
+mayiladuthurai,Mayiladuthurai,Cauvery Delta Zone,rabi,borewell,25,15,10,15,0,10,53.68,91,Rice (Paddy),91
+mayiladuthurai,Mayiladuthurai,Cauvery Delta Zone,summer,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+mayiladuthurai,Mayiladuthurai,Cauvery Delta Zone,summer,canal,25,8,17,8,0,17,24.8,79,Pearl Millet (Bajra),79
+mayiladuthurai,Mayiladuthurai,Cauvery Delta Zone,summer,borewell,25,10,15,10,0,15,31,79,Pearl Millet (Bajra),79
+nagapattinam,Nagapattinam,Cauvery Delta Zone,kharif,rainfed,25,2,23,0,0,25,1.2,15.0,Black Gram (Urad Dal),15.0
+nagapattinam,Nagapattinam,Cauvery Delta Zone,kharif,canal,25,16,9,0,0,25,11.4,20,Maize (Corn),20
+nagapattinam,Nagapattinam,Cauvery Delta Zone,kharif,borewell,25,20,5,0,0,25,14.6,20,Rice (Paddy),20
+nagapattinam,Nagapattinam,Cauvery Delta Zone,rabi,rainfed,25,10,15,0,0,25,7.2,20.0,Maize (Corn),20.0
+nagapattinam,Nagapattinam,Cauvery Delta Zone,rabi,canal,25,14,11,0,0,25,10.4,20,Rice (Paddy),20
+nagapattinam,Nagapattinam,Cauvery Delta Zone,rabi,borewell,25,15,10,0,0,25,11.2,20,Rice (Paddy),20
+nagapattinam,Nagapattinam,Cauvery Delta Zone,summer,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+nagapattinam,Nagapattinam,Cauvery Delta Zone,summer,canal,25,8,17,0,0,25,6,20,Pearl Millet (Bajra),20
+nagapattinam,Nagapattinam,Cauvery Delta Zone,summer,borewell,25,10,15,0,0,25,7.6,20,Pearl Millet (Bajra),20
+namakkal,Namakkal,North Western Zone,kharif,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+namakkal,Namakkal,North Western Zone,kharif,canal,25,16,9,16,0,9,56.76,91,Maize (Corn),91
+namakkal,Namakkal,North Western Zone,kharif,borewell,25,20,5,20,0,5,71.12,91,Rice (Paddy),91
+namakkal,Namakkal,North Western Zone,rabi,rainfed,25,1,24,1,0,24,2.92,73,Horse Gram,73
+namakkal,Namakkal,North Western Zone,rabi,canal,25,13,12,13,0,12,46.52,91,Maize (Corn),91
+namakkal,Namakkal,North Western Zone,rabi,borewell,25,17,8,17,0,8,60.8,91,Rice (Paddy),91
+namakkal,Namakkal,North Western Zone,summer,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+namakkal,Namakkal,North Western Zone,summer,canal,25,8,17,8,0,17,24.76,79,Pearl Millet (Bajra),79
+namakkal,Namakkal,North Western Zone,summer,borewell,25,10,15,10,0,15,31,79,Pearl Millet (Bajra),79
+nilgiris,Nilgiris,Hilly Zone,kharif,rainfed,25,15,10,0,0,25,10.8,20,Maize (Corn),20
+nilgiris,Nilgiris,Hilly Zone,kharif,canal,25,19,6,0,0,25,13.8,20,Rice (Paddy),20
+nilgiris,Nilgiris,Hilly Zone,kharif,borewell,25,20,5,0,0,25,14.6,20,Rice (Paddy),20
+nilgiris,Nilgiris,Hilly Zone,rabi,rainfed,25,3,22,0,0,25,2.2,20,Horse Gram,20
+nilgiris,Nilgiris,Hilly Zone,rabi,canal,25,14,11,0,0,25,10.4,20,Wheat,20
+nilgiris,Nilgiris,Hilly Zone,rabi,borewell,25,18,7,0,0,25,13.6,20,Rice (Paddy),20
+nilgiris,Nilgiris,Hilly Zone,summer,rainfed,25,1,24,0,0,25,0.6,15,Green Gram (Moong Dal),15
+nilgiris,Nilgiris,Hilly Zone,summer,canal,25,8,17,0,0,25,6,20,Pearl Millet (Bajra),20
+nilgiris,Nilgiris,Hilly Zone,summer,borewell,25,10,15,0,0,25,7.6,20,Pearl Millet (Bajra),20
+perambalur,Perambalur,Cauvery Delta Zone,kharif,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+perambalur,Perambalur,Cauvery Delta Zone,kharif,canal,25,16,9,16,0,9,56.72,91,Maize (Corn),91
+perambalur,Perambalur,Cauvery Delta Zone,kharif,borewell,25,20,5,20,0,5,71.12,91,Rice (Paddy),91
+perambalur,Perambalur,Cauvery Delta Zone,rabi,rainfed,25,2,23,2,0,23,5.96,78,Horse Gram,78
+perambalur,Perambalur,Cauvery Delta Zone,rabi,canal,25,11,14,11,0,14,39.24,91,Maize (Corn),91
+perambalur,Perambalur,Cauvery Delta Zone,rabi,borewell,25,15,10,15,0,10,53.6,91,Rice (Paddy),91
+perambalur,Perambalur,Cauvery Delta Zone,summer,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+perambalur,Perambalur,Cauvery Delta Zone,summer,canal,25,8,17,8,0,17,24.76,79,Pearl Millet (Bajra),79
+perambalur,Perambalur,Cauvery Delta Zone,summer,borewell,25,10,15,10,0,15,31,79,Pearl Millet (Bajra),79
+pudukkottai,Pudukkottai,Southern Zone,kharif,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+pudukkottai,Pudukkottai,Southern Zone,kharif,canal,25,16,9,16,0,9,56.76,91,Maize (Corn),91
+pudukkottai,Pudukkottai,Southern Zone,kharif,borewell,25,20,5,20,0,5,71.12,91,Rice (Paddy),91
+pudukkottai,Pudukkottai,Southern Zone,rabi,rainfed,25,2,23,2,0,23,5.96,78,Horse Gram,78
+pudukkottai,Pudukkottai,Southern Zone,rabi,canal,25,11,14,11,0,14,39.24,91,Maize (Corn),91
+pudukkottai,Pudukkottai,Southern Zone,rabi,borewell,25,15,10,15,0,10,53.64,91,Rice (Paddy),91
+pudukkottai,Pudukkottai,Southern Zone,summer,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+pudukkottai,Pudukkottai,Southern Zone,summer,canal,25,8,17,8,0,17,24.76,79,Pearl Millet (Bajra),79
+pudukkottai,Pudukkottai,Southern Zone,summer,borewell,25,10,15,10,0,15,31,79,Pearl Millet (Bajra),79
+ramanathapuram,Ramanathapuram,Southern Zone,kharif,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+ramanathapuram,Ramanathapuram,Southern Zone,kharif,canal,25,15,10,15,0,10,50.92,87,Maize (Corn),87
+ramanathapuram,Ramanathapuram,Southern Zone,kharif,borewell,25,20,5,20,0,5,67.76,87,Rice (Paddy),87
+ramanathapuram,Ramanathapuram,Southern Zone,rabi,rainfed,25,1,24,0,0,25,0.8,20.0,Horse Gram,20.0
+ramanathapuram,Ramanathapuram,Southern Zone,rabi,canal,25,11,14,11,0,14,37.48,87,Maize (Corn),87
+ramanathapuram,Ramanathapuram,Southern Zone,rabi,borewell,25,15,10,15,0,10,51.12,87,Rice (Paddy),87
+ramanathapuram,Ramanathapuram,Southern Zone,summer,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+ramanathapuram,Ramanathapuram,Southern Zone,summer,canal,25,8,17,8,0,17,27.32,87,Pearl Millet (Bajra),87
+ramanathapuram,Ramanathapuram,Southern Zone,summer,borewell,25,10,15,10,0,15,34.2,87,Pearl Millet (Bajra),87
+ranipet,Ranipet,North Eastern Zone,kharif,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+ranipet,Ranipet,North Eastern Zone,kharif,canal,25,15,10,15,0,10,53.4,91,Maize (Corn),91
+ranipet,Ranipet,North Eastern Zone,kharif,borewell,25,20,5,20,0,5,71.08,91,Rice (Paddy),91
+ranipet,Ranipet,North Eastern Zone,rabi,rainfed,25,4,21,4,0,21,11.52,78,Horse Gram,78
+ranipet,Ranipet,North Eastern Zone,rabi,canal,25,11,14,11,0,14,39.24,91,Maize (Corn),91
+ranipet,Ranipet,North Eastern Zone,rabi,borewell,25,15,10,15,0,10,53.64,91,Rice (Paddy),91
+ranipet,Ranipet,North Eastern Zone,summer,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+ranipet,Ranipet,North Eastern Zone,summer,canal,25,8,17,8,0,17,24.76,79,Pearl Millet (Bajra),79
+ranipet,Ranipet,North Eastern Zone,summer,borewell,25,10,15,10,0,15,31,79,Pearl Millet (Bajra),79
+salem,Salem,North Western Zone,kharif,rainfed,25,2,23,2,0,23,5.6,71,Green Gram (Moong Dal),71
+salem,Salem,North Western Zone,kharif,canal,25,16,9,16,0,9,56.8,91,Maize (Corn),91
+salem,Salem,North Western Zone,kharif,borewell,25,20,5,20,0,5,71.2,91,Rice (Paddy),91
+salem,Salem,North Western Zone,rabi,rainfed,25,3,22,3,0,22,8.48,77,Horse Gram,77
+salem,Salem,North Western Zone,rabi,canal,25,13,12,13,0,12,46.52,91,Maize (Corn),91
+salem,Salem,North Western Zone,rabi,borewell,25,17,8,17,0,8,60.84,91,Rice (Paddy),91
+salem,Salem,North Western Zone,summer,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+salem,Salem,North Western Zone,summer,canal,25,8,17,8,0,17,24.76,79,Pearl Millet (Bajra),79
+salem,Salem,North Western Zone,summer,borewell,25,10,15,10,0,15,31,79,Pearl Millet (Bajra),79
+sivagangai,Sivagangai,Southern Zone,kharif,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+sivagangai,Sivagangai,Southern Zone,kharif,canal,25,15,10,15,0,10,53.36,91,Maize (Corn),91
+sivagangai,Sivagangai,Southern Zone,kharif,borewell,25,20,5,20,0,5,71.04,91,Rice (Paddy),91
+sivagangai,Sivagangai,Southern Zone,rabi,rainfed,25,4,21,3,1,21,11.48,78,Horse Gram,78
+sivagangai,Sivagangai,Southern Zone,rabi,canal,25,11,14,11,0,14,39.24,91,Maize (Corn),91
+sivagangai,Sivagangai,Southern Zone,rabi,borewell,25,15,10,15,0,10,53.64,91,Rice (Paddy),91
+sivagangai,Sivagangai,Southern Zone,summer,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+sivagangai,Sivagangai,Southern Zone,summer,canal,25,8,17,8,0,17,24.76,79,Pearl Millet (Bajra),79
+sivagangai,Sivagangai,Southern Zone,summer,borewell,25,10,15,10,0,15,31,79,Pearl Millet (Bajra),79
+tenkasi,Tenkasi,Southern Zone,kharif,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+tenkasi,Tenkasi,Southern Zone,kharif,canal,25,16,9,16,0,9,56.72,91,Maize (Corn),91
+tenkasi,Tenkasi,Southern Zone,kharif,borewell,25,20,5,20,0,5,71.08,91,Rice (Paddy),91
+tenkasi,Tenkasi,Southern Zone,rabi,rainfed,25,1,24,1,0,24,3,75,Horse Gram,75
+tenkasi,Tenkasi,Southern Zone,rabi,canal,25,11,14,11,0,14,39.24,91,Maize (Corn),91
+tenkasi,Tenkasi,Southern Zone,rabi,borewell,25,15,10,15,0,10,53.52,91,Rice (Paddy),91
+tenkasi,Tenkasi,Southern Zone,summer,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+tenkasi,Tenkasi,Southern Zone,summer,canal,25,8,17,8,0,17,28.6,91,Pearl Millet (Bajra),91
+tenkasi,Tenkasi,Southern Zone,summer,borewell,25,10,15,10,0,15,35.8,91,Pearl Millet (Bajra),91
+thanjavur,Thanjavur,Cauvery Delta Zone,kharif,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+thanjavur,Thanjavur,Cauvery Delta Zone,kharif,canal,25,16,9,16,0,9,56.76,91,Maize (Corn),91
+thanjavur,Thanjavur,Cauvery Delta Zone,kharif,borewell,25,20,5,20,0,5,71.12,91,Rice (Paddy),91
+thanjavur,Thanjavur,Cauvery Delta Zone,rabi,rainfed,25,6,19,5,1,19,17.48,78,Finger Millet (Ragi),78
+thanjavur,Thanjavur,Cauvery Delta Zone,rabi,canal,25,13,12,13,0,12,45.96,91,Maize (Corn),91
+thanjavur,Thanjavur,Cauvery Delta Zone,rabi,borewell,25,15,10,15,0,10,53.68,91,Rice (Paddy),91
+thanjavur,Thanjavur,Cauvery Delta Zone,summer,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+thanjavur,Thanjavur,Cauvery Delta Zone,summer,canal,25,8,17,8,0,17,24.8,79,Pearl Millet (Bajra),79
+thanjavur,Thanjavur,Cauvery Delta Zone,summer,borewell,25,10,15,10,0,15,31.04,79,Pearl Millet (Bajra),79
+theni,Theni,Western Zone,kharif,rainfed,25,4,21,4,0,21,11.48,74,Sesame (Gingelly),74
+theni,Theni,Western Zone,kharif,canal,25,16,9,16,0,9,56.8,91,Maize (Corn),91
+theni,Theni,Western Zone,kharif,borewell,25,20,5,20,0,5,71.24,91,Rice (Paddy),91
+theni,Theni,Western Zone,rabi,rainfed,25,2,23,2,0,23,5.8,78,Horse Gram,78
+theni,Theni,Western Zone,rabi,canal,25,11,14,11,0,14,39.24,91,Maize (Corn),91
+theni,Theni,Western Zone,rabi,borewell,25,15,10,15,0,10,53.6,91,Rice (Paddy),91
+theni,Theni,Western Zone,summer,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+theni,Theni,Western Zone,summer,canal,25,8,17,8,0,17,28.64,91,Pearl Millet (Bajra),91
+theni,Theni,Western Zone,summer,borewell,25,10,15,10,0,15,35.8,91,Pearl Millet (Bajra),91
+thoothukudi,Thoothukudi,Southern Zone,kharif,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+thoothukudi,Thoothukudi,Southern Zone,kharif,canal,25,15,10,15,0,10,49.12,84,Maize (Corn),84
+thoothukudi,Thoothukudi,Southern Zone,kharif,borewell,25,20,5,20,0,5,65.28,84,Rice (Paddy),84
+thoothukudi,Thoothukudi,Southern Zone,rabi,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+thoothukudi,Thoothukudi,Southern Zone,rabi,canal,25,11,14,11,0,14,36.12,84,Maize (Corn),84
+thoothukudi,Thoothukudi,Southern Zone,rabi,borewell,25,15,10,15,0,10,49.2,84,Rice (Paddy),84
+thoothukudi,Thoothukudi,Southern Zone,summer,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+thoothukudi,Thoothukudi,Southern Zone,summer,canal,25,8,17,0,0,25,9.2,30.0,Pearl Millet (Bajra),30.0
+thoothukudi,Thoothukudi,Southern Zone,summer,borewell,25,10,15,0,0,25,11.6,30.0,Pearl Millet (Bajra),30.0
+tiruchirappalli,Tiruchirappalli,Cauvery Delta Zone,kharif,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+tiruchirappalli,Tiruchirappalli,Cauvery Delta Zone,kharif,canal,25,15,10,15,0,10,53.36,91,Maize (Corn),91
+tiruchirappalli,Tiruchirappalli,Cauvery Delta Zone,kharif,borewell,25,20,5,20,0,5,71,91,Rice (Paddy),91
+tiruchirappalli,Tiruchirappalli,Cauvery Delta Zone,rabi,rainfed,25,1,24,1,0,24,3.04,76,Horse Gram,76
+tiruchirappalli,Tiruchirappalli,Cauvery Delta Zone,rabi,canal,25,11,14,11,0,14,39.24,91,Maize (Corn),91
+tiruchirappalli,Tiruchirappalli,Cauvery Delta Zone,rabi,borewell,25,15,10,15,0,10,53.52,91,Rice (Paddy),91
+tiruchirappalli,Tiruchirappalli,Cauvery Delta Zone,summer,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+tiruchirappalli,Tiruchirappalli,Cauvery Delta Zone,summer,canal,25,8,17,8,0,17,24.76,79,Pearl Millet (Bajra),79
+tiruchirappalli,Tiruchirappalli,Cauvery Delta Zone,summer,borewell,25,10,15,10,0,15,31,79,Pearl Millet (Bajra),79
+tirunelveli,Tirunelveli,Southern Zone,kharif,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+tirunelveli,Tirunelveli,Southern Zone,kharif,canal,25,15,10,15,0,10,53.36,91,Maize (Corn),91
+tirunelveli,Tirunelveli,Southern Zone,kharif,borewell,25,20,5,20,0,5,71.04,91,Rice (Paddy),91
+tirunelveli,Tirunelveli,Southern Zone,rabi,rainfed,25,2,23,1,1,23,5.64,77,Horse Gram,77
+tirunelveli,Tirunelveli,Southern Zone,rabi,canal,25,11,14,11,0,14,39.24,91,Maize (Corn),91
+tirunelveli,Tirunelveli,Southern Zone,rabi,borewell,25,15,10,15,0,10,53.56,91,Rice (Paddy),91
+tirunelveli,Tirunelveli,Southern Zone,summer,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+tirunelveli,Tirunelveli,Southern Zone,summer,canal,25,8,17,8,0,17,24.76,79,Pearl Millet (Bajra),79
+tirunelveli,Tirunelveli,Southern Zone,summer,borewell,25,10,15,10,0,15,31,79,Pearl Millet (Bajra),79
+tirupattur,Tirupattur,North Eastern Zone,kharif,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+tirupattur,Tirupattur,North Eastern Zone,kharif,canal,25,16,9,16,0,9,56.76,91,Maize (Corn),91
+tirupattur,Tirupattur,North Eastern Zone,kharif,borewell,25,20,5,20,0,5,71.12,91,Rice (Paddy),91
+tirupattur,Tirupattur,North Eastern Zone,rabi,rainfed,25,2,23,2,0,23,6,78,Horse Gram,78
+tirupattur,Tirupattur,North Eastern Zone,rabi,canal,25,11,14,11,0,14,39.24,91,Maize (Corn),91
+tirupattur,Tirupattur,North Eastern Zone,rabi,borewell,25,15,10,15,0,10,53.64,91,Rice (Paddy),91
+tirupattur,Tirupattur,North Eastern Zone,summer,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+tirupattur,Tirupattur,North Eastern Zone,summer,canal,25,8,17,8,0,17,28.6,91,Pearl Millet (Bajra),91
+tirupattur,Tirupattur,North Eastern Zone,summer,borewell,25,10,15,10,0,15,35.8,91,Pearl Millet (Bajra),91
+tiruppur,Tiruppur,Western Zone,kharif,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+tiruppur,Tiruppur,Western Zone,kharif,canal,25,15,10,15,0,10,53.36,91,Maize (Corn),91
+tiruppur,Tiruppur,Western Zone,kharif,borewell,25,20,5,20,0,5,71.04,91,Rice (Paddy),91
+tiruppur,Tiruppur,Western Zone,rabi,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+tiruppur,Tiruppur,Western Zone,rabi,canal,25,11,14,11,0,14,39.2,91,Maize (Corn),91
+tiruppur,Tiruppur,Western Zone,rabi,borewell,25,15,10,15,0,10,53.4,91,Rice (Paddy),91
+tiruppur,Tiruppur,Western Zone,summer,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+tiruppur,Tiruppur,Western Zone,summer,canal,25,8,17,8,0,17,28.6,91,Pearl Millet (Bajra),91
+tiruppur,Tiruppur,Western Zone,summer,borewell,25,10,15,10,0,15,35.76,91,Pearl Millet (Bajra),91
+tiruvallur,Tiruvallur,North Eastern Zone,kharif,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+tiruvallur,Tiruvallur,North Eastern Zone,kharif,canal,25,16,9,16,0,9,56.72,91,Maize (Corn),91
+tiruvallur,Tiruvallur,North Eastern Zone,kharif,borewell,25,20,5,20,0,5,71.12,91,Rice (Paddy),91
+tiruvallur,Tiruvallur,North Eastern Zone,rabi,rainfed,25,8,17,8,0,17,23.44,78,Finger Millet (Ragi),78
+tiruvallur,Tiruvallur,North Eastern Zone,rabi,canal,25,13,12,13,0,12,46.04,91,Maize (Corn),91
+tiruvallur,Tiruvallur,North Eastern Zone,rabi,borewell,25,15,10,15,0,10,53.72,91,Rice (Paddy),91
+tiruvallur,Tiruvallur,North Eastern Zone,summer,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+tiruvallur,Tiruvallur,North Eastern Zone,summer,canal,25,8,17,8,0,17,24.8,79,Pearl Millet (Bajra),79
+tiruvallur,Tiruvallur,North Eastern Zone,summer,borewell,25,10,15,10,0,15,31.04,79,Pearl Millet (Bajra),79
+tiruvannamalai,Tiruvannamalai,North Eastern Zone,kharif,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+tiruvannamalai,Tiruvannamalai,North Eastern Zone,kharif,canal,25,16,9,16,0,9,56.72,91,Maize (Corn),91
+tiruvannamalai,Tiruvannamalai,North Eastern Zone,kharif,borewell,25,20,5,20,0,5,71.12,91,Rice (Paddy),91
+tiruvannamalai,Tiruvannamalai,North Eastern Zone,rabi,rainfed,25,4,21,4,0,21,11.76,78,Horse Gram,78
+tiruvannamalai,Tiruvannamalai,North Eastern Zone,rabi,canal,25,11,14,11,0,14,39.24,91,Maize (Corn),91
+tiruvannamalai,Tiruvannamalai,North Eastern Zone,rabi,borewell,25,15,10,15,0,10,53.68,91,Rice (Paddy),91
+tiruvannamalai,Tiruvannamalai,North Eastern Zone,summer,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+tiruvannamalai,Tiruvannamalai,North Eastern Zone,summer,canal,25,8,17,8,0,17,24.8,79,Pearl Millet (Bajra),79
+tiruvannamalai,Tiruvannamalai,North Eastern Zone,summer,borewell,25,10,15,10,0,15,31,79,Pearl Millet (Bajra),79
+tiruvarur,Tiruvarur,Cauvery Delta Zone,kharif,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+tiruvarur,Tiruvarur,Cauvery Delta Zone,kharif,canal,25,16,9,16,0,9,56.76,91,Maize (Corn),91
+tiruvarur,Tiruvarur,Cauvery Delta Zone,kharif,borewell,25,20,5,20,0,5,71.12,91,Rice (Paddy),91
+tiruvarur,Tiruvarur,Cauvery Delta Zone,rabi,rainfed,25,8,17,0,8,17,18.4,61,Finger Millet (Ragi),61
+tiruvarur,Tiruvarur,Cauvery Delta Zone,rabi,canal,25,13,12,13,0,12,37.76,75,Maize (Corn),75
+tiruvarur,Tiruvarur,Cauvery Delta Zone,rabi,borewell,25,15,10,15,0,10,44.12,75,Rice (Paddy),75
+tiruvarur,Tiruvarur,Cauvery Delta Zone,summer,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+tiruvarur,Tiruvarur,Cauvery Delta Zone,summer,canal,25,8,17,8,0,17,24.8,79,Pearl Millet (Bajra),79
+tiruvarur,Tiruvarur,Cauvery Delta Zone,summer,borewell,25,10,15,10,0,15,31.08,79,Pearl Millet (Bajra),79
+vellore,Vellore,North Eastern Zone,kharif,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+vellore,Vellore,North Eastern Zone,kharif,canal,25,15,10,15,0,10,53.4,91,Maize (Corn),91
+vellore,Vellore,North Eastern Zone,kharif,borewell,25,20,5,20,0,5,71.08,91,Rice (Paddy),91
+vellore,Vellore,North Eastern Zone,rabi,rainfed,25,4,21,4,0,21,11.52,78,Horse Gram,78
+vellore,Vellore,North Eastern Zone,rabi,canal,25,11,14,11,0,14,39.24,91,Maize (Corn),91
+vellore,Vellore,North Eastern Zone,rabi,borewell,25,15,10,15,0,10,53.64,91,Rice (Paddy),91
+vellore,Vellore,North Eastern Zone,summer,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+vellore,Vellore,North Eastern Zone,summer,canal,25,8,17,8,0,17,24.76,79,Pearl Millet (Bajra),79
+vellore,Vellore,North Eastern Zone,summer,borewell,25,10,15,10,0,15,31,79,Pearl Millet (Bajra),79
+viluppuram,Viluppuram,North Eastern Zone,kharif,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+viluppuram,Viluppuram,North Eastern Zone,kharif,canal,25,16,9,16,0,9,56.72,91,Maize (Corn),91
+viluppuram,Viluppuram,North Eastern Zone,kharif,borewell,25,20,5,20,0,5,71.12,91,Rice (Paddy),91
+viluppuram,Viluppuram,North Eastern Zone,rabi,rainfed,25,5,20,4,0,21,12.64,78,Horse Gram,78
+viluppuram,Viluppuram,North Eastern Zone,rabi,canal,25,11,14,11,0,14,39.24,91,Maize (Corn),91
+viluppuram,Viluppuram,North Eastern Zone,rabi,borewell,25,15,10,15,0,10,53.68,91,Rice (Paddy),91
+viluppuram,Viluppuram,North Eastern Zone,summer,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+viluppuram,Viluppuram,North Eastern Zone,summer,canal,25,8,17,8,0,17,24.8,79,Pearl Millet (Bajra),79
+viluppuram,Viluppuram,North Eastern Zone,summer,borewell,25,10,15,10,0,15,31,79,Pearl Millet (Bajra),79
+virudhunagar,Virudhunagar,Southern Zone,kharif,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+virudhunagar,Virudhunagar,Southern Zone,kharif,canal,25,15,10,15,0,10,53.4,91,Maize (Corn),91
+virudhunagar,Virudhunagar,Southern Zone,kharif,borewell,25,20,5,20,0,5,71.08,91,Rice (Paddy),91
+virudhunagar,Virudhunagar,Southern Zone,rabi,rainfed,25,2,23,2,0,23,5.8,78,Horse Gram,78
+virudhunagar,Virudhunagar,Southern Zone,rabi,canal,25,11,14,11,0,14,39.24,91,Maize (Corn),91
+virudhunagar,Virudhunagar,Southern Zone,rabi,borewell,25,15,10,15,0,10,53.6,91,Rice (Paddy),91
+virudhunagar,Virudhunagar,Southern Zone,summer,rainfed,25,0,25,0,0,25,0,0,Rice (Paddy),0
+virudhunagar,Virudhunagar,Southern Zone,summer,canal,25,8,17,8,0,17,24.76,79,Pearl Millet (Bajra),79
+virudhunagar,Virudhunagar,Southern Zone,summer,borewell,25,10,15,10,0,15,31,79,Pearl Millet (Bajra),79

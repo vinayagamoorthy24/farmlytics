@@ -1,0 +1,11 @@
+[Unit]
+Description=Trigger Farmlytics Daily Data Synchronization at 06:00 AM IST
+
+[Timer]
+# Exactly at 06:00 AM daily in Asia/Kolkata timezone
+OnCalendar=*-*-* 06:00:00 Asia/Kolkata
+Persistent=true
+Unit=farmlytics-sync.service
+
+[Install]
+WantedBy=timers.target

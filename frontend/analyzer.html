@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Farmlytics – Clean & Intelligent Agricultural Risk Analysis Dashboard." />
-    <title>Analyzer — Farmlytics</title>
+    <meta name="description" content="Farmlytics – Climate-Aware Crop Recommendation & Market Price Intelligence Dashboard for Tamil Nadu." />
+    <title>Farmlytics — Agricultural Decision Support & Market Intelligence</title>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lexend:wght@600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="common.css?v=9.0" />
-    <link rel="stylesheet" href="analyzer.css?v=9.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="common.css?v=10.2" />
+    <link rel="stylesheet" href="analyzer.css?v=10.2" />
 </head>
 
 <body class="analyzer-body">
@@ -20,187 +20,344 @@
         <nav class="nav" aria-label="Primary navigation">
             <div class="nav__brand">
                 <a href="index.html" class="nav__brand-link">
+                    <span class="nav__brand-icon" aria-hidden="true">🌱</span>
                     <span class="nav__brand-text">
-                        <span class="nav__brand-bold">FARMLYTICS</span>
+                        <span class="nav__brand-bold" data-i18n="brand.title">FARMLYTICS</span>
                     </span>
+                    <span class="nav__brand-tag">38-District Model</span>
                 </a>
             </div>
-            <!-- Removed Dashboard and Reports links from the Navbar -->
             <ul class="nav__links" role="list">
-                <li><a href="index.html" class="nav__link">Home</a></li>
-                <li><a href="analyzer.html" class="nav__link nav__link--active" aria-current="page">Analyzer</a></li>
-                <li><a href="about.html" class="nav__link">About Us</a></li>
+                <li><a href="#crop-advisor" id="nav-link-advisor" class="nav__link nav__link--active" aria-current="page" data-i18n="nav.advisor">Crop Advisor</a></li>
+                <li><a href="#market-analysis" id="nav-link-market" class="nav__link" data-i18n="nav.market">Market Analysis</a></li>
+                <li><a href="#weather" id="nav-link-weather" class="nav__link" data-i18n="nav.weather">Weather & Forecast</a></li>
+                <li><a href="#status" id="nav-link-status" class="nav__link" data-i18n="nav.status">Data Status</a></li>
+                <li><a href="about.html" class="nav__link" data-i18n="nav.docs">About</a></li>
             </ul>
+            <div class="nav__actions">
+                <button type="button" id="btn-lang-toggle" class="btn-lang-toggle" aria-label="Toggle language">தமிழ்</button>
+            </div>
         </nav>
     </header>
 
     <!-- ========== MAIN ANALYZER CONTAINER ========== -->
     <main class="analyzer-layout">
-        <h1 class="sr-only">Farmlytics - Crop Risk Analyzer</h1>
+        <h1 class="sr-only" data-i18n="brand.title">Farmlytics - Crop Risk Analyzer & Market Advisory</h1>
 
-        <div class="analyzer-grid">
-            <!-- ===== SIDEBAR PARAMETERS PANEL ===== -->
-            <aside class="analyzer-sidebar" aria-label="Analysis parameters">
-                <div class="sidebar-header">
-                    <h2 class="sidebar-title">Analysis Parameters</h2>
-                </div>
-
-                <form id="advisor-form" class="advisor-form" aria-label="Crop risk analysis form">
-                    <!-- Field 1: District -->
-                    <div class="form-group">
-                        <label for="select-district" class="form-label">District</label>
-                        <div class="select-wrapper">
-                            <select id="select-district" class="form-select" required>
-                                <option value="" disabled selected>Select district</option>
-                            </select>
-                            <svg class="select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <polyline points="6 9 12 15 18 9"></polyline>
-                            </svg>
-                        </div>
-                        <div id="district-meta" class="district-info" hidden></div>
+        <!-- ================= VIEW 1: CROP ADVISOR ================= -->
+        <div id="view-crop-advisor" class="analyzer-view-container">
+            <div class="analyzer-grid">
+                <!-- ===== SIDEBAR PARAMETERS PANEL ===== -->
+                <aside class="analyzer-sidebar" aria-label="Analysis parameters">
+                    <div class="sidebar-header">
+                        <h2 class="sidebar-title" data-i18n="form.title">Analysis Parameters</h2>
                     </div>
 
-                    <!-- Field 2: Season -->
-                    <div class="form-group">
-                        <label for="select-season" class="form-label">Season</label>
-                        <div class="select-wrapper">
-                            <select id="select-season" class="form-select" required>
-                                <option value="" disabled selected>Select season</option>
-                                <option value="kharif">Kharif</option>
-                                <option value="rabi">Rabi</option>
-                                <option value="summer">Summer</option>
-                            </select>
-                            <svg class="select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <polyline points="6 9 12 15 18 9"></polyline>
-                            </svg>
+                    <form id="advisor-form" class="advisor-form" aria-label="Crop risk analysis form">
+                        <!-- Field 1: District -->
+                        <div class="form-group">
+                            <label for="select-district" class="form-label" data-i18n="form.district_label">District</label>
+                            <div class="select-wrapper">
+                                <select id="select-district" class="form-select" required>
+                                    <option value="" disabled selected data-i18n="form.district_placeholder">Select district</option>
+                                </select>
+                                <svg class="select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </div>
+                            <div id="district-meta" class="district-info" hidden></div>
                         </div>
-                    </div>
 
-                    <!-- Field 3: Irrigation Type -->
-                    <div class="form-group">
-                        <label for="select-irrigation" class="form-label">Irrigation Type</label>
-                        <div class="select-wrapper">
-                            <select id="select-irrigation" class="form-select" required>
-                                <option value="" disabled selected>Select irrigation type</option>
-                                <option value="rainfed">Rainfed</option>
-                                <option value="canal">Canal</option>
-                                <option value="borewell">Borewell</option>
-                            </select>
-                            <svg class="select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <polyline points="6 9 12 15 18 9"></polyline>
-                            </svg>
+                        <!-- Field 2: Season -->
+                        <div class="form-group">
+                            <label for="select-season" class="form-label" data-i18n="form.season_label">Season</label>
+                            <div class="select-wrapper">
+                                <select id="select-season" class="form-select" required>
+                                    <option value="" disabled selected>Select season</option>
+                                    <option value="kharif" data-i18n="form.season_kharif">Kharif (Monsoon / Jun–Sep)</option>
+                                    <option value="rabi" data-i18n="form.season_rabi">Rabi (Winter / Oct–Jan)</option>
+                                    <option value="summer" data-i18n="form.season_summer">Summer (Feb–May)</option>
+                                </select>
+                                <svg class="select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </div>
                         </div>
-                    </div>
 
-                    <!-- Field 4: Previous Crop -->
-                    <div class="form-group">
-                        <label for="select-prev-crop" class="form-label">
-                            Previous Crop <span class="form-optional">(Optional)</span>
-                        </label>
-                        <div class="select-wrapper">
-                            <select id="select-prev-crop" class="form-select">
-                                <option value="">None / First crop</option>
-                            </select>
-                            <svg class="select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <polyline points="6 9 12 15 18 9"></polyline>
-                            </svg>
+                        <!-- Field 3: Irrigation Type -->
+                        <div class="form-group">
+                            <label for="select-irrigation" class="form-label" data-i18n="form.irrigation_label">Irrigation Type</label>
+                            <div class="select-wrapper">
+                                <select id="select-irrigation" class="form-select" required>
+                                    <option value="" disabled selected>Select irrigation type</option>
+                                    <option value="rainfed" data-i18n="form.irrigation_rainfed">Rainfed</option>
+                                    <option value="canal" data-i18n="form.irrigation_canal">Canal</option>
+                                    <option value="borewell" data-i18n="form.irrigation_borewell">Borewell</option>
+                                </select>
+                                <svg class="select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </div>
                         </div>
-                    </div>
 
-                    <!-- Section: Farming Practices -->
-                    <fieldset class="form-group form-fieldset">
-                        <legend class="form-label" style="padding: 0 0.5rem; background: transparent;">Farming Practices</legend>
-                        <div class="checkbox-group">
-                            <label class="form-checkbox-label">
-                                <input type="checkbox" id="check-residue" class="form-checkbox">
-                                <span class="checkbox-text">Crop Residue Incorporated</span>
+                        <!-- Field 4: Previous Crop -->
+                        <div class="form-group">
+                            <label for="select-prev-crop" class="form-label">
+                                <span data-i18n="form.previous_crop_label">Previous Crop</span> <span class="form-optional">(Optional)</span>
                             </label>
-                            <label class="form-checkbox-label">
-                                <input type="checkbox" id="check-fertilizer" class="form-checkbox">
-                                <span class="checkbox-text">Optimal Fertilizer Use</span>
-                            </label>
+                            <div class="select-wrapper">
+                                <select id="select-prev-crop" class="form-select">
+                                    <option value="" data-i18n="form.previous_crop_none">None / First crop</option>
+                                </select>
+                                <svg class="select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </div>
                         </div>
-                    </fieldset>
 
-                    <!-- Divider line before CTA button -->
-                    <div class="sidebar-divider" aria-hidden="true"></div>
+                        <!-- Section: Your Soil Information (Optional) -->
+                        <details class="form-group form-fieldset soil-accordion">
+                            <summary class="soil-accordion__summary">
+                                <div class="soil-accordion__header">
+                                    <span class="soil-accordion__title">🌱 <span data-i18n="form.soil_override_title">Your Soil Information</span> <span class="form-optional">(Optional)</span></span>
+                                    <span class="soil-accordion__status" id="soil-status">Using district baseline</span>
+                                </div>
+                                <svg class="soil-accordion__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </summary>
+                            
+                            <div class="soil-accordion__content">
+                                <p class="soil-accordion__note" data-i18n="form.soil_override_desc">Not sure? We'll use the district's baseline soil data.</p>
+                                <div class="soil-info-group">
+                                    <!-- Soil Type -->
+                                    <div class="sub-form-group">
+                                        <label for="select-soil-type" class="sub-form-label" data-i18n="form.soil_type_label">Soil Type</label>
+                                        <div class="select-wrapper">
+                                            <select id="select-soil-type" class="form-select form-select--sm soil-input">
+                                                <option value="">Use district baseline</option>
+                                                <option value="Red Loam">Red Loam</option>
+                                                <option value="Black Cotton Soil (Vertisol)">Black Cotton Soil (Vertisol)</option>
+                                                <option value="Alluvial Soil">Alluvial Soil</option>
+                                                <option value="Sandy Soil">Sandy Soil</option>
+                                                <option value="Clayey Delta Soil">Clayey Delta Soil</option>
+                                                <option value="Lateritic Soil">Lateritic Soil</option>
+                                            </select>
+                                            <svg class="select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <polyline points="6 9 12 15 18 9"></polyline>
+                                            </svg>
+                                        </div>
+                                    </div>
 
-                    <!-- Primary CTA Button -->
-                    <button type="submit" id="btn-analyze" class="btn-primary btn-analyze-cta">
-                        <span class="btn-primary__text">Analyze Crop Suitability</span>
-                        <span class="btn-primary__loader" aria-hidden="true"></span>
-                    </button>
-                </form>
-            </aside>
+                                    <!-- Soil Texture -->
+                                    <div class="sub-form-group">
+                                        <label for="select-soil-texture" class="sub-form-label" data-i18n="form.soil_texture_label">Soil Texture</label>
+                                        <div class="select-wrapper">
+                                            <select id="select-soil-texture" class="form-select form-select--sm soil-input">
+                                                <option value="">Use district baseline</option>
+                                                <option value="loam">Loam</option>
+                                                <option value="clay">Clay</option>
+                                                <option value="sand">Sand</option>
+                                            </select>
+                                            <svg class="select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <polyline points="6 9 12 15 18 9"></polyline>
+                                            </svg>
+                                        </div>
+                                    </div>
 
-            <!-- ===== MAIN RESULTS CONTAINER ===== -->
-            <section class="analyzer-main">
-                <!-- Initial Empty State -->
-                <div id="results-placeholder" class="results-placeholder">
-                    <div class="placeholder-graphic">
-                        <svg width="72" height="72" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                            <!-- Soil Mound -->
-                            <path d="M20 72C20 62.0589 32.536 54 48 54C63.464 54 76 62.0589 76 72V74H20V72Z" fill="#855B41"/>
-                            <!-- Left Leaf -->
-                            <path d="M48 58C48 38 32 26 16 34C16 52 32 60 48 58Z" fill="#4ADE80" stroke="#22C55E" stroke-width="2" stroke-linejoin="round"/>
-                            <!-- Right Leaf -->
-                            <path d="M48 60C48 40 66 28 82 36C82 54 66 62 48 60Z" fill="#22C55E" stroke="#16A34A" stroke-width="2" stroke-linejoin="round"/>
-                            <!-- Stem -->
-                            <path d="M48 64V46" stroke="#166534" stroke-width="4" stroke-linecap="round"/>
-                        </svg>
-                    </div>
-                    <h2 class="placeholder-title">Ready for Analysis</h2>
-                    <p class="placeholder-subtitle">Select your parameters in the sidebar to get intelligent crop recommendations.</p>
-                </div>
+                                    <!-- Drainage -->
+                                    <div class="sub-form-group">
+                                        <label for="select-soil-drainage" class="sub-form-label" data-i18n="form.soil_drainage_label">Drainage</label>
+                                        <div class="select-wrapper">
+                                            <select id="select-soil-drainage" class="form-select form-select--sm soil-input">
+                                                <option value="">Use district baseline</option>
+                                                <option value="Good">Good</option>
+                                                <option value="Moderate">Moderate</option>
+                                                <option value="Poor">Poor</option>
+                                            </select>
+                                            <svg class="select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <polyline points="6 9 12 15 18 9"></polyline>
+                                            </svg>
+                                        </div>
+                                    </div>
 
-                <!-- Analysis Results Section -->
-                <div id="results-section" class="results-section" aria-live="polite" aria-label="Analysis results" hidden>
-                    <!-- Summary bar -->
-                    <div class="results-summary" id="results-summary"></div>
+                                    <!-- Soil pH (Optional) -->
+                                    <div class="sub-form-group">
+                                        <label for="input-soil-ph" class="sub-form-label">
+                                            <span data-i18n="form.soil_ph_label">Measured Soil pH</span> <span class="form-optional">(Optional, 0–14)</span>
+                                        </label>
+                                        <input
+                                            type="number"
+                                            id="input-soil-ph"
+                                            class="form-input form-input--sm soil-input"
+                                            min="0"
+                                            max="14"
+                                            step="0.1"
+                                            inputmode="decimal"
+                                            placeholder="Unmeasured (leave blank if not tested)"
+                                            aria-describedby="soil-ph-help soil-ph-error"
+                                        />
+                                        <p id="soil-ph-help" class="form-help-text" data-i18n="form.soil_ph_help">
+                                            Optional: Enter your farmer-measured soil pH (0–14) to refine soil compatibility. Leaving this blank marks pH as unmeasured (not neutral).
+                                        </p>
+                                        <p id="soil-ph-error" class="form-error-text" role="alert" hidden></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </details>
 
-                    <!-- Climate Risk Advisory -->
-                    <div id="climate-risk-advisory" class="advisory-panel" hidden></div>
+                        <!-- Section: Farming Practices -->
+                        <fieldset class="form-group form-fieldset">
+                            <legend class="form-label form-legend" data-i18n="form.practices_title">Farming Practices</legend>
+                            <div class="checkbox-group">
+                                <label class="form-checkbox-label">
+                                    <input type="checkbox" id="check-residue" class="form-checkbox">
+                                    <span class="checkbox-text" data-i18n="form.residue_label">Crop Residue Incorporated</span>
+                                </label>
+                                <label class="form-checkbox-label">
+                                    <input type="checkbox" id="check-fertilizer" class="form-checkbox">
+                                    <span class="checkbox-text" data-i18n="form.fertilizer_label">Optimal Fertilizer Use</span>
+                                </label>
+                            </div>
+                        </fieldset>
 
-                    <!-- Soil Health Advisory -->
-                    <div id="soil-health-advisory" class="advisory-panel" hidden></div>
+                        <div class="sidebar-divider" aria-hidden="true"></div>
 
-                    <!-- Top Recommendation -->
-                    <div id="top-recommendation" class="top-recommendation" hidden></div>
-
-                    <!-- Filter pills -->
-                    <div class="filter-bar" role="group" aria-label="Filter results by risk level">
-                        <button type="button" class="filter-pill filter-pill--active" data-filter="all">All</button>
-                        <button type="button" class="filter-pill" data-filter="safe">Safe</button>
-                        <button type="button" class="filter-pill" data-filter="moderate">Moderate</button>
-                        <button type="button" class="filter-pill" data-filter="high">High Risk</button>
-                    </div>
-
-                    <!-- Cards grid -->
-                    <div id="results-grid" class="results-grid"></div>
-
-                    <!-- Print & Share Actions -->
-                    <div class="results-actions">
-                        <button type="button" id="btn-view-report" class="btn-primary btn-primary--report report-action-btn">
-                            <span aria-hidden="true">📋</span>
-                            <span class="btn-primary__text">View Advisory Report</span>
+                        <!-- Primary CTA Button -->
+                        <button type="submit" id="btn-analyze" class="btn-primary btn-analyze">
+                            <span class="btn-primary__text" data-i18n="form.analyze_btn">Analyze Crop Suitability</span>
+                            <span class="btn-primary__loader" aria-hidden="true"></span>
                         </button>
-                        <button type="button" id="btn-print" class="btn-secondary report-action-btn" onclick="window.print()">
-                            <span aria-hidden="true">🖨️</span> Quick Print
-                        </button>
+                    </form>
+                </aside>
+
+                <!-- ===== MAIN RESULTS CONTAINER ===== -->
+                <section class="analyzer-main">
+                    <!-- Loading State Banner -->
+                    <div id="analysis-loading-banner" class="analysis-status-banner analysis-status-banner--loading" role="status" aria-live="polite" hidden>
+                        <span class="status-spinner" aria-hidden="true"></span>
+                        <div>
+                            <h2 class="status-banner__title" data-i18n="form.analyzing_btn">Analyzing climate, soil, water and crop compatibility...</h2>
+                            <p class="status-banner__desc">Evaluating all 25 crops against district rainfall, soil profile, irrigation supply, and AGMARKNET data.</p>
+                        </div>
                     </div>
 
-                    <!-- Advisory Disclaimer -->
-                    <div class="alert alert--warning advisory-disclaimer">
-                        <strong>Disclaimer:</strong> This advisory is indicative only and does not carry legal sanctity.
-                        Verify with your local KVK or District Agriculture Officer before planting.
-                        <a href="terms.html">Full Terms →</a>
+                    <!-- Graceful Error Banner -->
+                    <div id="analysis-error-banner" class="analysis-status-banner analysis-status-banner--error" role="alert" hidden>
+                        <div>
+                            <h2 class="status-banner__title">Unable to Complete Recommendation Analysis</h2>
+                            <p id="analysis-error-message" class="status-banner__desc">Farmlytics could not reach the recommendation service. Please verify your inputs and try again.</p>
+                        </div>
+                        <button type="button" id="btn-retry-analysis" class="btn-secondary btn-secondary--sm">Retry Analysis</button>
                     </div>
 
-                    <!-- Telemetry -->
-                    <p id="telemetry" class="telemetry-text"></p>
-                </div>
-            </section>
+                    <!-- Initial Empty State -->
+                    <div id="results-placeholder" class="results-placeholder">
+                        <div class="placeholder-icon-wrap" aria-hidden="true">
+                            <svg class="placeholder-svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"></path>
+                                <path d="M12 6v6l4 2"></path>
+                                <circle cx="12" cy="12" r="2"></circle>
+                            </svg>
+                        </div>
+                        <span class="placeholder-eyebrow">AgroRisk & Market Advisory Engine</span>
+                        <h2 class="placeholder-title" data-i18n="results.title">Awaiting Input Parameters</h2>
+                        <p class="placeholder-subtitle" data-i18n="results.subtitle">Select your district, crop season, and irrigation mode to calculate Liebig-based suitability scores, multi-factor agronomic risk profiles, and real-time AGMARKNET market trends.</p>
+                        <div class="placeholder-features" aria-label="Engine capabilities">
+                            <div class="placeholder-feature-chip">
+                                <span class="feature-chip-icon" aria-hidden="true">🌧️</span>
+                                <span class="feature-chip-text">FAO-56 Water Deficit</span>
+                            </div>
+                            <div class="placeholder-feature-chip">
+                                <span class="feature-chip-icon" aria-hidden="true">🌱</span>
+                                <span class="feature-chip-text">Soil Baseline & Overrides</span>
+                            </div>
+                            <div class="placeholder-feature-chip">
+                                <span class="feature-chip-icon" aria-hidden="true">📈</span>
+                                <span class="feature-chip-text">AGMARKNET Market Trends</span>
+                            </div>
+                            <div class="placeholder-feature-chip">
+                                <span class="feature-chip-icon" aria-hidden="true">📋</span>
+                                <span class="feature-chip-text">15-Point Narrative Audit</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Analysis Results Section -->
+                    <div id="results-section" class="results-section" aria-live="polite" aria-label="Analysis results" hidden>
+                        <div class="results-summary" id="results-summary"></div>
+                        <div id="climate-risk-advisory" class="advisory-panel" hidden></div>
+                        <div id="soil-health-advisory" class="advisory-panel" hidden></div>
+                        <div id="top-recommendation" class="top-recommendation" hidden></div>
+
+                        <!-- Filter controls -->
+                        <div class="results-controls-row">
+                            <div class="filter-bar" role="group" aria-label="Filter results by suitability tier and climate risk">
+                                <button type="button" class="filter-pill filter-pill--active" data-filter="all" data-i18n="results.filter_all">All</button>
+                                <button type="button" class="filter-pill" data-filter="safe" data-i18n="results.filter_safe">Highly Suitable</button>
+                                <button type="button" class="filter-pill" data-filter="moderate" data-i18n="results.filter_moderate">Moderate</button>
+                                <button type="button" class="filter-pill" data-filter="high" data-i18n="results.filter_high">Low / Unsuitable</button>
+                                <button type="button" class="filter-pill" data-filter="climate-warning" data-i18n="results.filter_climate">Elevated Climate Risk</button>
+                            </div>
+                            <div class="category-filter-wrap">
+                                <label for="filter-category" class="sr-only">Filter by crop category</label>
+                                <select id="filter-category" class="form-select form-select--sm" aria-label="Filter by crop category">
+                                    <option value="all">All Categories</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Filter empty state -->
+                        <div id="filter-empty-state" class="filter-empty-state" role="status" hidden>
+                            <p>No crops match the selected filter criteria. Adjust the suitability filter or crop category above to view evaluated crops.</p>
+                            <button type="button" id="btn-reset-filters" class="btn-secondary btn-secondary--sm">Show All Crops</button>
+                        </div>
+
+                        <!-- Cards grid -->
+                        <div id="results-grid" class="results-grid"></div>
+
+                        <!-- Print & Share Actions -->
+                        <div class="results-actions">
+                            <button type="button" id="btn-view-report" class="btn-primary btn-primary--report report-action-btn">
+                                <span aria-hidden="true">📋</span>
+                                <span class="btn-primary__text" data-i18n="results.card_view_report">View Advisory Report</span>
+                            </button>
+                            <button type="button" id="btn-print" class="btn-secondary report-action-btn" onclick="window.print()">
+                                <span aria-hidden="true">🖨️</span> Quick Print
+                            </button>
+                        </div>
+
+                        <!-- Important Notes & Model Limitations -->
+                        <details class="limitations-panel">
+                            <summary class="limitations-panel__summary">
+                                <span>Important Notes &amp; Model Limitations</span>
+                                <span class="limitations-panel__tag">Rule-Based Advisory Scope</span>
+                            </summary>
+                            <div class="limitations-panel__body">
+                                <ul class="limitations-list">
+                                    <li><strong>Deterministic Rule-Based Engine:</strong> Farmlytics evaluates suitability via weighted risk factors (40% Climate, 30% Soil, 30% Water) and Liebig limiting-factor checks, without machine learning predictions.</li>
+                                    <li><strong>District-Level Resolution:</strong> District baselines approximate macro agro-climatic zones and soil types (some districts span multiple sub-zones); supply field soil pH and texture overrides when tested locally.</li>
+                                    <li><strong>Modeled Engineering Assumptions:</strong> Canal supply (800 mm), borewell capacity (1,400 mm), rainfed minimum gates, and high-rainfall flood triggers use fixed calibration constants.</li>
+                                    <li><strong>Weather &amp; Market Provenance:</strong> 11 districts use IMD Agromet AWS stations with forecasts; 27 districts rely on NASA POWER daily meteorological fallback without forecasts. AGMARKNET prices and monthly trends are supplementary and may be limited.</li>
+                                    <li><strong>Agronomic Verification:</strong> This advisory does not replace field soil testing or local Krishi Vigyan Kendra (KVK) / District Agriculture Officer guidance. <a href="terms.html">Full Terms &rarr;</a></li>
+                                </ul>
+                            </div>
+                        </details>
+
+                        <p id="telemetry" class="telemetry-text"></p>
+                    </div>
+                </section>
+            </div>
         </div>
+
+        <!-- ================= VIEW 2: MARKET ANALYSIS ================= -->
+        <section id="market-analysis-view" class="analyzer-view-container" hidden aria-label="Market Analysis Dashboard"></section>
+
+        <!-- ================= VIEW 3: WEATHER & FORECAST ================= -->
+        <section id="weather-view" class="analyzer-view-container" hidden aria-label="Weather and Forecast Dashboard"></section>
+
+        <!-- ================= VIEW 4: DATA STATUS ================= -->
+        <section id="status-view" class="analyzer-view-container" hidden aria-label="Data Update Status Dashboard"></section>
     </main>
 
     <!-- ========== ADVISORY REPORT OVERLAY ========== -->
@@ -221,15 +378,13 @@
                     </button>
                 </div>
             </header>
-            <div class="report-overlay__content" id="report-render-target">
-                <!-- advisory_report.js renders here -->
-            </div>
+            <div class="report-overlay__content" id="report-render-target"></div>
         </div>
     </div>
 
     <!-- ========== FOOTER ========== -->
     <footer class="site-footer" role="contentinfo">
-        <p class="site-footer__text">Farmlytics &copy; 2025 &bull; Smart Decisions, Better Yields</p>
+        <p class="site-footer__text">Farmlytics &copy; 2026 &bull; Smart Decisions, Better Yields &bull; Daily 06:00 AM IST Data Automation</p>
     </footer>
 
     <!-- ========== SHARED EXPLANATION MODAL ========== -->
@@ -244,7 +399,7 @@
       <div class="explanation-overlay__backdrop" id="explanation-backdrop"></div>
       <div class="explanation-overlay__panel">
         <div class="explanation-overlay__header">
-          <h2 id="explanation-modal-title" class="explanation-overlay__title">Decision Report</h2>
+          <h2 id="explanation-modal-title" class="explanation-overlay__title"></h2>
           <button
             type="button"
             class="explanation-overlay__close"
@@ -252,9 +407,7 @@
             aria-label="Close decision report"
           >✕</button>
         </div>
-        <div class="explanation-overlay__body" id="explanation-modal-body">
-          <!-- Populated dynamically by app.js on button click -->
-        </div>
+        <div class="explanation-overlay__body" id="explanation-modal-body"></div>
       </div>
     </div>
 
@@ -294,13 +447,11 @@
             aria-label="Close comparison"
           >✕</button>
         </div>
-        <div class="explanation-overlay__body" id="compare-modal-body">
-          <!-- Populated dynamically by app.js -->
-        </div>
+        <div class="explanation-overlay__body" id="compare-modal-body"></div>
       </div>
     </div>
 
     <!-- ========== SCRIPTS ========== -->
-    <script type="module" src="app.js?v=8.5"></script>
+    <script type="module" src="app.js?v=10.2"></script>
 </body>
 </html>

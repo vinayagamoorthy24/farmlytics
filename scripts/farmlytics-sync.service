@@ -1,0 +1,12 @@
+[Unit]
+Description=Farmlytics Agricultural Data Daily Synchronization Service
+After=network.target
+
+[Service]
+Type=oneshot
+User=www-data
+WorkingDirectory=/opt/farmlytics
+Environment=TZ=Asia/Kolkata
+ExecStart=/opt/farmlytics/.venv/bin/python /opt/farmlytics/scripts/run_daily_sync.py
+StandardOutput=journal
+StandardError=journal

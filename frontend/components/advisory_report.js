@@ -80,10 +80,6 @@ export function renderAdvisoryReport(results, season, irrigation) {
           <span class="report__kv-label">Suitability Index</span>
           <span class="report__kv-value">${top.suitability}%</span>
         </div>
-        <div class="report__kv">
-          <span class="report__kv-label">Profit Potential</span>
-          <span class="report__kv-value">${top.profit_level}</span>
-        </div>
       </div>
     </section>
   ` : `
@@ -216,7 +212,6 @@ export function renderAdvisoryReport(results, season, irrigation) {
       <td>${c.name || c.crop_name || c.crop || 'Crop'}</td>
       <td><span class="${riskModifier(c.risk_level)}">${capitalize(c.risk_level)}</span></td>
       <td>${c.suitability}%</td>
-      <td>${c.profit_level}</td>
     </tr>
   `).join('');
 
@@ -232,7 +227,6 @@ export function renderAdvisoryReport(results, season, irrigation) {
             <th scope="col">Crop</th>
             <th scope="col">Risk</th>
             <th scope="col">Suitability</th>
-            <th scope="col">Profit</th>
           </tr>
         </thead>
         <tbody>${alternativesRows}</tbody>

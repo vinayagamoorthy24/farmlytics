@@ -1,15 +1,20 @@
 /**
- * AgroRisk Advisor — Frontend Application (v8.0 - Production Edition)
- * Orchestrates UI interactions, service calls, and component rendering.
+ * AgroRisk Advisor (Farmlytics) — Frontend Application (v10.1 - Enterprise Edition)
+ * Orchestrates UI interactions, service calls, component rendering, multilingual support,
+ * and seamless navigation between Crop Advisor, Market Analysis, Weather, and Status views.
  */
 
-import { loadDatasets } from '../services/dataset_loader.js?v=8.1';
-import { runAnalysis } from '../services/analysis_service.js?v=8.1';
-import { renderClimatePanel } from './components/climate_panel.js?v=8.1';
-import { renderSoilPanel } from './components/soil_panel.js?v=8.1';
-import { renderCropCard, renderResultsGrid } from './components/crop_cards.js?v=8.1';
-import { renderAnalysisSummary, renderDataStatus } from './components/analysis_summary.js?v=8.1';
-import { renderAdvisoryReport, initAdvisoryReportActions } from './components/advisory_report.js?v=8.1';
+import { loadDatasets } from '/services/dataset_loader.js?v=10.2';
+import { runAnalysis } from '/services/analysis_service.js?v=10.2';
+import { renderClimatePanel } from '/components/climate_panel.js?v=10.2';
+import { renderSoilPanel } from '/components/soil_panel.js?v=10.2';
+import { renderCropCard, renderResultsGrid } from '/components/crop_cards.js?v=10.2';
+import { renderAnalysisSummary, renderDataStatus } from '/components/analysis_summary.js?v=10.2';
+import { renderAdvisoryReport, initAdvisoryReportActions } from '/components/advisory_report.js?v=10.2';
+import { initI18n, toggleLanguage, getCurrentLanguage, applyTranslations } from '/services/i18n.js?v=10.2';
+import { initMarketView } from '/components/market_view.js?v=10.2';
+import { initWeatherView } from '/components/weather_view.js?v=10.2';
+import { initStatusView } from '/components/status_view.js?v=10.2';
 
 (async function AgroRiskApp() {
   "use strict";
@@ -17,18 +22,33 @@ import { renderAdvisoryReport, initAdvisoryReportActions } from './components/ad
   /* ------------------------------------------------------------------
      Constants & DOM References
      ------------------------------------------------------------------ */
-  const DATA_VERSION = 'v8.1';
+  const DATA_VERSION = 'v10.2';
 
   const form = document.getElementById("advisor-form");
   const btnAnalyze = document.getElementById("btn-analyze");
   const selectDistrict = document.getElementById("select-district");
+  const selectSeason = document.getElementById("select-season");
+  const selectIrrigation = document.getElementById("select-irrigation");
   const selectPrevCrop = document.getElementById("select-prev-crop");
+  const selectSoilType = document.getElementById("select-soil-type");
+  const selectSoilTexture = document.getElementById("select-soil-texture");
+  const selectSoilDrainage = document.getElementById("select-soil-drainage");
+  const inputSoilPh = document.getElementById("input-soil-ph");
+  const soilPhError = document.getElementById("soil-ph-error");
+  const soilStatus = document.getElementById("soil-status");
+  const loadingBanner = document.getElementById("analysis-loading-banner");
+  const errorBanner = document.getElementById("analysis-error-banner");
+  const errorMessageEl = document.getElementById("analysis-error-message");
+  const btnRetryAnalysis = document.getElementById("btn-retry-analysis");
   const resultsSection = document.getElementById("results-section");
   const resultsPlaceholder = document.getElementById("results-placeholder");
   const resultsSummary = document.getElementById("results-summary");
   const topRecommender = document.getElementById("top-recommendation");
   const resultsGrid = document.getElementById("results-grid");
   const filterBar = document.querySelector(".filter-bar");
+  const filterCategory = document.getElementById("filter-category");
+  const filterEmptyState = document.getElementById("filter-empty-state");
+  const btnResetFilters = document.getElementById("btn-reset-filters");
   const districtMeta = document.getElementById("district-meta");
   const telemetryText = document.getElementById("telemetry");
   const climateAdvisory = document.getElementById("climate-risk-advisory");
@@ -39,85 +59,369 @@ import { renderAdvisoryReport, initAdvisoryReportActions } from './components/ad
   const reportRenderTarget = document.getElementById("report-render-target");
   const btnViewReport = document.getElementById("btn-view-report");
 
+  // Comparison State
+  const selectedCompareIndices = new Set();
+  const compareBar = document.getElementById('compare-bar');
+  const compareBarCount = document.getElementById('compare-bar-count');
+  const btnCompareClear = document.getElementById('btn-compare-clear');
+  const btnCompareLaunch = document.getElementById('btn-compare-launch');
+  const compareModal = document.getElementById('compare-modal');
+  const compareModalBody = document.getElementById('compare-modal-body');
+  const compareModalClose = document.getElementById('compare-modal-close');
+  const compareBackdrop = document.getElementById('compare-backdrop');
+
   let DATASETS = null;
   let currentResults = [];
   let lastAnalysisResults = null;
   let lastAnalysisInput = null;
+  let isAnalyzing = false;
+  let activeTierFilter = "all";
+  let activeCategoryFilter = "all";
 
-  /* ------------------------------------------------------------------
-     Initialisation
-     ------------------------------------------------------------------ */
-  async function init() {
-    try {
-      DATASETS = await loadDatasets(DATA_VERSION);
+  function validateSoilPh() {
+    if (!inputSoilPh) return { valid: true, value: null };
+    const raw = inputSoilPh.value.trim();
+    if (raw === "") {
+      if (soilPhError) {
+        soilPhError.textContent = "";
+        soilPhError.hidden = true;
+      }
+      inputSoilPh.setAttribute("aria-invalid", "false");
+      return { valid: true, value: null };
+    }
+    const num = Number(raw);
+    if (!Number.isFinite(num) || num < 0 || num > 14) {
+      if (soilPhError) {
+        soilPhError.textContent = "Soil pH must be between 0 and 14 (for example, 6.5). Leave blank if unmeasured.";
+        soilPhError.hidden = false;
+      }
+      inputSoilPh.setAttribute("aria-invalid", "true");
+      return { valid: false, value: null };
+    }
+    if (soilPhError) {
+      soilPhError.textContent = "";
+      soilPhError.hidden = true;
+    }
+    inputSoilPh.setAttribute("aria-invalid", "false");
+    return { valid: true, value: num };
+  }
 
-      populateSelects();
-      setupEventListeners();
-
-      // Initial telemetry
-      telemetryText.innerHTML = renderDataStatus(DATA_VERSION);
-
-    } catch (err) {
-      console.error("Initialization failed:", err);
-      if (selectDistrict) selectDistrict.innerHTML = '<option value="" disabled selected>Offline load failed</option>';
+  function showAnalysisError(message) {
+    if (errorBanner && errorMessageEl) {
+      errorMessageEl.textContent = message;
+      errorBanner.hidden = false;
     }
   }
 
-  function populateSelects() {
-    selectDistrict.innerHTML = '<option value="" disabled selected>Select district</option>';
-    DATASETS.districts
-      .sort((a, b) => a.name.localeCompare(b.name))
-      .forEach((d) => {
-        const opt = document.createElement("option");
-        opt.value = d.id;
-        opt.textContent = d.name;
-        selectDistrict.appendChild(opt);
-      });
+  function hideAnalysisError() {
+    if (errorBanner) errorBanner.hidden = true;
+  }
 
-    selectPrevCrop.innerHTML = '<option value="">None / First crop</option>';
-    DATASETS.crops
-      .sort((a, b) => a.name.localeCompare(b.name))
-      .forEach((c) => {
+  /* ------------------------------------------------------------------
+     View Navigation Management
+     ------------------------------------------------------------------ */
+  function switchView(target) {
+    const viewAdvisor = document.getElementById("view-crop-advisor");
+    const viewMarket = document.getElementById("market-analysis-view");
+    const viewWeather = document.getElementById("weather-view");
+    const viewStatus = document.getElementById("status-view");
+
+    const navLinkAdvisor = document.getElementById("nav-link-advisor");
+    const navLinkMarket = document.getElementById("nav-link-market");
+    const navLinkWeather = document.getElementById("nav-link-weather");
+    const navLinkStatus = document.getElementById("nav-link-status");
+
+    if (viewAdvisor) viewAdvisor.hidden = (target !== "advisor");
+    if (viewMarket) viewMarket.hidden = (target !== "market");
+    if (viewWeather) viewWeather.hidden = (target !== "weather");
+    if (viewStatus) viewStatus.hidden = (target !== "status");
+
+    if (navLinkAdvisor) navLinkAdvisor.classList.toggle("nav__link--active", target === "advisor");
+    if (navLinkMarket) navLinkMarket.classList.toggle("nav__link--active", target === "market");
+    if (navLinkWeather) navLinkWeather.classList.toggle("nav__link--active", target === "weather");
+    if (navLinkStatus) navLinkStatus.classList.toggle("nav__link--active", target === "status");
+  }
+
+  function handleHashChange() {
+    const hash = (location.hash || "").replace("#", "").toLowerCase();
+    if (hash === "market-analysis" || hash === "market") {
+      switchView("market");
+    } else if (hash === "weather" || hash === "forecast") {
+      switchView("weather");
+    } else if (hash === "status" || hash === "sync") {
+      switchView("status");
+    } else {
+      switchView("advisor");
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     Initialization Lifecycle
+     ------------------------------------------------------------------ */
+  async function init() {
+    try {
+      // 1. Initialize Multilingual i18n
+      await initI18n();
+
+      // 2. Load Core Datasets (crops, districts, climate, soil) with fallback to /api/meta
+      DATASETS = await loadDatasets(DATA_VERSION);
+
+      // 3. Populate Form Selects (guaranteed 38 districts & 25 crops)
+      populateSelects();
+
+      // 4. Attach Event Listeners
+      setupEventListeners();
+
+      // 5. Initialize Sub-views (isolated with individual try/catch)
+      try {
+        await initMarketView();
+      } catch (marketErr) {
+        console.warn("Market view initialization notice:", marketErr);
+      }
+
+      try {
+        await initWeatherView();
+      } catch (weatherErr) {
+        console.warn("Weather view initialization notice:", weatherErr);
+      }
+
+      try {
+        await initStatusView();
+      } catch (statusErr) {
+        console.warn("Status view initialization notice:", statusErr);
+      }
+
+      // 6. Sync initial view with current URL hash
+      handleHashChange();
+
+      // 7. Initial Telemetry
+      if (telemetryText) {
+        telemetryText.innerHTML = renderDataStatus(DATA_VERSION);
+      }
+
+    } catch (err) {
+      console.error("Core initialization error:", err);
+      // Only set error placeholder if selectDistrict is completely empty
+      if (selectDistrict && selectDistrict.options.length <= 1) {
+        selectDistrict.innerHTML = '<option value="" disabled selected>Unable to load districts. Please refresh.</option>';
+      }
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     Form Selects Population
+     ------------------------------------------------------------------ */
+  function populateSelects() {
+    if (!selectDistrict || !DATASETS || !DATASETS.districts) return;
+
+    // Preserve placeholder
+    selectDistrict.innerHTML = '<option value="" disabled selected data-i18n="form.district_placeholder">Select district (38 districts)</option>';
+
+    // Sort districts alphabetically by name
+    const sortedDistricts = (DATASETS.districts || []).slice().sort((a, b) => {
+      const nameA = a.name || a.district || "";
+      const nameB = b.name || b.district || "";
+      return nameA.localeCompare(nameB);
+    });
+
+    sortedDistricts.forEach((d) => {
+      const opt = document.createElement("option");
+      opt.value = d.id;
+      const dName = d.name || d.district;
+      const dZone = d.zone || d.agro_climatic_zone || "";
+      opt.textContent = dZone ? `${dName} (${dZone})` : dName;
+      selectDistrict.appendChild(opt);
+    });
+
+    if (selectPrevCrop && DATASETS.crops) {
+      selectPrevCrop.innerHTML = '<option value="" data-i18n="form.previous_crop_none">None / First crop</option>';
+      const sortedCrops = (DATASETS.crops || []).slice().sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+      sortedCrops.forEach((c) => {
         const opt = document.createElement("option");
         opt.value = c.id;
         opt.textContent = c.name;
         selectPrevCrop.appendChild(opt);
       });
+    }
+
+    applyTranslations();
   }
 
+  function updateSoilBaselineLabels(d) {
+    if (!d || !d.soil) return;
+    if (selectSoilType && selectSoilType.options.length > 0) {
+      selectSoilType.options[0].textContent = d.soil.type
+        ? `Use district baseline (${d.soil.type})`
+        : "Use district baseline";
+    }
+    if (selectSoilTexture && selectSoilTexture.options.length > 0) {
+      const textureText = d.soil.texture
+        ? d.soil.texture.charAt(0).toUpperCase() + d.soil.texture.slice(1)
+        : "";
+      selectSoilTexture.options[0].textContent = textureText
+        ? `Use district baseline (${textureText})`
+        : "Use district baseline";
+    }
+    if (selectSoilDrainage && selectSoilDrainage.options.length > 0) {
+      selectSoilDrainage.options[0].textContent = d.soil.drainage
+        ? `Use district baseline (${d.soil.drainage})`
+        : "Use district baseline";
+    }
+    updateSoilStatusLabel(d);
+  }
+
+  function updateSoilStatusLabel(d) {
+    if (!soilStatus) return;
+    const soilInputs = document.querySelectorAll(".soil-input");
+    let customCount = 0;
+    soilInputs.forEach(inp => { if (inp.value) customCount++; });
+    if (customCount === 0) {
+      const soilType = d?.soil?.type || "";
+      soilStatus.textContent = soilType ? `Using district baseline (${soilType})` : "Using district baseline";
+      soilStatus.style.color = "var(--slate-500)";
+      soilStatus.style.fontWeight = "normal";
+    } else {
+      soilStatus.textContent = customCount === 1 ? "1 custom value" : `${customCount} custom values`;
+      soilStatus.style.color = "var(--green-700)";
+      soilStatus.style.fontWeight = "600";
+    }
+  }
+
+  function resetResultsToPlaceholder() {
+    if (resultsSection && !resultsSection.hasAttribute('hidden')) {
+      resultsSection.setAttribute('hidden', '');
+      resultsSection.classList.remove('results-section--visible');
+      if (resultsPlaceholder) resultsPlaceholder.removeAttribute('hidden');
+      currentResults = [];
+      lastAnalysisResults = null;
+      lastAnalysisInput = null;
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     Event Listeners Setup
+     ------------------------------------------------------------------ */
   function setupEventListeners() {
-    selectDistrict.addEventListener("change", () => {
-      const d = DATASETS.districtLookup[selectDistrict.value];
-      if (d && districtMeta) {
-        districtMeta.innerHTML = `
-          <span class="district-info__chip">📍 ${d.zone}</span>
-          <span class="district-info__chip">🌧️ ${d.annualRainfall} mm/yr</span>
-          <span class="district-info__chip">🌱 Soil: ${d.soil.type} (${d.soil.drainage} Dr)</span>
-        `;
-        districtMeta.hidden = false;
+    // 1. Navigation Links View Switching
+    const navLinkAdvisor = document.getElementById("nav-link-advisor");
+    const navLinkMarket = document.getElementById("nav-link-market");
+    const navLinkWeather = document.getElementById("nav-link-weather");
+    const navLinkStatus = document.getElementById("nav-link-status");
+
+    if (navLinkAdvisor) navLinkAdvisor.addEventListener("click", (e) => { e.preventDefault(); switchView("advisor"); location.hash = "crop-advisor"; });
+    if (navLinkMarket) navLinkMarket.addEventListener("click", (e) => { e.preventDefault(); switchView("market"); location.hash = "market-analysis"; });
+    if (navLinkWeather) navLinkWeather.addEventListener("click", (e) => { e.preventDefault(); switchView("weather"); location.hash = "weather"; });
+    if (navLinkStatus) navLinkStatus.addEventListener("click", (e) => { e.preventDefault(); switchView("status"); location.hash = "status"; });
+
+    window.addEventListener("hashchange", handleHashChange);
+
+    // 2. Multilingual Language Toggle
+    const btnLangToggle = document.getElementById("btn-lang-toggle");
+    if (btnLangToggle) {
+      btnLangToggle.addEventListener("click", () => {
+        toggleLanguage();
+        if (lastAnalysisResults && lastAnalysisInput) {
+          renderAll(lastAnalysisResults, lastAnalysisInput.season);
+        }
+      });
+    }
+
+    // 3. District selection: Sync form baseline metadata
+    if (selectDistrict) {
+      selectDistrict.addEventListener("change", () => {
+        const d = DATASETS.districtLookup ? DATASETS.districtLookup[selectDistrict.value] : null;
+        if (d) {
+          if (districtMeta) {
+            districtMeta.innerHTML = `
+              <span class="district-info__chip">📍 ${d.zone || d.agro_climatic_zone || ''}</span>
+              <span class="district-info__chip">🌧️ ${d.annualRainfall || d.avg_annual_rainfall_mm || ''} mm/yr</span>
+              <span class="district-info__chip">🌱 Soil: ${d.soil?.type || ''} (${d.soil?.drainage || ''} Dr)</span>
+            `;
+            districtMeta.hidden = false;
+          }
+
+          updateSoilBaselineLabels(d);
+          resetResultsToPlaceholder();
+        }
+      });
+    }
+
+    // 4. Parameter changes: Reset previous results
+    [selectSeason, selectIrrigation, selectPrevCrop, checkResidue, checkFertilizer].forEach(el => {
+      if (el) {
+        el.addEventListener("change", () => {
+          resetResultsToPlaceholder();
+        });
       }
     });
 
+    const soilInputs = document.querySelectorAll(".soil-input");
+    if (soilInputs.length) {
+      soilInputs.forEach(input => {
+        input.addEventListener("change", () => {
+          const d = selectDistrict && selectDistrict.value && DATASETS.districtLookup ? DATASETS.districtLookup[selectDistrict.value] : null;
+          updateSoilStatusLabel(d);
+          resetResultsToPlaceholder();
+        });
+      });
+    }
 
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      triggerAnalysis();
+    // 5. Form submit: Execute agronomic risk analysis
+    if (form) {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        triggerAnalysis({ autoScroll: true });
+      });
+    }
 
-      setTimeout(() => resultsSection.scrollIntoView({ behavior: "smooth", block: "start" }), 200);
-    });
-
+    // 6. Filter Bar & Category Filter
     if (filterBar) {
       filterBar.addEventListener("click", (e) => {
         const pill = e.target.closest(".filter-pill");
         if (!pill) return;
-        const filter = pill.dataset.filter;
+        activeTierFilter = pill.dataset.filter || "all";
         filterBar.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("filter-pill--active"));
         pill.classList.add("filter-pill--active");
-        filterResults(filter);
+        filterResults();
       });
     }
 
-    /* --- Advisory Report Button --- */
+    if (filterCategory) {
+      filterCategory.addEventListener("change", () => {
+        activeCategoryFilter = filterCategory.value || "all";
+        filterResults();
+      });
+    }
+
+    if (btnResetFilters) {
+      btnResetFilters.addEventListener("click", () => {
+        activeTierFilter = "all";
+        activeCategoryFilter = "all";
+        if (filterCategory) filterCategory.value = "all";
+        if (filterBar) {
+          filterBar.querySelectorAll(".filter-pill").forEach((p) => {
+            p.classList.toggle("filter-pill--active", p.dataset.filter === "all");
+          });
+        }
+        filterResults();
+      });
+    }
+
+    if (btnRetryAnalysis) {
+      btnRetryAnalysis.addEventListener("click", () => {
+        triggerAnalysis({ autoScroll: true });
+      });
+    }
+
+    if (inputSoilPh) {
+      inputSoilPh.addEventListener("input", () => {
+        validateSoilPh();
+        const d = selectDistrict && selectDistrict.value && DATASETS?.districtLookup ? DATASETS.districtLookup[selectDistrict.value] : null;
+        updateSoilStatusLabel(d);
+      });
+    }
+
+    // 7. Advisory Report Button
     if (btnViewReport && reportOverlay && reportRenderTarget) {
       btnViewReport.addEventListener('click', () => {
         if (!lastAnalysisResults || !lastAnalysisInput) return;
@@ -129,7 +433,6 @@ import { renderAdvisoryReport, initAdvisoryReportActions } from './components/ad
         );
 
         reportOverlay.removeAttribute('hidden');
-        /* Trigger reflow for animation */
         void reportOverlay.offsetWidth;
         reportOverlay.classList.add('report-overlay--visible');
         document.body.style.overflow = 'hidden';
@@ -138,66 +441,51 @@ import { renderAdvisoryReport, initAdvisoryReportActions } from './components/ad
       initAdvisoryReportActions(reportOverlay, reportRenderTarget);
     }
 
-    // State for comparison
-    const selectedCompareIndices = new Set();
-    const compareBar = document.getElementById('compare-bar');
-    const compareBarCount = document.getElementById('compare-bar-count');
-    const btnCompareClear = document.getElementById('btn-compare-clear');
-    const btnCompareLaunch = document.getElementById('btn-compare-launch');
-    const compareModal = document.getElementById('compare-modal');
-    const compareModalBody = document.getElementById('compare-modal-body');
-    const compareModalClose = document.getElementById('compare-modal-close');
-    const compareBackdrop = document.getElementById('compare-backdrop');
+    // 8. Results Grid Clicks: Compare & Explain Modals
+    if (resultsGrid) {
+      resultsGrid.addEventListener('click', (e) => {
+        const compareBtn = e.target.closest('.btn-compare-toggle');
+        if (compareBtn) {
+          const idx = parseInt(compareBtn.dataset.cropIndex, 10);
+          if (selectedCompareIndices.has(idx)) {
+            selectedCompareIndices.delete(idx);
+            compareBtn.classList.remove('is-selected');
+            compareBtn.innerHTML = `<span aria-hidden="true">&#9878;</span> Compare`;
+          } else {
+            if (selectedCompareIndices.size >= 3) {
+              if (compareBarCount) {
+                compareBarCount.textContent = "Maximum 3 crops selected (clear one to add another)";
+              }
+              return;
+            }
+            selectedCompareIndices.add(idx);
+            compareBtn.classList.add('is-selected');
+            compareBtn.innerHTML = `<span aria-hidden="true">✓</span> Added`;
+          }
+          updateCompareBarUI();
+          return;
+        }
 
-    function updateCompareBarUI() {
-      if (!compareBar) return;
-      const count = selectedCompareIndices.size;
-      if (count > 0) {
-        compareBar.removeAttribute('hidden');
-        compareBarCount.textContent = `${count} crop${count > 1 ? 's' : ''} selected`;
-      } else {
-        compareBar.setAttribute('hidden', 'true');
-      }
+        const btn = e.target.closest('.btn-explain');
+        if (!btn) return;
+        const idx = parseInt(btn.dataset.cropIndex, 10);
+        const crop = currentResults[idx];
+        if (crop) {
+          renderExplanationModal(crop);
+        }
+      });
     }
 
-    // Toggle Compare Button click
-    resultsGrid.addEventListener('click', (e) => {
-      const compareBtn = e.target.closest('.btn-compare-toggle');
-      if (compareBtn) {
-        const idx = parseInt(compareBtn.dataset.cropIndex, 10);
-        if (selectedCompareIndices.has(idx)) {
-          selectedCompareIndices.delete(idx);
-          compareBtn.classList.remove('is-selected');
-          compareBtn.innerHTML = `<span aria-hidden="true">⚖️</span> Compare`;
-        } else {
-          if (selectedCompareIndices.size >= 3) {
-            alert('You can compare up to 3 crops at a time.');
-            return;
-          }
-          selectedCompareIndices.add(idx);
-          compareBtn.classList.add('is-selected');
-          compareBtn.innerHTML = `<span aria-hidden="true">✓</span> Added`;
-        }
-        updateCompareBarUI();
-        return;
-      }
-
-      const btn = e.target.closest('.btn-explain');
-      if (!btn) return;
-      const idx = parseInt(btn.dataset.cropIndex, 10);
-      const crop = currentResults[idx];
-      if (crop) {
-        renderExplanationModal(crop);
-      }
-    });
-
+    // 9. Comparison Bar Actions
     if (btnCompareClear) {
       btnCompareClear.addEventListener('click', () => {
         selectedCompareIndices.clear();
-        resultsGrid.querySelectorAll('.btn-compare-toggle').forEach(b => {
-          b.classList.remove('is-selected');
-          b.innerHTML = `<span aria-hidden="true">⚖️</span> Compare`;
-        });
+        if (resultsGrid) {
+          resultsGrid.querySelectorAll('.btn-compare-toggle').forEach(b => {
+            b.classList.remove('is-selected');
+            b.innerHTML = `<span aria-hidden="true">&#9878;</span> Compare`;
+          });
+        }
         updateCompareBarUI();
       });
     }
@@ -215,285 +503,446 @@ import { renderAdvisoryReport, initAdvisoryReportActions } from './components/ad
       });
     }
 
-    function closeCompareModal() {
-      if (!compareModal || compareModal.hidden) return;
-      compareModal.classList.remove('is-open');
-      compareModal.addEventListener('transitionend', () => {
-        compareModal.hidden = true;
-        document.body.style.overflow = '';
-      }, { once: true });
-    }
-
     if (compareModalClose) compareModalClose.addEventListener('click', closeCompareModal);
     if (compareBackdrop) compareBackdrop.addEventListener('click', closeCompareModal);
 
-    // Close: close button
+    // 10. Explanation Modal Actions
     const closeBtn = document.getElementById('explanation-modal-close');
-    if (closeBtn) {
-      closeBtn.addEventListener('click', closeModal);
-    }
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
 
-    // Close: backdrop click
     const backdrop = document.getElementById('explanation-backdrop');
-    if (backdrop) {
-      backdrop.addEventListener('click', closeModal);
-    }
+    if (backdrop) backdrop.addEventListener('click', closeModal);
 
-    // Close: Escape key
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeModal();
         closeCompareModal();
       }
     });
+  }
 
-    function closeModal() {
-      const modal = document.getElementById('explanation-modal');
-      if (!modal || modal.hidden) return;
-      modal.classList.remove('is-open');
-      modal.addEventListener('transitionend', () => {
-        modal.hidden = true;
-        document.body.style.overflow = '';
-      }, { once: true });
+  function updateCompareBarUI() {
+    if (!compareBar) return;
+    const count = selectedCompareIndices.size;
+    if (count > 0) {
+      compareBar.removeAttribute('hidden');
+      if (compareBarCount) {
+        compareBarCount.textContent = `${count} crop${count > 1 ? 's' : ''} selected`;
+      }
+    } else {
+      compareBar.setAttribute('hidden', 'true');
     }
+  }
 
-    function renderCompareMatrix(crops) {
-      if (!crops || !crops.length) return "<p style='color: var(--text-secondary); text-align: center; padding: var(--s-3);'>No crops selected for comparison.</p>";
+  function closeCompareModal() {
+    if (!compareModal || compareModal.hidden) return;
+    compareModal.classList.remove('is-open');
+    compareModal.addEventListener('transitionend', () => {
+      compareModal.hidden = true;
+      document.body.style.overflow = '';
+    }, { once: true });
+  }
 
-      const cols = crops.map(c => `
-        <div class="compare-card-col">
-          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--s-1);">
-            <span class="crop-card__badge crop-card__badge--${c.risk_level || 'safe'}">${(c.risk_level || 'safe').toUpperCase()}</span>
-            <span class="compare-card__score-label">${c.suitability}% Match</span>
-          </div>
-          <h3 class="compare-card__name">${c.name || c.crop_name}</h3>
-          <p class="compare-card__category" style="margin: 2px 0 var(--s-15) 0; font-size: 0.8125rem; color: var(--text-secondary);">${c.category || 'Crop'} &bull; ${c.family || 'Family'}</p>
-          <div class="compare-meter-track">
-             <div class="compare-meter-fill" style="width: ${c.suitability}%; background: ${c.suitability >= 70 ? 'var(--green-600)' : (c.suitability >= 50 ? 'var(--amber-500)' : 'var(--red-600)')};"></div>
-          </div>
-        </div>
-      `).join('');
+  function closeModal() {
+    const modal = document.getElementById('explanation-modal');
+    if (!modal || modal.hidden) return;
+    modal.classList.remove('is-open');
+    modal.addEventListener('transitionend', () => {
+      modal.hidden = true;
+      document.body.style.overflow = '';
+    }, { once: true });
+  }
 
-      const durRow = crops.map(c => `<td><strong>${c.duration?.min || '–'}–${c.duration?.max || '–'}</strong> days</td>`).join('');
-      const waterRow = crops.map(c => `<td><strong>${c.waterNeeds?.min || '–'}–${c.waterNeeds?.max || '–'}</strong> mm</td>`).join('');
-      const profitRow = crops.map(c => `<td><span class="compare-tag compare-tag--profit">${c.profit_level || 'Medium'} Tier</span></td>`).join('');
-      const mspRow = crops.map(c => {
-         const m = c.economics || {};
-         return m.mspPricePerQtl 
-           ? `<td><span class="compare-tag compare-tag--msp">₹${m.mspPricePerQtl.toLocaleString('en-IN')} / qtl</span></td>` 
-           : `<td><span class="compare-tag compare-tag--none">No Govt MSP</span></td>`;
-      }).join('');
-      const riskRow = crops.map(c => `<td><strong>${(c.risk_level || 'safe').toUpperCase()}</strong> <span style="color: var(--text-secondary); font-size: 0.8125rem;">(${c.confidence || 'High'} Conf)</span></td>`).join('');
-      const summaryRow = crops.map(c => `<td><p class="compare-verdict-text">${c.explanation ? c.explanation.farmerSummary.text : c.description}</p></td>`).join('');
+  function renderCompareMatrix(crops) {
+    if (!crops || !crops.length) return "<p class='compare-empty-msg'>No crops selected for comparison.</p>";
 
+    const cols = crops.map(c => {
+      const score = c.suitability_score ?? c.suitability ?? 0;
+      const riskLvl = c.risk_level || 'safe';
+      const tierText = c.is_infeasible ? 'INFEASIBLE' : (score >= 65 ? 'HIGHLY SUITABLE' : (score >= 35 ? 'MODERATE' : 'LOW / UNSUITABLE'));
       return `
-        <div class="compare-intro-header">
-          <p class="compare-intro-subtitle">Comparative Agronomic Evaluation Matrix</p>
+      <div class="compare-card-col">
+        <div class="compare-card-col__top">
+          <span class="crop-card__badge crop-card__badge--${riskLvl}">${tierText}</span>
+          <span class="compare-card__score-label">${score} / 100</span>
         </div>
-        <div class="compare-header-grid" style="display: grid; grid-template-columns: repeat(${crops.length}, 1fr); gap: var(--s-2); margin-bottom: var(--s-3);">
-          ${cols}
+        <h3 class="compare-card__name">${c.name || c.crop_name}</h3>
+        <p class="compare-card__category">${c.category || 'Crop'}${c.family ? ` &bull; ${c.family}` : ''}</p>
+        <div class="compare-meter-track">
+           <div class="compare-meter-fill" style="width: ${score}%; background: ${c.is_infeasible || score < 35 ? 'var(--red-600)' : (score >= 65 ? 'var(--green-600)' : 'var(--amber-500)')};"></div>
         </div>
-        <div class="compare-table-container">
-          <table class="compare-table">
-            <tbody>
-              <tr><th class="compare-table__row-header">Growth Duration</th>${durRow}</tr>
-              <tr><th class="compare-table__row-header">Water Requirement</th>${waterRow}</tr>
-              <tr><th class="compare-table__row-header">Profitability</th>${profitRow}</tr>
-              <tr><th class="compare-table__row-header">Govt MSP Support</th>${mspRow}</tr>
-              <tr><th class="compare-table__row-header">Risk Profile</th>${riskRow}</tr>
-              <tr><th class="compare-table__row-header">Agronomic Summary</th>${summaryRow}</tr>
-            </tbody>
-          </table>
+      </div>
+    `;
+    }).join('');
+
+    const suitRow = crops.map(c => `<td><strong>${c.suitability_score ?? c.suitability ?? 0} / 100</strong> (${c.is_infeasible ? 'Infeasible' : (c.suitability_tier || 'Evaluated')})</td>`).join('');
+    const climRow = crops.map(c => {
+      const val = Math.round(c.agronomic_scores?.climate ?? c.scores?.climate ?? 0);
+      return `<td><strong>${val}%</strong>${!c.is_infeasible && val > 50 ? ' <span class="text-amber">(Elevated)</span>' : ''}</td>`;
+    }).join('');
+    const soilRow = crops.map(c => `<td><strong>${Math.round(c.agronomic_scores?.soil ?? c.scores?.soil ?? 0)}%</strong></td>`).join('');
+    const waterRiskRow = crops.map(c => `<td><strong>${Math.round(c.agronomic_scores?.water ?? c.scores?.water ?? 0)}%</strong></td>`).join('');
+    const phRow = crops.map(c => {
+      const ph = c.soil_ph_eval;
+      if (!ph) return '<td>Not measured</td>';
+      const rng = (ph.optimal_min !== null && ph.optimal_min !== undefined) ? `${ph.optimal_min}–${ph.optimal_max}` : '6.0–7.5';
+      if (ph.measured_ph !== null && ph.measured_ph !== undefined) {
+        return `<td><strong>${ph.measured_ph}</strong> (${ph.status}, range ${rng})</td>`;
+      }
+      return `<td>Not measured (prefers ${rng})</td>`;
+    }).join('');
+    const irrRow = crops.map(c => {
+      const w = c.water_context;
+      const wn = c.waterNeeds;
+      const needStr = wn?.min && wn?.max ? `${wn.min}–${wn.max} mm` : '–';
+      if (w) {
+        return `<td><strong>${Math.round(w.totalEffectiveSupply ?? 0)} mm</strong> vs ${needStr} (${w.isInfeasible ? 'Insufficient' : 'Sufficient'})</td>`;
+      }
+      return `<td>Need: ${needStr}</td>`;
+    }).join('');
+    const durRow = crops.map(c => `<td><strong>${c.duration?.min || '–'}–${c.duration?.max || '–'}</strong> days</td>`).join('');
+    const summaryRow = crops.map(c => `<td><p class="compare-verdict-text">${c.ranking_rationale || c.explanation?.farmerSummary?.text || c.description || ''}</p></td>`).join('');
+
+    return `
+      <div class="compare-intro-header">
+        <p class="compare-intro-subtitle">Comparative Agronomic Evaluation Matrix</p>
+      </div>
+      <div class="compare-header-grid" style="display: grid; grid-template-columns: repeat(${crops.length}, minmax(180px, 1fr)); gap: var(--s-2); margin-bottom: var(--s-3);">
+        ${cols}
+      </div>
+      <div class="compare-table-container">
+        <table class="compare-table">
+          <tbody>
+            <tr><th class="compare-table__row-header">Suitability Score</th>${suitRow}</tr>
+            <tr><th class="compare-table__row-header">Climate Risk</th>${climRow}</tr>
+            <tr><th class="compare-table__row-header">Soil Risk</th>${soilRow}</tr>
+            <tr><th class="compare-table__row-header">Water Risk</th>${waterRiskRow}</tr>
+            <tr><th class="compare-table__row-header">Soil pH</th>${phRow}</tr>
+            <tr><th class="compare-table__row-header">Irrigation &amp; Water</th>${irrRow}</tr>
+            <tr><th class="compare-table__row-header">Growth Duration</th>${durRow}</tr>
+            <tr><th class="compare-table__row-header">Rationale</th>${summaryRow}</tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function renderExplanationModal(crop) {
+    const isTa = getCurrentLanguage() === 'ta';
+    const e = crop.explanation;
+    const name = crop.name || crop.crop_name || crop.crop;
+    const tamilName = crop.tamil_name || name;
+    const modal = document.getElementById('explanation-modal');
+    const body = document.getElementById('explanation-modal-body');
+    const title = document.getElementById('explanation-modal-title');
+
+    if (!modal || !body || !title) return;
+
+    title.textContent = isTa ? `${name} (${tamilName})` : name;
+
+    const riskClass = `crop-card__badge--${crop.risk_level || 'safe'}`;
+    const suitabilityVal = crop.suitability_score ?? crop.suitability ?? 0;
+    const marketAttr = isTa ? (crop.market_attractiveness_ta || 'போதிய தரவு இல்லை') : (crop.market_attractiveness || 'Insufficient Data');
+
+    const badgesHTML = `
+      <div class="explanation-meta-badges">
+        <span class="crop-card__badge ${riskClass}">${(crop.risk_level || 'Safe').toUpperCase()}</span>
+        <span class="crop-card__badge" style="background: var(--bg-surface-alt); border: 1px solid var(--border-soft); color: var(--text-primary);">${isTa ? 'தகுதி' : 'Suitability'}: ${suitabilityVal}%</span>
+        <span class="crop-card__badge" style="background: var(--bg-surface-alt); border: 1px solid var(--border-soft); color: var(--text-primary);">${isTa ? 'சந்தை' : 'Market'}: ${marketAttr}</span>
+        <span class="crop-card__badge" style="background: var(--bg-surface-alt); border: 1px solid var(--border-soft); color: var(--text-primary);">${isTa ? 'நம்பகத்தன்மை' : 'Confidence'}: ${crop.confidence || 'High'}</span>
+      </div>`;
+
+    // Phase 6: Unified "Why is this crop recommended?" 6-Pillar Section
+    let unifiedWhyHTML = '';
+    const why = crop.why_recommended;
+    if (why) {
+      unifiedWhyHTML = `
+        <div class="explanation-section explanation-section--unified-why">
+          <h3 class="unified-why__main-title">
+            <span aria-hidden="true">💡</span> ${isTa ? 'ஏன் இந்த பயிர் பரிந்துரைக்கப்படுகிறது?' : 'Why is this crop recommended?'}
+          </h3>
+          ${crop.ranking_rationale ? `
+            <div class="unified-why__rationale">
+              <strong>${isTa ? 'பரிந்துரை தரவரிசை காரணம்:' : 'Ranking Rationale:'}</strong> ${crop.ranking_rationale}
+            </div>
+          ` : ''}
+          <div class="unified-why__grid">
+            <div class="unified-why__pillar">
+              <span class="pillar__icon" aria-hidden="true">🌡️</span>
+              <div class="pillar__content">
+                <strong>${isTa ? 'காலநிலை பொருத்தம்:' : 'Climate Compatibility:'}</strong>
+                <p>${why.climate_compatibility}</p>
+              </div>
+            </div>
+            <div class="unified-why__pillar">
+              <span class="pillar__icon" aria-hidden="true">🌱</span>
+              <div class="pillar__content">
+                <strong>${isTa ? 'மண் தகுதி & வடிகால்:' : 'Soil Compatibility:'}</strong>
+                <p>${why.soil_compatibility}</p>
+              </div>
+            </div>
+            <div class="unified-why__pillar">
+              <span class="pillar__icon" aria-hidden="true">💧</span>
+              <div class="pillar__content">
+                <strong>${isTa ? 'பாசன நீர் இருப்பு:' : 'Irrigation Suitability:'}</strong>
+                <p>${why.irrigation_suitability}</p>
+              </div>
+            </div>
+            <div class="unified-why__pillar">
+              <span class="pillar__icon" aria-hidden="true">🔄</span>
+              <div class="pillar__content">
+                <strong>${isTa ? 'பயிர் சுழற்சி:' : 'Crop Rotation Considerations:'}</strong>
+                <p>${why.crop_rotation_considerations}</p>
+              </div>
+            </div>
+            <div class="unified-why__pillar">
+              <span class="pillar__icon" aria-hidden="true">🌦️</span>
+              <div class="pillar__content">
+                <strong>${isTa ? 'வானிலை & அபாயங்கள்:' : 'Weather-Related Risks:'}</strong>
+                <p>${why.weather_related_risks}</p>
+              </div>
+            </div>
+            <div class="unified-why__pillar">
+              <span class="pillar__icon" aria-hidden="true">📈</span>
+              <div class="pillar__content">
+                <strong>${isTa ? 'சந்தை விலை & கவர்ச்சி:' : 'Market Price Information:'}</strong>
+                <p>${why.market_price_information}</p>
+              </div>
+            </div>
+          </div>
         </div>
       `;
     }
 
-    function renderExplanationModal(crop) {
-      const e = crop.explanation;
-      const name = crop.name || crop.crop_name || crop.crop;
-      const modal = document.getElementById('explanation-modal');
-      const body = document.getElementById('explanation-modal-body');
-      const title = document.getElementById('explanation-modal-title');
+    const SECTIONS = [
+      { key: 'overallRecommendation',  icon: '🎯' },
+      { key: 'climateSuitability',     icon: '🌡️' },
+      { key: 'rainfallAnalysis',       icon: '🌧️' },
+      { key: 'temperatureSuitability', icon: '☀️' },
+      { key: 'soilCompatibility',      icon: '🌱' },
+      { key: 'waterAvailability',      icon: '💧' },
+      { key: 'irrigationEffect',       icon: '🚿' },
+      { key: 'seasonCompatibility',    icon: '📅' },
+      { key: 'cropRotationEffect',     icon: '🔄' },
+      { key: 'diseaseStressRisks',     icon: '🦠' },
+      { key: 'confidenceAnalysis',     icon: '🛡️' },
+      { key: 'riskAnalysis',           icon: '⚠️' },
+      { key: 'finalRecommendation',    icon: '✅', isFinal: true },
+    ];
 
-      title.textContent = `Decision Report: ${name}`;
-
-      // Badges row
-      const riskClass = `crop-card__badge--${crop.risk_level}`;
-      const confClass = crop.confidence === 'High' ? 'badge--ok'
-                      : crop.confidence === 'Moderate' ? 'badge--warn' : 'badge--error';
-      const badgesHTML = `
-        <div class="explanation-meta-badges">
-          <span class="crop-card__badge ${riskClass}">${(crop.risk_level || 'Safe').toUpperCase()}</span>
-          <span class="crop-card__badge" style="background: var(--bg-surface-alt); border: 1px solid var(--border-soft); color: var(--text-primary);">Suitability: ${crop.suitability}%</span>
-          <span class="crop-card__badge" style="background: var(--bg-surface-alt); border: 1px solid var(--border-soft); color: var(--text-primary);">Confidence: ${crop.confidence}</span>
-          <span class="crop-card__badge" style="background: var(--bg-surface-alt); border: 1px solid var(--border-soft); color: var(--text-primary);">Profit: ${crop.profit_level}</span>
+    const sectionsHTML = SECTIONS.map(({ key, icon, isFinal }) => {
+      const section = e?.[key];
+      if (!section) return '';
+      const text = (section.text || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+      const finalClass = isFinal ? ' explanation-section--final' : '';
+      return `
+        <div class="explanation-section${finalClass}">
+          <p class="explanation-section__title">
+            <span aria-hidden="true">${icon}</span> ${section.title}
+          </p>
+          <p class="explanation-section__text">${text}</p>
         </div>`;
+    }).join('');
 
-      // Sections — one per explanation key
-      const SECTIONS = [
-        { key: 'overallRecommendation',  icon: '🎯' },
-        { key: 'climateSuitability',     icon: '🌡️' },
-        { key: 'rainfallAnalysis',       icon: '🌧️' },
-        { key: 'temperatureSuitability', icon: '☀️' },
-        { key: 'soilCompatibility',      icon: '🌱' },
-        { key: 'waterAvailability',      icon: '💧' },
-        { key: 'irrigationEffect',       icon: '🚿' },
-        { key: 'seasonCompatibility',    icon: '📅' },
-        { key: 'cropRotationEffect',     icon: '🔄' },
-        { key: 'diseaseStressRisks',     icon: '🦠' },
-        { key: 'marketInformation',      icon: '📈' },
-        { key: 'profitability',          icon: '💰' },
-        { key: 'confidenceAnalysis',     icon: '🛡️' },
-        { key: 'riskAnalysis',           icon: '⚠️' },
-        { key: 'finalRecommendation',    icon: '✅', isFinal: true },
-      ];
+    body.innerHTML = badgesHTML + unifiedWhyHTML + sectionsHTML;
 
-      const sectionsHTML = SECTIONS.map(({ key, icon, isFinal }) => {
-        const section = e?.[key];
-        if (!section) return '';
-        // Convert markdown **bold** to <strong> for visual emphasis
-        const text = (section.text || '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-        const finalClass = isFinal ? ' explanation-section--final' : '';
-        return `
-          <div class="explanation-section${finalClass}">
-            <p class="explanation-section__title">
-              <span aria-hidden="true">${icon}</span> ${section.title}
-            </p>
-            <p class="explanation-section__text">${text}</p>
-          </div>`;
-      }).join('');
+    modal.hidden = false;
+    void modal.offsetWidth;
+    modal.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
 
-      body.innerHTML = badgesHTML + sectionsHTML;
-
-      // Open modal
-      modal.hidden = false;
-      void modal.offsetWidth;               // force reflow for CSS transition
-      modal.classList.add('is-open');
-      document.body.style.overflow = 'hidden';
-      
-      const closeBtn = document.getElementById('explanation-modal-close');
-      if (closeBtn) closeBtn.focus();
-    }
+    const closeBtn = document.getElementById('explanation-modal-close');
+    if (closeBtn) closeBtn.focus();
   }
 
-  async function triggerAnalysis() {
+  /* ------------------------------------------------------------------
+     Agronomic Analysis Execution
+     ------------------------------------------------------------------ */
+  async function triggerAnalysis(options = {}) {
+    if (isAnalyzing) return;
+    hideAnalysisError();
+
+    const phCheck = validateSoilPh();
+    if (!phCheck.valid) {
+      if (inputSoilPh) inputSoilPh.focus();
+      return;
+    }
+
     const input = {
-      districtId: selectDistrict.value,
-      season: document.getElementById("select-season").value,
-      irrigation: document.getElementById("select-irrigation").value,
-      prevCropId: selectPrevCrop.value || null,
+      districtId: selectDistrict ? selectDistrict.value : "",
+      season: selectSeason ? selectSeason.value : "",
+      irrigation: selectIrrigation ? selectIrrigation.value : "",
+      prevCropId: selectPrevCrop ? selectPrevCrop.value || null : null,
       hasResidue: checkResidue ? checkResidue.checked : false,
-      hasFertilizer: checkFertilizer ? checkFertilizer.checked : false
+      hasFertilizer: checkFertilizer ? checkFertilizer.checked : false,
+      soilType: selectSoilType ? selectSoilType.value : null,
+      soilTexture: selectSoilTexture ? selectSoilTexture.value : null,
+      soilDrainage: selectSoilDrainage ? selectSoilDrainage.value : null,
+      soilPh: phCheck.value
     };
 
-    if (!input.districtId || !input.season || !input.irrigation) return;
+    if (!input.districtId || !input.season || !input.irrigation) {
+      showAnalysisError("Please select District, Season, and Irrigation Type before analyzing crop suitability.");
+      return;
+    }
 
+    isAnalyzing = true;
+    selectedCompareIndices.clear();
+    updateCompareBarUI();
     if (resultsPlaceholder) resultsPlaceholder.setAttribute('hidden', '');
-    btnAnalyze.classList.add("btn-primary--loading");
-    btnAnalyze.disabled = true;
-
-    const startTime = performance.now();
+    if (resultsSection) resultsSection.setAttribute('hidden', '');
+    if (loadingBanner) loadingBanner.hidden = false;
+    if (btnAnalyze) {
+      btnAnalyze.classList.add("btn-primary--loading");
+      btnAnalyze.disabled = true;
+      const btnTextEl = btnAnalyze.querySelector(".btn-primary__text");
+      if (btnTextEl) btnTextEl.textContent = "Analyzing...";
+    }
 
     try {
-      const results = await runAnalysis(input, DATASETS);
-      currentResults = results.crops;
+      const calculationDelay = new Promise(resolve => setTimeout(resolve, 250));
+      const [results] = await Promise.all([
+        runAnalysis(input),
+        calculationDelay
+      ]);
+
+      currentResults = results.crops || results.results || [];
       lastAnalysisResults = results;
       lastAnalysisInput = input;
 
+      populateCategoryFilter(currentResults);
       renderAll(results, input.season);
-
-      const endTime = performance.now();
-      console.log(`Analysis completed in ${(endTime - startTime).toFixed(1)} ms.`);
-
       revealResultsSection();
 
+      if (options && options.autoScroll && resultsSection) {
+        setTimeout(() => resultsSection.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
+      }
+
     } catch (err) {
-      console.error("Analysis pipeline failed:", err);
+      console.error("Agronomic analysis failed:", err);
+      const rawMsg = err && err.message ? String(err.message) : '';
+      const userMsg = (rawMsg && !rawMsg.includes("Traceback") && !rawMsg.includes("TypeError"))
+        ? rawMsg
+        : "Farmlytics could not reach the recommendation service. Please try again.";
+      showAnalysisError(userMsg);
     } finally {
-      btnAnalyze.classList.remove("btn-primary--loading");
-      btnAnalyze.disabled = false;
+      isAnalyzing = false;
+      if (loadingBanner) loadingBanner.hidden = true;
+      if (btnAnalyze) {
+        btnAnalyze.classList.remove("btn-primary--loading");
+        btnAnalyze.disabled = false;
+        const btnTextEl = btnAnalyze.querySelector(".btn-primary__text");
+        if (btnTextEl) btnTextEl.textContent = "Evaluate Crop Suitability";
+      }
     }
+  }
+
+  function populateCategoryFilter(crops) {
+    if (!filterCategory || !Array.isArray(crops)) return;
+    const categories = Array.from(new Set(crops.map(c => c.category).filter(Boolean))).sort();
+    filterCategory.innerHTML = '<option value="all">All Categories</option>';
+    categories.forEach(cat => {
+      const opt = document.createElement('option');
+      opt.value = cat.toLowerCase();
+      opt.textContent = cat;
+      filterCategory.appendChild(opt);
+    });
+    activeCategoryFilter = "all";
   }
 
   function renderAll(results, season) {
-    // DEBUG: Log crop object structure to diagnose undefined properties
-    if (results.crops.length > 0) {
-      const c = results.crops[0];
-      console.log('[DEBUG] First crop keys:', Object.keys(c));
-      console.log('[DEBUG] duration:', c.duration);
-      console.log('[DEBUG] waterNeeds:', c.waterNeeds);
-      console.log('[DEBUG] economics:', c.economics);
-      console.log('[DEBUG] Full crop:', JSON.stringify(c, null, 2).substring(0, 1000));
+    if (climateAdvisory) {
+      climateAdvisory.innerHTML = `<h2 class="section-title">Environmental Profiling</h2>` + renderClimatePanel(results.climate?.details, results.district, season);
+      climateAdvisory.hidden = false;
     }
 
-    climateAdvisory.innerHTML = `<h2 class="section-title">Environmental Profiling</h2>` + renderClimatePanel(results.climate.details, results.district, season);
-    climateAdvisory.hidden = false;
+    if (soilAdvisory) {
+      soilAdvisory.innerHTML = renderSoilPanel(results.soil?.details);
+      soilAdvisory.hidden = false;
+    }
 
-    soilAdvisory.innerHTML = renderSoilPanel(results.soil.details);
-    soilAdvisory.hidden = false;
+    renderSummaryGrid(results, results.district);
 
-    renderSummaryGrid(results.crops, results.district);
-    topRecommender.innerHTML = `<h2 class="section-title">Strategic Recommendation</h2>` + renderAnalysisSummary(results, results.district);
-    topRecommender.hidden = false;
+    if (topRecommender) {
+      topRecommender.innerHTML = `<h2 class="section-title">Strategic Recommendation</h2>` + renderAnalysisSummary(results, results.district);
+      topRecommender.hidden = false;
+    }
 
-    resultsGrid.innerHTML = `<h2 class="section-title" style="grid-column: 1/-1;">All Analyzed Crops</h2>` + renderResultsGrid(results.crops);
+    if (resultsGrid) {
+      resultsGrid.innerHTML = `<h2 class="section-title results-grid__heading">Evaluated Crops Ranking</h2>` + renderResultsGrid(results.crops);
+    }
   }
 
   function revealResultsSection() {
+    if (!resultsSection) return;
     resultsSection.removeAttribute('hidden');
     resultsSection.classList.remove('results-section--visible');
     void resultsSection.offsetWidth;
     resultsSection.classList.add('results-section--visible');
 
-    filterBar.querySelectorAll(".filter-pill").forEach((p) => {
-      p.classList.toggle("filter-pill--active", p.dataset.filter === "all");
-    });
+    activeTierFilter = "all";
+    activeCategoryFilter = "all";
+    if (filterCategory) filterCategory.value = "all";
+    if (filterBar) {
+      filterBar.querySelectorAll(".filter-pill").forEach((p) => {
+        p.classList.toggle("filter-pill--active", p.dataset.filter === "all");
+      });
+    }
+    filterResults();
   }
 
-  function filterResults(filter) {
+  function filterResults() {
+    if (!resultsGrid) return;
     const cards = resultsGrid.querySelectorAll(".crop-card");
+    let visibleCount = 0;
     cards.forEach(card => {
-      if (filter === "all" || card.dataset.risk === filter) {
-        card.style.display = "block";
-      } else {
-        card.style.display = "none";
-      }
+      const tierMatch =
+        activeTierFilter === "all" ||
+        (activeTierFilter === "climate-warning" && card.dataset.climateWarning === "true") ||
+        (activeTierFilter !== "climate-warning" && card.dataset.risk === activeTierFilter);
+      const catMatch =
+        activeCategoryFilter === "all" || card.dataset.category === activeCategoryFilter;
+      const show = tierMatch && catMatch;
+      card.hidden = !show;
+      if (show) visibleCount++;
     });
+    if (filterEmptyState) {
+      filterEmptyState.hidden = visibleCount > 0 || cards.length === 0;
+    }
   }
 
   function renderSummaryGrid(results, district) {
-    const counts = { safe: 0, moderate: 0, high: 0 };
-    results.forEach((r) => { counts[r.risk_level]++; });
-
-    const rain = district.annualRainfall;
-    const pct = Math.min(Math.max((rain - 300) / (1200) * 100, 0), 100);
+    if (!resultsSummary || !district) return;
+    const rain = district.annualRainfall || district.avg_annual_rainfall_mm || 600;
+    const pct = Math.min(Math.max(((rain - 300) / 1200) * 100, 0), 100);
 
     resultsSummary.innerHTML = `
       <div class="district-map-widget">
-        <h4 class="map-widget-title">${district.name}, ${district.state}</h4>
-        <div class="rainfall-color-map-container" aria-hidden="true">
-           <div class="rainfall-color-map">
+        <div class="map-widget-header">
+          <div class="map-widget-info">
+            <span class="map-widget-eyebrow">Agro-Climatic Target Zone</span>
+            <h2 class="map-widget-title">📍 ${district.name || district.district}, ${district.state || 'Tamil Nadu'}</h2>
+          </div>
+          <span class="rain-badge">🌧️ ${rain}mm Annual Normal</span>
+        </div>
+        <div class="rain-color-map-container" aria-hidden="true">
+           <div class="rain-color-map">
              <div class="color-map-indicator" style="left: ${pct}%;">
                <span class="indicator-tooltip">${rain}mm</span>
              </div>
            </div>
            <div class="color-map-labels">
-             <span>Arid (300mm)</span>
-             <span>Moderate</span>
+             <span>Arid (&lt;300mm)</span>
+             <span>Semi-Arid (600mm)</span>
+             <span>Moderate (900mm)</span>
              <span>Humid (1500mm+)</span>
            </div>
-        </div>
-      </div>
-      <div class="summary-chips-container">
-        <div class="summary-chips">
-          <div class="summary-chip summary-chip--safe"><span class="summary-chip__count">${counts.safe}</span> Safe</div>
-          <div class="summary-chip summary-chip--moderate"><span class="summary-chip__count">${counts.moderate}</span> Moderate</div>
-          <div class="summary-chip summary-chip--high"><span class="summary-chip__count">${counts.high}</span> High Risk</div>
         </div>
       </div>
     `;
   }
 
+  // Execute App Lifecycle
   init();
 
 })();

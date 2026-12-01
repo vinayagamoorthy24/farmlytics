@@ -1,49 +1,63 @@
 /**
  * Climate Panel Component
- * Renders the climate risk advisory card.
+ * Minimalist, aesthetic climate risk advisory card with clean metric cards.
  */
 export function renderClimatePanel(climateRisk, district, season) {
-    let drySpellColor = "var(--green-600)";
-    if (climateRisk.drySpellPct >= 30) drySpellColor = "var(--red-600)";
-    else if (climateRisk.drySpellPct >= 20) drySpellColor = "var(--risk-moderate-border)";
+    let drySpellClass = "advisory-item__value--safe";
+    if (climateRisk.drySpellPct >= 30) drySpellClass = "advisory-item__value--danger";
+    else if (climateRisk.drySpellPct >= 20) drySpellClass = "advisory-item__value--moderate";
 
-    let floodColor = "var(--green-600)";
-    if (climateRisk.floodLevel === 'high') floodColor = "var(--red-600)";
-    else if (climateRisk.floodLevel === 'medium') floodColor = "var(--risk-moderate-border)";
+    let floodClass = "advisory-item__value--safe";
+    if (climateRisk.floodLevel === 'high') floodClass = "advisory-item__value--danger";
+    else if (climateRisk.floodLevel === 'medium') floodClass = "advisory-item__value--moderate";
 
-    // Derive temperature stress label from actual seasonal temperature
     const temp = climateRisk.seasonalTemp ?? 28;
-    let tempLabel, tempColor;
+    let tempLabel, tempClass;
     if (temp > 35) {
         tempLabel = `High (${temp}°C)`;
-        tempColor = "var(--red-600)";
+        tempClass = "advisory-item__value--danger";
     } else if (temp > 30) {
         tempLabel = `Moderate (${temp}°C)`;
-        tempColor = "var(--risk-moderate-border)";
+        tempClass = "advisory-item__value--moderate";
     } else {
         tempLabel = `Low (${temp}°C)`;
-        tempColor = "var(--green-600)";
+        tempClass = "advisory-item__value--safe";
     }
+
+    const seasonFormatted = season.charAt(0).toUpperCase() + season.slice(1);
+    const districtName = district.name ?? district.district;
 
     return `
     <div class="advisory-card">
-      <h3 class="advisory-card__title"><span aria-hidden="true">🌤️</span> Climate Risk – ${district.name ?? district.district} (${season.charAt(0).toUpperCase() + season.slice(1)})</h3>
+      <div class="advisory-card__header">
+        <div class="advisory-card__header-left">
+          <span class="advisory-card__badge-icon" aria-hidden="true">🌤️</span>
+          <div>
+            <span class="advisory-card__eyebrow">Agro-Climatology</span>
+            <h3 class="advisory-card__title">Climate Risk Profile &bull; ${districtName} (${seasonFormatted})</h3>
+          </div>
+        </div>
+      </div>
       <div class="advisory-card__grid">
         <div class="advisory-item">
           <span class="advisory-item__label">Rainfall Available</span>
-          <span class="advisory-item__value">${climateRisk.effectiveRainfall} mm</span>
+          <span class="advisory-item__value">${climateRisk.effectiveRainfall} <span class="advisory-item__unit">mm</span></span>
+          <span class="advisory-item__hint">FAO-adjusted effective precipitation</span>
         </div>
         <div class="advisory-item">
           <span class="advisory-item__label">Dry Spell Probability</span>
-          <span class="advisory-item__value" style="color: ${drySpellColor}; font-weight: 600;">${climateRisk.drySpellPct}%</span>
+          <span class="advisory-item__value ${drySpellClass}">${climateRisk.drySpellPct}%</span>
+          <span class="advisory-item__hint">Historical consecutive dry runs</span>
         </div>
         <div class="advisory-item">
-          <span class="advisory-item__label">Flood Risk</span>
-          <span class="advisory-item__value" style="color: ${floodColor}; font-weight: 600; text-transform: capitalize;">${climateRisk.floodLevel}</span>
+          <span class="advisory-item__label">Flood Inundation Risk</span>
+          <span class="advisory-item__value ${floodClass}">${climateRisk.floodLevel}</span>
+          <span class="advisory-item__hint">Monsoon drainage vulnerability</span>
         </div>
         <div class="advisory-item">
-          <span class="advisory-item__label">Temperature Stress</span>
-          <span class="advisory-item__value" style="color: ${tempColor}; font-weight: 600;">${tempLabel}</span>
+          <span class="advisory-item__label">Seasonal Thermal Stress</span>
+          <span class="advisory-item__value ${tempClass}">${tempLabel}</span>
+          <span class="advisory-item__hint">Peak reproductive phase impact</span>
         </div>
       </div>
     </div>

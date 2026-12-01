@@ -1,0 +1,8 @@
+# ===============================================================================
+# Farmlytics — Linux Cron Schedule (06:00 AM Asia/Kolkata Daily)
+# ===============================================================================
+# Run `crontab -e` on your Linux server and add the following line:
+# Ensure CRON_TZ is set to Asia/Kolkata or timezone is configured.
+
+CRON_TZ=Asia/Kolkata
+0 6 * * * /opt/farmlytics/.venv/bin/python /opt/farmlytics/scripts/run_daily_sync.py >> /var/log/farmlytics_sync.log 2>&1

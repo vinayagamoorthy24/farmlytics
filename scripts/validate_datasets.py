@@ -58,7 +58,7 @@ def validate_districts(path):
             errors += 1
             
     if errors == 0:
-        print(f"  ✓ Districts valid. ({warnings} warnings)")
+        print(f"  [PASS] Districts valid. ({warnings} warnings)")
     return errors
 
 def validate_crops(path):
@@ -104,7 +104,7 @@ def validate_crops(path):
                  print(f"  [WARNING] {name}: Good predecessor '{pred}' not found in crop list")
 
     if errors == 0:
-        print("  ✓ Crops valid (including physiological bounds).")
+        print("  [PASS] Crops valid (including physiological bounds).")
     return errors
 
 if __name__ == "__main__":

@@ -306,11 +306,10 @@ def _season(t: dict) -> dict:
         )
     else:
         text = (
-            f"{name} is traditionally grown during **{natural}**. "
-            f"The selected season ({selected}) does not match the crop's natural growing cycle. "
-            f"While the agronomic conditions may still permit cultivation with adequate irrigation and management, "
-            f"growers should be aware that the crop may face challenges not present during its natural season — "
-            f"including potentially different pest pressure cycles and market timing."
+            f"{name} is biologically adapted to **{natural}**. "
+            f"The selected season ({selected}) does not match the crop's natural growing cycle, "
+            f"photoperiod requirements, and thermal regime. "
+            f"Cultivation during this season is biologically infeasible and carries an overwhelming risk of failure."
         )
 
     return {"title": "Season Compatibility", "text": text}
@@ -392,6 +391,12 @@ def _market(t: dict) -> dict:
     else:
         parts = [f"{name} has **high price volatility**, meaning market prices can swing significantly. This introduces financial uncertainty."]
 
+    if m.get("latestReportedPrice"):
+        parts.append(
+            f"According to latest official AGMARKNET reporting ({m.get('latestReportDate', 'recent')}), "
+            f"the wholesale modal price at **{m.get('latestMarketName', 'local mandis')}** was **₹{int(m['latestReportedPrice']):,}/quintal**."
+        )
+
     if m["mspCovered"]:
         parts.append(
             f"The Government of India provides a **Minimum Support Price (MSP) of ₹{m['mspPrice']:,} per quintal** ({m['mspYear']}), "
@@ -399,6 +404,8 @@ def _market(t: dict) -> dict:
         )
     else:
         parts.append("This crop is **not covered by Government MSP**, meaning returns depend entirely on open market prices. Growers should monitor market conditions and consider forward contracts where available.")
+
+    parts.append("*(Note: Historical market price movements provide helpful context but do not guarantee future returns. Net profitability depends on transportation, seeds, labor, and cultivation costs).*")
 
     return {"title": "Market Analysis", "text": " ".join(parts)}
 
@@ -487,7 +494,13 @@ def _risk_narrative(t: dict) -> dict:
         lf = agg["limitingFactorName"]
         text += f" In this case, {lf.lower()} conditions are severe enough to be the single dominant constraint on the crop's viability, regardless of how favourable other conditions may be."
     elif agg["selectionMode"] == "Infeasible":
-        text += " The water deficit is so severe that the crop cannot biologically survive — this is not a matter of reduced yields but of crop failure."
+        lf = agg.get("limitingFactorName", "")
+        if lf == "Season":
+            text += " Sowing this crop outside its natural biological season leads to phenological disruption, lack of appropriate photoperiod, and severe crop failure."
+        elif lf == "Agro-Climatic Zone":
+            text += " The agro-climatic zone is physiologically incompatible with this crop's temperature and chilling requirements (TNAU/ICAR)."
+        else:
+            text += " The water deficit is so severe that the crop cannot biologically survive — this is not a matter of reduced yields but of crop failure."
 
     return {"title": "Risk Assessment", "text": text}
 

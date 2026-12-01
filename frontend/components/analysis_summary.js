@@ -1,5 +1,5 @@
 /**
- * Analysis Summary Component (v7.2)
+ * Analysis Summary Component
  * Displays the top-tier recommendation and confidence meta.
  */
 export function renderAnalysisSummary(results, district) {
@@ -7,41 +7,52 @@ export function renderAnalysisSummary(results, district) {
    if (!top) return "";
 
    const topName = top.name || top.crop_name || top.crop || 'Primary Crop';
-   const badgeClass = `crop-card__badge--${top.risk_level}`;
-   const confidenceLabel = `${top.confidence} Confidence`;
-   const confidenceClass = top.confidence === 'High' ? 'stat--ok' : (top.confidence === 'Moderate' ? 'stat--info' : 'stat--warn');
+   const riskLevel = (top.risk_level || 'safe').toLowerCase();
+   const badgeClass = `top-rec__badge--${riskLevel}`;
+   const confidenceLabel = `${top.confidence || 'High'} Confidence`;
+   const confidenceClass = (top.confidence === 'High') ? 'top-rec__conf--high' 
+                         : (top.confidence === 'Moderate' ? 'top-rec__conf--moderate' : 'top-rec__conf--low');
    
-   const farmerSummary = top.explanation ? top.explanation.farmerSummary.text : "No detailed summary available.";
+   const farmerSummary = top.explanation ? top.explanation.farmerSummary.text : "Optimal match across environmental and soil conditions.";
 
    return `
-    <div class="top-rec-card">
-       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-2);">
-          <h3 class="top-rec-title">Primary Recommendation</h3>
-          <span class="crop-card__stat ${confidenceClass}" style="font-size: 0.75rem; font-weight: 600; padding: 0.125rem 0.5rem; border-radius: var(--radius-sm);">
-             🛡️ ${confidenceLabel}
+    <article class="top-rec-card" aria-label="Top recommended crop">
+       <div class="top-rec-card__topbar">
+          <div class="top-rec-card__eyebrow-wrap">
+             <span class="top-rec-card__icon" aria-hidden="true">🏆</span>
+             <span class="top-rec-card__eyebrow">Top Agronomic Match</span>
+          </div>
+          <span class="top-rec-card__conf-badge ${confidenceClass}">
+             <span aria-hidden="true">🛡️</span> ${confidenceLabel}
           </span>
        </div>
-       <div class="top-rec-content">
-          <div class="top-rec-header">
-             <span class="crop-card__badge ${badgeClass}">${(top.risk_level || '').toUpperCase()}</span>
-             <h4 class="top-rec-name">${topName}</h4>
-             <span class="crop-card__stat">Suitability: ${top.suitability}%</span>
-             <span class="crop-card__stat" style="margin-left:auto;">💰 Profit: ${top.profit_level}</span>
+       <div class="top-rec-card__body">
+          <div class="top-rec-card__headline">
+             <div class="top-rec-card__title-group">
+                <span class="top-rec-card__risk-tag ${badgeClass}">${riskLevel.toUpperCase()}</span>
+                <h3 class="top-rec-card__crop-name">${topName}</h3>
+             </div>
+             <div class="top-rec-card__score-pill">
+                <span class="top-rec-card__score-val">${top.suitability}%</span>
+                <span class="top-rec-card__score-lbl">Suitability</span>
+             </div>
           </div>
-          <div class="top-rec-reasons" style="margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--border-subtle);">
-             <p style="margin: 0; color: var(--text-secondary); line-height: 1.6; font-size: 1rem;">${farmerSummary}</p>
+          <div class="top-rec-card__narrative">
+             <p class="top-rec-card__summary-text">${farmerSummary}</p>
           </div>
        </div>
-    </div>
+    </article>
   `;
 }
 
 export function renderDataStatus(version) {
    return `
-    <div class="telemetry-text" style="display: flex; justify-content: center; gap: var(--space-4); margin-top: var(--space-2);">
-      <span>📦 Dataset: ${version} (Validated)</span>
-      <span>🌐 Mode: Live API (Python Backend)</span>
-      <span>🏛️ Source: IMD / ICAR / FAO</span>
+    <div class="telemetry-bar" role="status" aria-label="Dataset runtime status">
+      <span class="telemetry-item">📦 Dataset: ${version} (Validated)</span>
+      <span class="telemetry-divider" aria-hidden="true">&bull;</span>
+      <span class="telemetry-item">🌐 Mode: Deterministic Engine</span>
+      <span class="telemetry-divider" aria-hidden="true">&bull;</span>
+      <span class="telemetry-item">🏛️ Standards: FAO-56 &bull; IMD &bull; ICAR</span>
     </div>
   `;
 }

@@ -16,6 +16,7 @@ def build_analysis_trace(
     market_res: dict,
     confidence_res: dict,
     aggregation: dict,
+    zone_res: dict | None = None,
 ) -> dict:
     climate_details = climate_res["details"]
     soil_details = soil_res["details"]
@@ -114,7 +115,12 @@ def build_analysis_trace(
             "cropSeasons": crop.seasons,
             "matched": season.lower() in [s.lower() for s in crop.seasons],
         },
-        "zone": {"districtZone": district.zone},
+        "zone": {
+            "districtZone": district.zone,
+            "isCompatible": zone_res.get("isCompatible", True) if zone_res else True,
+            "isInfeasible": zone_res.get("isInfeasible", False) if zone_res else False,
+            "source": zone_res.get("source") if zone_res else None,
+        },
         "market": {
             "cropName": crop.name,
             "volatility": economics["marketVolatility"],
@@ -127,6 +133,9 @@ def build_analysis_trace(
             "inputCost": economics["inputCost"],
             "profitScore": market_res["profitScore"],
             "profitLevel": market_res["profitLevel"],
+            "latestReportedPrice": market_res.get("latestPrice"),
+            "latestMarketName": market_res.get("marketName"),
+            "latestReportDate": market_res.get("reportDate"),
         },
         "rotation": {
             "previousCrop": prev_crop.name if prev_crop else "None",

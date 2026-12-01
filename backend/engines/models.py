@@ -39,6 +39,13 @@ class CropModel:
         return {"min": wmin, "max": wmax, "mid": (wmin + wmax) / 2}
 
     @property
+    def ph_range(self) -> dict[str, float | None]:
+        return {
+            "min": self.raw.get("ph_min"),
+            "max": self.raw.get("ph_max"),
+        }
+
+    @property
     def stress_thresholds(self) -> dict[str, float]:
         return {
             "heat": self.raw.get("heat_stress") or 35,
@@ -125,11 +132,12 @@ class DistrictModel:
         return self.raw.get("rainfall_cv_percent") or 25
 
     @property
-    def soil(self) -> dict[str, str]:
+    def soil(self) -> dict[str, Any]:
         return {
             "type": self.raw.get("soil_type"),
             "drainage": self.raw.get("soil_drainage"),
             "texture": self.raw.get("soil_texture") or "loam",
+            "ph": self.raw.get("soil_ph"),
         }
 
     @property

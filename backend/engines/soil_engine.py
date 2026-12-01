@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import math
+
 from .models import CropModel, DistrictModel, round_js
 
 
@@ -10,6 +12,7 @@ def compute_soil_health(
     has_residue: bool,
     has_fertilizer: bool,
     soil_rules: dict,
+    is_farmer_soil: bool = False,
 ) -> dict:
     soil = district.soil
     soil_type = soil["type"]
@@ -53,6 +56,8 @@ def compute_soil_health(
     weighted_avg = round_js((n_score * 0.3) + (w_score * 0.7))
     risk_score = max(weighted_avg, round_js(w_score * 0.9))
 
+    soil_source = "Farmer-provided soil information" if is_farmer_soil else "District soil baseline"
+
     return {
         "risk_score": risk_score,
         "risk_level": "high" if risk_score > 65 else ("moderate" if risk_score > 35 else "safe"),
@@ -61,6 +66,7 @@ def compute_soil_health(
         "details": {
             "soilType": soil_type,
             "drainage": drainage,
+            "texture": texture,
             "nitrogenRisk": nitrogen_risk,
             "nitrogenDetail": nitrogen_detail,
             "waterlogRisk": waterlog_risk,
@@ -68,6 +74,8 @@ def compute_soil_health(
             "recommendations": recommendations,
             "nScore": n_score,
             "wScore": w_score,
+            "isFarmerSoil": is_farmer_soil,
+            "soilSource": soil_source,
         },
         "trace": {
             "inputs": {
@@ -117,4 +125,84 @@ def compute_soil_health(
             ],
             "recommendations": recommendations,
         },
+    }
+
+
+def evaluate_crop_soil_ph(
+    crop: CropModel,
+    soil_ph: float | None,
+    is_farmer_soil: bool = False,
+) -> dict:
+    """
+    Evaluates crop-specific soil pH compatibility when field-level soil pH is provided.
+    Explicitly handles missing pH values without fabricating district-level pH measurements
+    or altering baseline scores when no field soil test is available.
+    """
+    ph_range = crop.ph_range
+    ph_min = ph_range.get("min")
+    ph_max = ph_range.get("max")
+
+    if soil_ph is not None:
+        if not isinstance(soil_ph, (int, float)) or isinstance(soil_ph, bool) or not math.isfinite(soil_ph) or soil_ph < 0.0 or soil_ph > 14.0:
+            raise ValueError(f"Invalid soil_ph={soil_ph}; must be a finite number between 0.0 and 14.0.")
+
+    if soil_ph is None or not is_farmer_soil:
+        range_str = f"{ph_min}-{ph_max}" if (ph_min is not None and ph_max is not None) else "6.0-7.5"
+        return {
+            "status": "unmeasured",
+            "measured_ph": None,
+            "optimal_min": ph_min,
+            "optimal_max": ph_max,
+            "penalty": 0,
+            "note": (
+                f"Field soil pH not measured (district baseline does not include field-level pH). "
+                f"{crop.name} prefers pH {range_str}; soil test recommended before sowing."
+            ),
+        }
+
+    if ph_min is None or ph_max is None:
+        return {
+            "status": "unknown_crop_range",
+            "measured_ph": soil_ph,
+            "optimal_min": None,
+            "optimal_max": None,
+            "penalty": 0,
+            "note": f"Measured field soil pH is {soil_ph}; crop-specific pH bounds not specified.",
+        }
+
+    if ph_min <= soil_ph <= ph_max:
+        return {
+            "status": "optimal",
+            "measured_ph": soil_ph,
+            "optimal_min": ph_min,
+            "optimal_max": ph_max,
+            "penalty": 0,
+            "note": f"Measured field soil pH ({soil_ph}) is within {crop.name}'s optimal range ({ph_min}-{ph_max}).",
+        }
+
+    deviation = (ph_min - soil_ph) if soil_ph < ph_min else (soil_ph - ph_max)
+    if deviation <= 0.5:
+        remedy = "agricultural lime" if soil_ph < ph_min else "gypsum/organic matter"
+        return {
+            "status": "marginal",
+            "measured_ph": soil_ph,
+            "optimal_min": ph_min,
+            "optimal_max": ph_max,
+            "penalty": 20,
+            "note": (
+                f"Measured field soil pH ({soil_ph}) is slightly outside {crop.name}'s optimal range "
+                f"({ph_min}-{ph_max}); apply {remedy} based on soil test."
+            ),
+        }
+
+    return {
+        "status": "incompatible",
+        "measured_ph": soil_ph,
+        "optimal_min": ph_min,
+        "optimal_max": ph_max,
+        "penalty": 40,
+        "note": (
+            f"Measured field soil pH ({soil_ph}) is outside {crop.name}'s optimal range "
+            f"({ph_min}-{ph_max}); nutrient lockup or toxicity risk without soil amendment."
+        ),
     }
