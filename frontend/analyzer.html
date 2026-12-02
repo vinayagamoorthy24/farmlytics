@@ -15,40 +15,51 @@
 </head>
 
 <body class="analyzer-body">
-    <!-- ========== HEADER / NAV ========== -->
-    <header class="site-header" role="banner">
-        <nav class="nav" aria-label="Primary navigation">
-            <div class="nav__brand">
-                <a href="index.html" class="nav__brand-link">
-                    <span class="nav__brand-icon" aria-hidden="true">🌱</span>
-                    <span class="nav__brand-text">
-                        <span class="nav__brand-bold" data-i18n="brand.title">FARMLYTICS</span>
-                    </span>
-                    <span class="nav__brand-tag">38-District Model</span>
+    <div class="portal-shell">
+        <!-- ========== LEFT NAVIGATION SIDEBAR ========== -->
+        <nav class="portal-sidebar" aria-label="Primary navigation">
+            <div class="portal-sidebar__brand">
+                <a href="index.html" class="portal-sidebar__brand-link">
+                    <span class="portal-sidebar__brand-title" data-i18n="brand.title">FARMLYTICS</span>
+                    <span class="portal-sidebar__brand-tag">Tamil Nadu</span>
                 </a>
             </div>
-            <ul class="nav__links" role="list">
-                <li><a href="#crop-advisor" id="nav-link-advisor" class="nav__link nav__link--active" aria-current="page" data-i18n="nav.advisor">Crop Advisor</a></li>
-                <li><a href="#market-analysis" id="nav-link-market" class="nav__link" data-i18n="nav.market">Market Analysis</a></li>
-                <li><a href="#weather" id="nav-link-weather" class="nav__link" data-i18n="nav.weather">Weather & Forecast</a></li>
-                <li><a href="#status" id="nav-link-status" class="nav__link" data-i18n="nav.status">Data Status</a></li>
-                <li><a href="about.html" class="nav__link" data-i18n="nav.docs">About</a></li>
+            <ul class="portal-sidebar__links" role="list">
+                <li><a href="#crop-advisor" id="nav-link-advisor" class="portal-sidebar__link nav__link--active" aria-current="page" data-i18n="nav.advisor">Crop Advisor</a></li>
+                <li><a href="#market-analysis" id="nav-link-market" class="portal-sidebar__link" data-i18n="nav.market">Market Analysis</a></li>
+                <li><a href="#weather" id="nav-link-weather" class="portal-sidebar__link" data-i18n="nav.weather">Weather &amp; Forecast</a></li>
+                <li><a href="#status" id="nav-link-status" class="portal-sidebar__link" data-i18n="nav.status">Data Status</a></li>
+                <li><a href="about.html" class="portal-sidebar__link" data-i18n="nav.docs">About</a></li>
             </ul>
-            <div class="nav__actions">
-                <button type="button" id="btn-lang-toggle" class="btn-lang-toggle" aria-label="Toggle language">தமிழ்</button>
+            <div class="portal-sidebar__footer">
+                <p class="portal-sidebar__tagline">Deterministic &bull; Explainable</p>
             </div>
         </nav>
-    </header>
 
-    <!-- ========== MAIN ANALYZER CONTAINER ========== -->
-    <main class="analyzer-layout">
+        <div class="portal-main-col">
+            <!-- ========== HEADER / TOP BAR ========== -->
+            <header class="site-header portal-topbar" role="banner">
+                <div class="portal-topbar__inner">
+                    <span class="portal-topbar__badge">Tamil Nadu &bull; 38 Districts</span>
+                    <div class="portal-topbar__lang" role="group" aria-label="Language selector">
+                        <button type="button" id="btn-lang-toggle" class="portal-topbar__lang-btn" aria-label="Toggle language">
+                            <span class="lang-seg__opt lang-seg__opt--en">English</span>
+                            <span class="lang-seg__opt lang-seg__opt--ta">தமிழ்</span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- ========== MAIN ANALYZER CONTAINER ========== -->
+            <main class="analyzer-layout">
         <h1 class="sr-only" data-i18n="brand.title">Farmlytics - Crop Risk Analyzer & Market Advisory</h1>
 
         <!-- ================= VIEW 1: CROP ADVISOR ================= -->
         <div id="view-crop-advisor" class="analyzer-view-container">
-            <div class="analyzer-grid">
+            <div class="analyzer-grid" id="analyzer-grid">
+                <button type="button" id="btn-expand-params" class="params-expand-btn" aria-label="Show analysis parameters" title="Show Analysis Parameters" hidden>&rsaquo;</button>
                 <!-- ===== SIDEBAR PARAMETERS PANEL ===== -->
-                <aside class="analyzer-sidebar" aria-label="Analysis parameters">
+                <aside class="analyzer-sidebar" id="analyzer-sidebar" aria-label="Analysis parameters">
                     <div class="sidebar-header">
                         <h2 class="sidebar-title" data-i18n="form.title">Analysis Parameters</h2>
                     </div>
@@ -358,7 +369,9 @@
 
         <!-- ================= VIEW 4: DATA STATUS ================= -->
         <section id="status-view" class="analyzer-view-container" hidden aria-label="Data Update Status Dashboard"></section>
-    </main>
+            </main>
+        </div>
+    </div>
 
     <!-- ========== ADVISORY REPORT OVERLAY ========== -->
     <div id="report-overlay" class="report-overlay" role="dialog" aria-modal="true" aria-labelledby="report-overlay-title" hidden>
@@ -382,10 +395,7 @@
         </div>
     </div>
 
-    <!-- ========== FOOTER ========== -->
-    <footer class="site-footer" role="contentinfo">
-        <p class="site-footer__text">Farmlytics &copy; 2026 &bull; Smart Decisions, Better Yields &bull; Daily 06:00 AM IST Data Automation</p>
-    </footer>
+
 
     <!-- ========== SHARED EXPLANATION MODAL ========== -->
     <div

@@ -160,8 +160,13 @@ export function applyTranslations(root = document) {
   });
 
   // Update language toggle button label
+  document.documentElement.lang = currentLanguage;
   const toggleBtn = document.getElementById('btn-lang-toggle');
   if (toggleBtn) {
-    toggleBtn.textContent = currentLanguage === 'en' ? 'தமிழ்' : 'English';
+    if (toggleBtn.querySelector('.lang-seg__opt')) {
+      toggleBtn.setAttribute('aria-pressed', currentLanguage === 'ta' ? 'true' : 'false');
+    } else {
+      toggleBtn.textContent = currentLanguage === 'en' ? 'தமிழ்' : 'English';
+    }
   }
 }

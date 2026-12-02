@@ -248,6 +248,51 @@ img {
   box-shadow: 0 2px 6px rgba(20, 61, 38, 0.2);
 }
 
+/* --- Public-Sector Utility Topbar & Institutional Crest --- */
+.gov-utility-bar {
+  background-color: var(--green-900);
+  color: var(--green-50);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  border-bottom: 1px solid var(--green-800);
+}
+
+.gov-utility-bar__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--s-0-5) var(--s-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+}
+
+.gov-utility-bar__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.gov-utility-bar__sources {
+  color: var(--green-200);
+  font-weight: 500;
+}
+
+.nav__brand-crest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--green-800);
+  color: var(--amber-300);
+  flex-shrink: 0;
+}
+
 .nav__brand-bold {
   font-family: var(--font-heading);
   font-size: 1.125rem;

@@ -316,6 +316,31 @@ import { initStatusView } from '/components/status_view.js?v=10.2';
     window.addEventListener("hashchange", handleHashChange);
 
     // 2. Multilingual Language Toggle
+    const analyzerGrid = document.getElementById("analyzer-grid");
+    const analyzerSidebar = document.getElementById("analyzer-sidebar");
+    const btnExpandParams = document.getElementById("btn-expand-params");
+
+    const setParamsCollapsed = (collapsed) => {
+      if (!analyzerGrid || !analyzerSidebar || !btnExpandParams) return;
+      analyzerGrid.classList.toggle("analyzer-grid--collapsed", collapsed);
+      analyzerSidebar.classList.toggle("analyzer-sidebar--collapsed", collapsed);
+      btnExpandParams.hidden = !collapsed;
+    };
+
+    if (form) {
+      form.addEventListener("submit", () => {
+        if (selectDistrict?.value && selectSeason?.value && selectIrrigation?.value) {
+          setParamsCollapsed(true);
+        }
+      });
+    }
+
+    if (btnExpandParams) {
+      btnExpandParams.addEventListener("click", () => {
+        setParamsCollapsed(false);
+      });
+    }
+
     const btnLangToggle = document.getElementById("btn-lang-toggle");
     if (btnLangToggle) {
       btnLangToggle.addEventListener("click", () => {
@@ -921,7 +946,7 @@ import { initStatusView } from '/components/status_view.js?v=10.2';
         <div class="map-widget-header">
           <div class="map-widget-info">
             <span class="map-widget-eyebrow">Agro-Climatic Target Zone</span>
-            <h2 class="map-widget-title">📍 ${district.name || district.district}, ${district.state || 'Tamil Nadu'}</h2>
+            <h2 class="map-widget-title">📍 ${district.name || district.district || district.canonical_name || results?.district_canonical || (typeof district === 'string' ? district : 'Tamil Nadu District')}, ${district.state || 'Tamil Nadu'}</h2>
           </div>
           <span class="rain-badge">🌧️ ${rain}mm Annual Normal</span>
         </div>
